@@ -6,6 +6,18 @@ A Dalamud plugin for FFXIV that shows when to use your mitigation and healing co
 
 Your plan's actions come down a lane in time with the fight, and each one reaches the bar when it's time to use it. MitRhythm only shows and checks: it never presses anything for you.
 
+## Install
+
+1. In game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, paste this link, press **+**, then save:
+   ```
+   https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/repo.json
+   ```
+3. Type `/xlplugins`, search for **MitRhythm** and install it.
+4. Type `/mitrhythm` to open it.
+
+It's an early version: most of the newer plans haven't been tried in a real pull yet.
+
 ## What it does
 
 - **Fights**: every fight it has a timeline for, and which jobs have a plan there. Jobs that only have Feint or Addle planned share one melee or caster icon. Search the list, filter it by kind, expansion or your job, and sort it. Pick a job to see its plan, or press play to preview it.
@@ -72,3 +84,5 @@ Times are seconds from the start of the phase, and actions have their English na
 ## Building
 
 `dotnet build MitRhythm.sln`, with XIVLauncher and Dalamud installed. Then add `bin/MitRhythm/Debug/MitRhythm.dll` under **Dalamud Settings > Experimental > Dev Plugin Locations**.
+
+`python Tools/publish.py 0.1.1.0` builds a release with that version and updates `repo.json` and `dist/MitRhythm.zip`, which players download once pushed.

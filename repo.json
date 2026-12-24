@@ -1,0 +1,37 @@
+[
+  {
+    "Author": "Beiruta",
+    "Name": "MitRhythm",
+    "InternalName": "MitRhythm",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "Shows your raid plan as a lane that follows the fight: each action reaches the bar when it's time to use it, and is checked against the hits it has to cover (too early, excellent or too late). Lists every fight it has plans for, each with a preview and a sheet of what covers what. Shows mechanics as words or icons, has a simple style without effects, and makes timelines and plans from FFLogs links. It never presses anything for you.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/BeirutaNa1na/MitRhythm",
+    "Tags": [
+      "raid",
+      "mitigation",
+      "timeline",
+      "cooldowns",
+      "planner",
+      "fflogs"
+    ],
+    "CategoryTags": [
+      "jobs"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/MitRhythm/images/icon.png",
+    "Punchline": "Shows when to use your raid cooldowns, and what each one covers.",
+    "AcceptsFeedback": true,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1798105631,
+    "DownloadCount": 0,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/dist/MitRhythm.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/dist/MitRhythm.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/dist/MitRhythm.zip"
+  }
+]
