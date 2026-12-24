@@ -1,0 +1,33 @@
+# Default SCH
+Phase,Start,End,Action,Target
+P1,53.8,56.8,Fey Illumination,
+P1,68.3,71.3,Summon Seraph,
+P1,73.2,76.2,Consolation,
+P1,85.2,88.2,Recitation,
+P1,90.0,93.0,Excogitation,TankWithAggro
+P1,119.2,122.2,Whispering Dawn,
+P1,121.4,124.4,Expedient,
+P1,150.3,153.3,Recitation,
+P1,152.7,155.7,Excogitation,TankWithAggro
+P1,162.5,165.5,Seraphism,
+P1,211.0,214.0,Summon Seraph,
+P1,215.9,218.9,Consolation,
+P1,222.3,225.3,Recitation,
+P1,225.4,228.4,Fey Illumination,
+P1,229.7,232.7,Whispering Dawn,
+P1,229.7,232.7,Consolation,
+P1,237.1,240.1,Protraction,Self
+P1,251.6,254.6,Expedient,
+P1,282.9,285.9,Recitation,
+P1,285.3,288.3,Excogitation,TankWithAggro
+P1,352.9,355.9,Summon Seraph,
+P1,360.2,363.2,Seraphism,
+P1,362.6,365.6,Consolation,
+P1,374.7,377.7,Expedient,
+P1,384.4,387.4,Fey Blessing,
+P1,389.3,392.3,Whispering Dawn,
+P1,408.9,411.9,Recitation,
+P1,411.2,414.2,Excogitation,TankWithAggro
+P1,452.4,455.4,Whispering Dawn,
+P1,462.1,465.1,Fey Illumination,
+P1,467.0,470.0,Fey Blessing,

@@ -1,0 +1,21 @@
+# MT WAR
+Phase,Start,End,Action,Target
+P1,5.9,8.9,Damnation,
+P1,13.5,16.5,Bloodwhetting,
+P1,42.6,45.6,Shake It Off,
+P1,123.1,126.1,Reprisal,
+P1,128.3,131.3,Damnation,
+P1,135.6,138.6,Bloodwhetting,
+P1,163.2,166.2,Shake It Off,
+P1,208.2,211.2,Rampart,
+P1,218.0,221.0,Bloodwhetting,
+P1,240.7,243.7,Reprisal,
+P1,253.2,256.2,Shake It Off,
+P1,311.2,314.2,Damnation,
+P1,313.8,316.8,Bloodwhetting,
+P1,420.2,423.2,Shake It Off,
+P1,437.9,440.9,Nascent Flash,LowHP
+P1,450.6,453.6,Reprisal,
+P1,489.6,492.6,Rampart,
+P1,493.1,496.1,Bloodwhetting,
+P1,524.9,527.9,Shake It Off,

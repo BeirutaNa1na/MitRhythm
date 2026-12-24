@@ -128,7 +128,7 @@ Not every job has a plan in every fight yet; the Fights tab shows which ones do.
 | Kind | Fights |
 | --- | --- |
 | Ultimate | Dancing Mad, Futures Rewritten, The Omega Protocol, Dragonsong's Reprise, The Epic of Alexander, The Weapon's Refrain, The Unending Coil of Bahamut |
-| Savage | AAC Heavyweight M1 (M9S), the first boss of AAC Heavyweight M4 (M12S P1) |
+| Savage | AAC Heavyweight M1 (M9S), M2 (M10S), M3 (M11S), both bosses of M4 (M12S P1 and P2) |
 | Extreme | The Unmaking |
 | Unreal | Shinryu's Domain |
 

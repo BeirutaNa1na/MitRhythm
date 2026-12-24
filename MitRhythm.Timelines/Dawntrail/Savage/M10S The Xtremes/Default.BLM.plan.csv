@@ -1,0 +1,12 @@
+# Default BLM
+Phase,Start,End,Action,Target
+P1,4.5,10.5,Ley Lines,
+P1,30.5,36.5,Ley Lines,
+P1,128.3,134.3,Ley Lines,
+P1,239.4,245.1,Manaward,
+P1,250.2,256.2,Ley Lines,
+P1,310.2,316.2,Triplecast,
+P1,370.1,376.1,Triplecast,
+P1,398.2,404.2,Ley Lines,
+P1,419.4,425.1,Manaward,
+P1,511.2,517.2,Triplecast,

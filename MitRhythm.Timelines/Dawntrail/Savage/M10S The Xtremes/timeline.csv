@@ -1,0 +1,88 @@
+# Duty: AACHeavyweightM2Savage
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,Red Hot,0x4B57,,1,0.0
+P1,Hot Impact,CastStart,Red Hot,0x4B57,46518,1,10.0
+P1,Flame Floater,CastStart,Red Hot,0x4B57,46522,1,23.4
+P1,Alley-Oop Inferno,CastStart,Red Hot,0x4B57,46528,1,48.7
+P1,Cutback Blaze,CastStart,Red Hot,0x4B57,46537,1,58.1
+P1,Pyrotation,CastStart,Red Hot,0x4B57,46530,1,64.6
+P1,Divers' Dare,CastStart,Red Hot,0x4B57,46520,1,78.0
+P1,Sick Swell,CastStart,Deep Blue,0x4B58,46539,1,94.6
+P1,Sickest Take-Off,CastStart,Deep Blue,0x4B58,46541,1,102.7
+P1,Deep Impact,CastStart,Deep Blue,0x4B58,46519,1,132.1
+P1,Divers' Dare,CastStart,Deep Blue,0x4B58,46521,2,139.4
+P1,Xtreme Spectacular,CastStart,Red Hot,0x4B57,46553,1,157.9
+P1,Insane Air,CastStart,Red Hot,0x4B57,47255,1,189.4
+P1,Divers' Dare,CastStart,Red Hot,0x4B57,46520,3,225.0
+P1,Firesnaking,CastStart,Red Hot,0x4B57,45953,1,240.8
+P1,Sick Swell,CastStart,Deep Blue,0x4B58,46539,2,260.6
+P1,Hot Impact,CastStart,Red Hot,0x4B57,46464,2,264.8
+P1,Deep Varial,CastStart,Deep Blue,0x4B58,47249,1,270.9
+P1,Hot Aerial,CastStart,Red Hot,0x4B57,46532,1,284.6
+P1,Sickest Take-Off,CastStart,Deep Blue,0x4B58,46541,2,289.3
+P1,Cutback Blaze,CastStart,Red Hot,0x4B57,46537,2,303.5
+P1,Deep Impact,CastStart,Deep Blue,0x4B58,46519,2,309.6
+P1,Divers' Dare,CastStart,Red Hot,0x4B57,46520,4,316.9
+P1,Deep Aerial,CastStart,Deep Blue,0x4B58,46563,1,330.3
+P1,Xtreme Wave,CastStart,Red Hot,0x4B57,46533,1,342.4
+P1,Divers' Dare,CastStart,Red Hot,0x4B57,46520,5,395.9
+P1,Flame Floater,CastStart,Red Hot,0x4B57,46548,2,411.5
+P1,Alley-Oop Inferno,CastStart,Red Hot,0x4B57,46528,2,420.8
+P1,Freaky Pyrotation,CastStart,Red Hot,0x4B57,46486,1,433.8
+P1,Divers' Dare,CastStart,Red Hot,0x4B57,46520,6,449.3
+P1,Xtreme Firesnaking,CastStart,Red Hot,0x4B57,46510,1,465.0
+P1,Insane Air,CastStart,Red Hot,0x4B57,46566,2,477.9
+P1,Divers' Dare,CastStart,Red Hot,0x4B57,46520,7,523.6
+P1,Deep Blue dives (Red Hot is away too),Downtime,Red Hot,0x4B57,,1,106.7,,11.9
+P1,Both leave (Xtreme Spectacular),Downtime,Red Hot,0x4B57,,1,162.6,,15.4
+P1,Hot Impact,Damage,,,Tankbuster,1,15.6,Tanks,124,,Physical
+P1,Alley-Oop Inferno,Damage,,,,1,54.2,All,42,,Magic
+P1,Cutback Blaze,Damage,,,,1,63.8,All,63,,Magic
+P1,Pyrotation,Damage,,,,1,70.2,All,27,3@2.0,Magic
+P1,Divers' Dare,Damage,,,,1,83.6,All,38,,Magic
+P1,Sick Swell (knockback),Knockback,,,,1,116.0
+P1,Awesome Splash / Slab,Damage,,,,1,118.9,All,54,,Magic
+P1,Alley-Oop Double-Dip / Reverse Alley-Oop,Damage,,,,1,127.1,All,50,,Magic
+P1,Deep Impact,Damage,,,Tankbuster,1,137.9,MT,129,,Physical
+P1,Divers' Dare,Damage,,,,2,145.0,All,46,,Magic
+P1,Xtreme Spectacular,Damage,,,,1,170.8,All,17,4@1.0,Magic
+P1,Xtreme Spectacular (last hit),Damage,,,,1,174.5,All,65,,Magic
+P1,Insane Air,Damage,,,,1,198.8,All,42,,Magic
+P1,Vertical Blast / Plunge (one tank: in two of the four),Damage,,,Tankbuster,1,199.2,Tanks,102,,Magic
+P1,Insane Air,Damage,,,,2,206.1,All,41,,Magic
+P1,Vertical Blast / Plunge (one tank: in two of the four),Damage,,,Tankbuster,2,206.5,Tanks,99,,Magic
+P1,Insane Air,Damage,,,,3,213.5,All,40,,Magic
+P1,Insane Air,Damage,,,,4,220.8,All,40,,Magic
+P1,Vertical Blast / Plunge (one tank: in two of the four),Damage,,,Tankbuster,3,221.0,Tanks,100,,Magic
+P1,Divers' Dare (both),Damage,,,,1,230.6,All,92,,Magic
+P1,Firesnaking + Watersnaking,Damage,,,,1,246.4,All,91,,Magic
+P1,Alley-Oop Inferno + Double-Dip / Reverse,Damage,,,,1,258.9,All,41,,Magic
+P1,Hot Impact (one tank: invulnerability),Damage,,,Tankbuster,1,270.4,Tanks,242,,Physical
+P1,Alley-Oop Inferno + Awesome Splash / Slab,Damage,,,,1,281.2,All,42,,Magic
+P1,Sick Swell (knockback),Knockback,,,,2,302.6
+P1,Awesome Splash / Slab,Damage,,,,2,305.5,All,56,,Magic
+P1,Cutback Blaze,Damage,,,,2,309.1,All,60,,Magic
+P1,Deep Impact,Damage,,,Tankbuster,2,315.4,Tanks,129,,Physical
+P1,Divers' Dare (both),Damage,,,,2,322.5,All,92,,Magic
+P1,Scathing Steam,Damage,,,,1,349.6,All,48,,Magic
+P1,Scathing Steam,Damage,,,,2,358.2,All,48,,Magic
+P1,Scathing Steam,Damage,,,,3,366.7,All,48,,Magic
+P1,Scathing Steam,Damage,,,,4,375.3,All,48,,Magic
+P1,Scathing Steam,Damage,,,,5,383.9,All,48,,Magic
+P1,Scathing Steam,Damage,,,,6,392.5,All,48,,Magic
+P1,Potion when both are back,Potion,,,403,1,392.5
+P1,Divers' Dare (both),Damage,,,,3,401.5,All,92,,Magic
+P1,Alley-Oop Inferno,Damage,,,,2,426.3,All,40,,Magic
+P1,Alley-Oop Double-Dip / Reverse Alley-Oop,Damage,,,,2,431.8,All,51,,Magic
+P1,Freaky Pyrotation,Damage,,,,1,439.4,All,55,,Magic
+P1,Sick Swell (knockback),Knockback,,,,3,447.1
+P1,Awesome Splash / Slab,Damage,,,,3,450.0,All,56,,Magic
+P1,Divers' Dare (both),Damage,,,,4,454.9,All,92,,Magic
+P1,Xtreme Firesnaking + Watersnaking,Damage,,,,1,470.6,All,90,,Magic
+P1,Insane Air,Damage,,,,5,488.3,All,42,,Magic
+P1,Vertical Blast + Plunge (both tanks: in one of the two),Damage,,,Tankbuster,1,488.4,Tanks,103,,Magic
+P1,Insane Air,Damage,,,,6,498.6,All,40,,Magic
+P1,Vertical Blast + Plunge (both tanks: in one of the two),Damage,,,Tankbuster,2,498.8,Tanks,94,,Magic
+P1,Insane Air,Damage,,,,7,509.0,All,42,,Magic
+P1,Insane Air,Damage,,,,8,519.4,All,42,,Magic
+P1,Divers' Dare (both),Damage,,,,5,529.2,All,92,,Magic

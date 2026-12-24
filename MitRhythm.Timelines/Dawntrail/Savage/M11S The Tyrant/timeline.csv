@@ -1,0 +1,92 @@
+# Duty: AACHeavyweightM3Savage
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,The Tyrant,0x4AEC,,1,0.0
+P1,Crown of Arcadia,CastStart,The Tyrant,0x4AEC,46086,1,5.9
+P1,Raw Steel Trophy,CastStart,The Tyrant,0x4AEC,46114|46115,1,16.1
+P1,Trophy Weapons,CastStart,The Tyrant,0x4AEC,46102,1,35.8
+P1,Assault Evolved,CastStart,The Tyrant,0x4AEC,46103,1,42.3
+P1,Trophy Weapons,CastStart,The Tyrant,0x4AEC,46102,2,70.0
+P1,Void Stardust,CastStart,The Tyrant,0x4AEC,46098,1,76.1
+P1,Assault Evolved,CastStart,The Tyrant,0x4AEC,46103,2,87.3
+P1,Crown of Arcadia,CastStart,The Tyrant,0x4AEC,46086,2,117.9
+P1,Dance of Domination Trophy,CastStart,The Tyrant,0x4AEC,47035,1,133.5
+P1,Raw Steel Trophy,CastStart,The Tyrant,0x4AEC,46114|46115,2,155.2
+P1,Charybdistopia,CastStart,The Tyrant,0x4AEC,46117,1,175.2
+P1,Ultimate Trophy Weapons,CastStart,The Tyrant,0x4AEC,47085,1,182.8
+P1,Assault Apex,CastStart,The Tyrant,0x4AEC,47086,1,188.6
+P1,Immortal Reign,CastStart,The Tyrant,0x4AEC,46120,1,225.7
+P1,One and Only,CastStart,The Tyrant,0x4AEC,46121,1,232.9
+P1,Great Wall of Fire,CastStart,The Tyrant,0x4AEC,46123,1,249.1
+P1,Orbital Omen,CastStart,The Tyrant,0x4AEC,46130,1,262.7
+P1,Fire and Fury,CastStart,The Tyrant,0x4AEC,46127,1,272.3
+P1,Meteorain,CastStart,The Tyrant,0x4AEC,46132,1,288.7
+P1,Fearsome Fireball,CastStart,The Tyrant,0x4AEC,46137,1,296.4
+P1,Triple Tyrannhilation,CastStart,The Tyrant,0x4AEC,46140,1,337.3
+P1,Flatliner,CastStart,The Tyrant,0x4AEC,46143,1,357.8
+P1,Majestic Meteor,CastStart,The Tyrant,0x4AEC,46144,1,372.9
+P1,Fire Breath,CastStart,The Tyrant,0x4AEC,46150,1,397.0
+P1,Fire Breath,CastStart,The Tyrant,0x4AEC,46150,2,429.2
+P1,Massive Meteor,CastStart,The Tyrant,0x4AEC,46152,1,442.3
+P1,Arcadion Avalanche,CastStart,The Tyrant,0x4AEC,46156|46160,1,456.0
+P1,Crown of Arcadia,CastStart,The Tyrant,0x4AEC,46086,3,477.1
+P1,Great Wall of Fire,CastStart,The Tyrant,0x4AEC,46123,2,488.3
+P1,Orbital Omen,CastStart,The Tyrant,0x4AEC,46130,2,501.9
+P1,Fire and Fury,CastStart,The Tyrant,0x4AEC,46127,2,511.5
+P1,Crown of Arcadia,CastStart,The Tyrant,0x4AEC,46086,4,519.7
+P1,Ecliptic Stampede,CastStart,The Tyrant,0x4AEC,46162,1,532.1
+P1,Four-Way / Two-Way Fireball,CastStart,The Tyrant,0x4AEC,46170|47037,1,567.2
+P1,Crown of Arcadia,CastStart,The Tyrant,0x4AEC,46086,5,577.3
+P1,Heartbreak Kick,CastStart,The Tyrant,0x4AEC,46173,1,590.7
+P1,Crown of Arcadia,Damage,,,,1,12.1,All,103,,Physical
+P1,Raw Steel,Damage,,,Tankbuster,1,26.2,Tanks,138,,Physical
+P1,Heavy Hitter / Impact,Damage,,,,1,26.2,NonTanks,73,,Physical
+P1,Trophy Weapons (1 of 3),Damage,,,,1,50.8,All,65,,Physical
+P1,Trophy Weapons (2 of 3),Damage,,,,1,56.1,All,65,,Physical
+P1,Trophy Weapons (3 of 3),Damage,,,,1,61.2,All,65,,Physical
+P1,Comet / Crushing Comet,Damage,,,,1,90.8,All,48,,Magic
+P1,Trophy Weapons (1 of 3),Damage,,,,2,96.0,All,65,,Physical
+P1,Trophy Weapons (2 of 3),Damage,,,,2,101.1,All,65,,Physical
+P1,Trophy Weapons (3 of 3),Damage,,,,2,106.1,All,65,,Physical
+P1,Comet / Crushing Comet,Damage,,,,2,117.4,All,50,,Magic
+P1,Crown of Arcadia,Damage,,,,2,124.0,All,103,,Physical
+P1,Dance of Domination,Damage,,,,1,142.3,All,21,6@0.6,Physical
+P1,Dance of Domination (last hit),Damage,,,,1,146.4,All,56,,Physical
+P1,Eye of the Hurricane,Damage,,,,1,151.5,All,66,,Magic
+P1,Raw Steel,Damage,,,Tankbuster,2,165.0,Tanks,130,,Physical
+P1,Heavy Hitter / Impact,Damage,,,,2,165.3,NonTanks,73,,Physical
+P1,Ultimate Trophy Weapons (1 of 6),Damage,,,,1,196.2,All,65,,Physical
+P1,Ultimate Trophy Weapons (2 of 6),Damage,,,,1,201.5,All,65,,Physical
+P1,Ultimate Trophy Weapons (3 of 6),Damage,,,,1,206.6,All,65,,Physical
+P1,Ultimate Trophy Weapons (4 of 6),Damage,,,,1,211.7,All,65,,Physical
+P1,Ultimate Trophy Weapons (5 of 6),Damage,,,,1,216.6,All,65,,Physical
+P1,Ultimate Trophy Weapons (6 of 6),Damage,,,,1,222.0,All,65,,Physical
+P1,Powerful Gust,Damage,,,,1,228.4,All,49,,Magic
+P1,One and Only,Damage,,,,1,242.0,All,114,,Physical
+P1,Great Wall of Fire (both hits on one tank),Damage,,,Tankbuster,1,254.8,Tanks,312,2@3.2,Magic
+P1,Fearsome Fireball,Damage,,,,1,302.5,6,76,,Magic
+P1,Foregone Fatality,Damage,,,Tankbuster,1,311.3,Tanks,99,,Magic
+P1,Fearsome Fireball,Damage,,,,2,312.5,4,96,,Magic
+P1,Foregone Fatality,Damage,,,Tankbuster,2,321.4,Tanks,107,,Magic
+P1,Fearsome Fireball,Damage,,,,3,322.5,4,91,,Magic
+P1,Foregone Fatality,Damage,,,Tankbuster,3,331.3,Tanks,106,,Magic
+P1,Fearsome Fireball,Damage,,,,4,332.5,NonTanks,65,,Magic
+P1,Potion for the six-minute burst,Potion,,,368,1,355.0
+P1,Flatliner,Damage,,,,1,363.9,All,101,,Physical
+P1,Flatliner (knockback; can't be blocked),Knockback,,,,1,363.9
+P1,Explosion (towers),Damage,,,,1,391.2,All,25,,Magic
+P1,Majestic Meteowrath + Fire Breath,Damage,,,,1,406.3,All,82,,Magic
+P1,Explosion (towers),Damage,,,,2,423.2,All,25,,Magic
+P1,Majestic Meteowrath + Fire Breath,Damage,,,,2,438.5,All,80,,Magic
+P1,Massive Meteor,Damage,,,,1,449.0,All,51,5@1.5,Magic
+P1,Explosion (towers),Damage,,,,3,461.3,All,15,,Magic
+P1,Crown of Arcadia,Damage,,,,3,483.3,All,103,,Physical
+P1,Great Wall of Fire,Damage,,,Tankbuster,1,494.3,Tanks,108,2@3.2,Magic
+P1,Crown of Arcadia,Damage,,,,4,525.8,All,103,,Physical
+P1,Mammoth Meteor + Atomic Impact,Damage,,,,1,545.3,All,63,,Magic
+P1,Cosmic Kiss,Damage,,,Tankbuster,1,560.7,Tanks,119,,Magic
+P1,Weighty Impact,Damage,,,,1,560.7,4,43,,Magic
+P1,Majestic Meteowrath,Damage,,,,1,570.3,4,46,,Magic
+P1,Four-Way / Two-Way Fireball,Damage,,,,1,574.5,All,69,,Magic
+P1,Crown of Arcadia,Damage,,,,5,583.5,All,103,,Physical
+P1,Heartbreak Kick,Damage,,,Tankbuster,1,597.3,Tanks,164,5@2.0,Magic
+P1,Heartbreak Kick,Damage,,,Tankbuster,2,616.5,Tanks,87,4@2.0,Magic

@@ -1,0 +1,60 @@
+# Duty: AACHeavyweightM4Savage
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,Lindwurm,0x4B02,,1,0.0
+P1,Arcadia Aflame,CastStart,Lindwurm,0x4B02,46376,1,11.0
+P1,Replication,CastStart,Lindwurm,0x4B02,46296,1,25.4
+P1,Snaking Kick,CastStart,Lindwurm,0x4B02,46375,1,40.8
+P1,Double Sobat,CastStart,Lindwurm,0x4B02,46368,1,64.9
+P1,Staging,CastStart,Lindwurm,0x4B02,46305,1,88.8
+P1,Replication,CastStart,Lindwurm,0x4B02,46296,2,102.9
+P1,Firefall Splash,CastStart,Lindwurm,0x4B02,46307,1,122.5
+P1,Snaking Kick,CastStart,Lindwurm,0x4B02,46375,2,136.5
+P1,Reenactment,CastStart,Lindwurm,0x4B02,46316,1,148.7
+P1,Netherwrath,CastStart,Lindwurm,0x4B02,46382|46383,1,154.9
+P1,Mutating Cells,CastStart,Lindwurm,0x4B02,46341,1,181.3
+P1,Blood Mana,CastStart,Lindwurm,0x4B02,46331,1,187.5
+P1,Blood Wakening,CastStart,Lindwurm,0x4B02,46336,1,214.7
+P1,Netherworld,CastStart,Lindwurm,0x4B02,46379|46380,1,223.9
+P1,Arcadia Aflame,CastStart,Lindwurm,0x4B02,46376,2,232.1
+P1,Double Sobat,CastStart,Lindwurm,0x4B02,46368,2,241.3
+P1,Idyllic Dream,CastStart,Lindwurm,0x4B02,46345,1,265.1
+P1,Staging,CastStart,Lindwurm,0x4B02,46305,2,273.3
+P1,Replication,CastStart,Lindwurm,0x4B02,46296,3,294.6
+P1,Lindwurm's Meteor,CastStart,Lindwurm,0x4B02,46322,1,339.2
+P1,Downfall,CastStart,Lindwurm,0x4B02,46323,1,347.3
+P1,Arcadian Arcanum,CastStart,Lindwurm,0x4B02,46377,1,353.5
+P1,Temporal Curtain,CastStart,Lindwurm,0x4B02,46364,1,415.6
+P1,Reenactment,CastStart,Lindwurm,0x4B02,46316,2,434.3
+P1,Idyllic Dream,CastStart,Lindwurm,0x4B02,46345,2,467.5
+P1,Double Sobat,CastStart,Lindwurm,0x4B02,46368,3,475.6
+P1,Replication (enrage),CastStart,Lindwurm,0x4B02,46188,1,497.0
+P1,Arcadia Aflame,Damage,,,Heavy,1,17.7,All,164,,Magic
+P1,Mighty Magic + Top-Tier Slam,Damage,,,,1,40.7,All,89,,Magic
+P1,Mighty Magic + Top-Tier Slam,Damage,,,,2,62.2,All,85,,Magic
+P1,Double Sobat,Damage,,,Tankbuster,1,71.7,MT,476,,Physical
+P1,Esoteric Finisher,Damage,,,Tankbuster,1,78.2,Tanks,156,,Magic
+P1,Firefall Splash + Scalding Waves + Mana Burst,Damage,,,,1,129.0,All,67,,Magic
+P1,Heavy Slam,Damage,,,,1,136.6,All,67,,Magic
+P1,Timeless Spite,Damage,,,,1,161.8,4,79,,Magic
+P1,Heavy Slam + Scalding Waves,Damage,,,,1,165.5,4,80,,Magic
+P1,Heavy Slam + Scalding Waves,Damage,,,,2,173.5,4,79,,Magic
+P1,Bloody Burst,Damage,,,,1,202.2,4,98,,Magic
+P1,Wailing Wave,Damage,,,,1,230.8,4,88,,Magic
+P1,Arcadia Aflame,Damage,,,Heavy,2,238.7,All,163,,Magic
+P1,Double Sobat,Damage,,,Tankbuster,2,247.1,OT,479,,Physical
+P1,Esoteric Finisher,Damage,,,Tankbuster,2,254.1,Tanks,152,,Magic
+P1,Idyllic Dream,Damage,,,Heavy,1,271.4,All,139,,Magic
+P1,Lindwurm's Meteor,Damage,,,Heavy,1,346.3,All,139,,Magic
+P1,Arcadian Arcanum,Damage,,,,1,358.4,All,91,,Magic
+P1,Heavy Slam / Mana Burst,Damage,,,,1,371.7,All,80,,Magic
+P1,Heavy Slam / Mana Burst,Damage,,,,2,377.0,All,79,,Magic
+P1,Heavy Slam / Mana Burst,Damage,,,,3,381.7,All,79,,Magic
+P1,Heavy Slam / Mana Burst,Damage,,,,4,387.0,All,72,,Magic
+P1,Cosmic Kiss + Lindwurm's Dark II,Damage,,,,1,400.1,All,16,,Magic
+P1,Lindwurm's Thunder II + Glare,Damage,,,,1,410.8,All,41,,Magic
+P1,Heavy Slam,Damage,,,,2,441.0,All,69,,Magic
+P1,Heavy Slam,Damage,,,,3,462.0,All,67,,Magic
+P1,Potion for the final burst,Potion,,,483,1,469.0
+P1,Idyllic Dream,Damage,,,Heavy,2,473.7,All,136,,Magic
+P1,Double Sobat,Damage,,,Tankbuster,3,482.4,MT,452,,Physical
+P1,Esoteric Finisher,Damage,,,Tankbuster,3,488.9,Tanks,153,,Magic
