@@ -1,0 +1,77 @@
+# MT GNB
+Phase,Start,End,Action,Target
+P1,6.5,9.5,Reprisal,
+P1,21.7,24.7,Superbolide,
+P1,30.2,33.2,Heart of Corundum,Self
+P1,55.3,58.3,Heart of Corundum,Self
+P1,56.0,59.0,Arm's Length,
+P1,84.9,87.9,Reprisal,
+P1,87.2,90.2,Camouflage,
+P1,98.3,101.3,Heart of Corundum,Self
+P1,98.6,101.5,Heart of Light,
+P1,121.0,124.0,Heart of Corundum,LowHP
+P2,13.8,16.8,Reprisal,
+P2,21.1,24.1,Heart of Corundum,Self
+P2,50.2,53.2,Heart of Light,
+P2,55.9,58.9,Camouflage,
+P2,56.6,59.6,Rampart,
+P2,58.0,61.0,Heart of Corundum,Self
+P2,70.3,73.3,Provoke,
+P2,79.8,82.8,Superbolide,
+P2,114.2,117.2,Heart of Corundum,LowHP
+P2,141.1,144.1,Heart of Corundum,LowHP
+P2,141.5,144.5,Arm's Length,
+P2,158.9,161.9,Heart of Light,
+P2,162.3,165.3,Reprisal,
+P2,189.3,192.3,Heart of Corundum,Self
+P3,1.7,4.7,Provoke,
+P3,42.5,45.5,Reprisal,
+P3,45.8,48.8,Heart of Corundum,LowHP
+P3,72.5,75.5,Camouflage,
+P3,73.2,76.2,Rampart,
+P3,79.8,82.8,Heart of Corundum,Self
+P4,4.7,7.7,Provoke,
+P4,7.7,10.7,Heart of Corundum,Self
+P4,35.3,38.3,Heart of Corundum,Self
+P4,57.5,60.5,Reprisal,
+P4,64.7,67.7,Heart of Corundum,LowHP
+P5,19.5,22.5,Heart of Corundum,LowHP
+P5,21.1,24.1,Heart of Light,
+P5,27.6,30.6,Reprisal,
+P6,12.0,15.0,Heart of Corundum,Self
+P6,37.8,40.8,Heart of Corundum,LowHP
+P6,52.3,55.3,Heart of Light,
+P6,57.2,60.2,Reprisal,
+P6,69.9,72.9,Superbolide,
+P6,138.6,141.6,Reprisal,
+P6,154.5,157.5,Heart of Corundum,OtherTank
+P6,184.1,187.1,Provoke,
+P7,5.6,8.6,Heart of Corundum,Self
+P7,21.2,24.2,Reprisal,
+P7,26.4,29.4,Rampart,
+P7,36.1,39.1,Heart of Corundum,Self
+P7,60.9,63.9,Heart of Light,
+P7,91.0,94.0,Reprisal,
+P7,101.1,104.1,Camouflage,
+P7,105.5,108.5,Heart of Corundum,Self
+P7,122.3,125.3,Rampart,
+P7,137.8,140.8,Heart of Corundum,Self
+P7,184.8,187.8,Heart of Corundum,LowHP
+P7,192.1,195.1,Heart of Light,
+P7,208.0,211.0,Provoke,
+P8,16.1,19.1,Rampart,
+P8,17.5,20.5,Camouflage,
+P8,25.5,28.5,Heart of Corundum,Self
+P8,26.4,29.4,Reprisal,
+P8,46.0,49.0,Provoke,
+P8,69.3,72.3,Heart of Corundum,Self
+P8,101.0,104.0,Provoke,
+P8,106.0,109.0,Superbolide,
+P8,108.2,111.2,Heart of Corundum,OtherTank
+P8,131.1,134.1,Reprisal,
+P8,134.9,137.9,Heart of Light,
+P8,152.6,155.6,Heart of Corundum,Self
+P8,160.4,163.4,Provoke,
+P8,173.7,176.7,Camouflage,
+P8,176.1,179.1,Rampart,
+P8,192.8,195.8,Heart of Corundum,Self

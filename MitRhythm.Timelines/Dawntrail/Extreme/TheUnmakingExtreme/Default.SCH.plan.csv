@@ -1,0 +1,53 @@
+# Default SCH
+Phase,Start,End,Action,Target
+P1,34.1,37.1,Whispering Dawn,
+P1,36.5,39.5,Summon Seraph,
+P1,41.3,44.3,Consolation,
+P1,53.3,56.3,Consolation,
+P1,70.1,73.1,Fey Blessing,
+P1,72.5,75.5,Seraphism,
+P1,89.3,92.3,Expedient,
+P1,101.2,104.2,Whispering Dawn,
+P1,119.9,122.9,Fey Illumination,
+P1,122.8,125.8,Recitation,
+P1,125.1,128.1,Indomitability,
+P1,147.0,150.0,Fey Blessing,
+P1,167.1,171.1,Concitation,
+P1,176.8,179.8,Whispering Dawn,
+P1,202.1,205.1,Recitation,
+P1,204.5,207.5,Excogitation,TankWithAggro
+P1,238.4,241.4,Fey Blessing,
+P1,243.4,246.4,Whispering Dawn,
+P2,1.4,4.4,Summon Seraph,
+P2,2.1,5.1,Fey Illumination,
+P2,6.8,9.8,Consolation,
+P2,11.8,14.8,Recitation,
+P2,14.2,17.2,Consolation,
+P2,16.7,19.7,Protraction,Self
+P2,17.5,21.5,Adloquium,Self
+P2,21.5,24.5,Deployment Tactics,
+P2,40.8,43.8,Fey Blessing,
+P2,65.0,68.0,Excogitation,TankWithAggro
+P2,68.8,71.8,Sacred Soil,
+P2,72.1,75.1,Whispering Dawn,
+P2,85.8,88.8,Recitation,
+P2,86.6,89.6,Protraction,Self
+P2,93.8,96.8,Seraphism,
+P2,95.8,98.8,Expedient,
+P2,98.0,101.0,Sacred Soil,
+P2,120.6,123.6,Fey Blessing,
+P2,121.2,124.2,Fey Illumination,
+P2,131.1,135.1,Concitation,
+P2,139.9,142.9,Summon Seraph,
+P2,142.5,145.5,Consolation,
+P2,156.8,159.8,Consolation,
+P2,166.9,169.9,Sacred Soil,
+P2,171.3,174.3,Whispering Dawn,
+P2,212.4,215.4,Concitation,
+P2,224.4,227.4,Recitation,
+P2,231.6,234.6,Protraction,Self
+P2,232.5,236.5,Adloquium,Self
+P2,236.5,239.5,Deployment Tactics,
+P2,253.3,256.3,Fey Illumination,
+P2,258.3,261.3,Whispering Dawn,
+P2,260.7,263.7,Fey Blessing,

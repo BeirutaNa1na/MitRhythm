@@ -1,0 +1,12 @@
+# Default RDM
+Phase,Start,End,Action,Target
+P1,53.1,59.1,Magick Barrier,
+P1,56.0,59.0,Surecast,
+P2,51.4,57.4,Magick Barrier,
+P2,141.5,144.5,Surecast,
+P2,182.8,188.8,Magick Barrier,
+P4,0.7,6.7,Magick Barrier,
+P6,113.0,119.0,Magick Barrier,
+P7,59.3,64.0,Magick Barrier,
+P7,191.3,197.3,Magick Barrier,
+P8,129.3,134.1,Magick Barrier,

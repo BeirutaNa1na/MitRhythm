@@ -1,0 +1,15 @@
+# Default DNC
+Phase,Start,End,Action,Target
+P1,21.5,24.5,Shield Samba,
+P1,56.0,59.0,Arm's Length,
+P1,132.0,135.0,Shield Samba,
+P2,57.5,60.5,Shield Samba,
+P2,141.5,144.5,Arm's Length,
+P2,178.0,186.0,Shield Samba,
+P5,21.0,24.0,Shield Samba,
+P6,50.0,53.0,Shield Samba,
+P6,141.0,144.0,Shield Samba,
+P7,60.5,63.5,Shield Samba,
+P7,191.5,194.5,Shield Samba,
+P7,192.6,195.6,Improvisation,
+P8,103.0,106.0,Shield Samba,

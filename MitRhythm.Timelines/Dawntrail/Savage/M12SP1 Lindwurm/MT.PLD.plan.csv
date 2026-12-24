@@ -1,0 +1,25 @@
+# MT PLD
+Phase,Start,End,Action,Target
+P1,12.3,15.3,Reprisal,
+P1,14.9,17.9,Passage of Arms,
+P1,35.0,38.0,Rampart,
+P1,38.0,41.0,Bulwark,
+P1,42.4,45.4,Holy Sheltron,
+P1,83.1,86.1,Reprisal,
+P1,90.6,93.6,Guardian,
+P1,95.6,98.6,Holy Sheltron,
+P1,101.6,104.6,Intervention,OtherTank
+P1,104.0,107.0,Divine Veil,
+P1,183.6,186.6,Reprisal,
+P1,225.9,228.9,Hallowed Ground,
+P1,238.5,241.5,Passage of Arms,
+P1,259.9,262.9,Reprisal,
+P1,264.8,267.8,Divine Veil,
+P1,266.5,269.5,Holy Sheltron,
+P1,288.9,291.9,Holy Sheltron,
+P1,316.8,319.8,Intervention,LowHP
+P1,321.6,324.6,Guardian,
+P1,322.4,325.4,Holy Sheltron,
+P1,341.4,344.4,Holy Sheltron,
+P1,368.6,371.6,Reprisal,
+P1,397.3,400.3,Divine Veil,

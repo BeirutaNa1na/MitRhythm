@@ -1,0 +1,71 @@
+# MT DRK
+Phase,Start,End,Action,Target
+P1,1.2,4.2,Provoke,
+P1,6.8,9.8,Reprisal,
+P1,12.1,14.4,Shadowed Vigil,
+P1,20.7,23.7,The Blackest Night,Self
+P1,20.8,23.8,Rampart,
+P1,22.5,25.5,Oblation,Self
+P1,31.7,39.1,Oblation,Self
+P1,82.9,85.9,Reprisal,
+P1,107.6,109.6,Dark Missionary,
+P1,120.0,123.0,Oblation,LowHP
+P1,132.8,135.8,Rampart,
+P1,138.6,141.6,Shadowed Vigil,
+P1,138.6,141.4,Dark Mind,
+P1,141.6,144.4,The Blackest Night,Self
+P1,144.8,147.8,Oblation,OtherTank
+P2,0.2,3.2,Provoke,
+P2,8.1,10.7,Living Dead,
+P2,21.2,24.2,Reprisal,
+P2,73.1,76.1,Provoke,
+P2,76.5,79.5,Oblation,Self
+P2,115.4,118.4,Dark Missionary,
+P2,116.2,118.8,Reprisal,
+P2,125.3,128.5,Oblation,LowHP
+P2,176.2,179.2,Reprisal,
+P2,178.9,181.9,Oblation,LowHP
+P2,255.6,258.6,Oblation,LowHP
+P3,4.0,6.0,Reprisal,
+P3,25.9,28.9,Dark Missionary,
+P3,64.0,65.9,Reprisal,
+P3,72.6,75.6,Shadowed Vigil,
+P3,72.9,75.9,Rampart,
+P3,76.2,79.2,Dark Mind,
+P3,78.4,81.4,The Blackest Night,Self
+P3,78.9,81.9,Oblation,OtherTank
+P3,126.8,129.8,Oblation,Self
+P3,127.5,129.6,The Blackest Night,OtherTank
+P3,127.6,129.6,Reprisal,
+P3,139.7,142.7,Dark Missionary,
+P4,0.6,3.6,Provoke,
+P4,25.3,28.3,Reprisal,
+P4,53.2,56.0,Living Dead,
+P4,64.5,70.9,Oblation,Self
+P4,66.4,68.8,Dark Missionary,
+P4,88.5,91.5,Reprisal,
+P4,131.7,134.7,Shadowed Vigil,
+P4,150.6,153.8,Oblation,Self
+P4,150.8,152.8,The Blackest Night,Self
+P4,156.4,158.9,Dark Missionary,
+P5,0.0,2.8,Provoke,
+P5,4.2,7.2,Reprisal,
+P5,11.6,14.6,Oblation,Self
+P5,21.9,23.9,Dark Missionary,
+P5,47.8,50.8,Rampart,
+P5,52.7,55.7,Shadowed Vigil,
+P5,53.3,56.3,Oblation,Self
+P5,53.5,56.2,Dark Mind,
+P5,54.2,56.2,The Blackest Night,Self
+P5,67.0,70.0,Provoke,
+P5,74.8,77.8,Reprisal,
+P5,106.3,109.3,Oblation,LowHP
+P5,133.7,136.7,Dark Missionary,
+P5,139.1,142.1,Reprisal,
+P5,169.4,171.4,Living Dead,
+P5,170.0,173.0,Oblation,OtherTank
+P5,171.6,173.6,The Blackest Night,OtherTank
+P5,182.1,185.1,Provoke,
+P5,206.1,209.1,Reprisal,
+P5,212.0,215.0,Oblation,OtherTank
+P5,224.4,227.4,Dark Missionary,

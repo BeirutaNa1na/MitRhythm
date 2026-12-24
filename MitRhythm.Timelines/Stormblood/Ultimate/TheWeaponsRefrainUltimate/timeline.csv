@@ -1,0 +1,143 @@
+# Duty: TheWeaponsRefrainUltimate
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,Garuda,0x2212,,1,0.0
+P1,Slipstream,CastStart,Garuda,0x2212,11091,1,5.9
+P1,Slipstream,CastStart,Garuda,0x2212,11091,2,21.4
+P1,Garuda disappears,Untargetable,Garuda,0x2212,,1,34.7
+P1,Gigastorm,CastStart,Spiny Plume,0x2216,11078,1,37.6
+P1,Garuda appears,Targetable,Garuda,0x2212,,1,39.0
+P1,Mistral Shriek,CastStart,Garuda,0x2212,11092,1,39.0
+P1,Garuda disappears,Untargetable,Garuda,0x2212,,2,69.6
+P1,Garuda appears,Targetable,Garuda,0x2212,,2,73.9
+P1,Aerial Blast,CastStart,Garuda,0x2212,11093,1,74.0
+P1,Wicked Wheel,CastStart,Garuda,0x2212,11086,1,97.5
+P1,Slipstream,CastStart,Garuda,0x2212,11091,3,119.5
+P1,Garuda disappears,Untargetable,Garuda,0x2212,,3,129.1
+P1,Crimson Cyclone,CastStart,Ifrit,0x221A,11103,1,135.4
+P1,Garuda leaves (Mistral Song),Downtime,Garuda,0x2212,,1,34.7
+P1,Garuda leaves (Feather Rain),Downtime,Garuda,0x2212,,2,69.6
+P1,Garuda leaves (end of P1; Ifrit hittable 13.5s later in all 8 kills),Downtime,Garuda,0x2212,,3,129.1,,13.5
+P1,Potion before Ifrit appears,Potion,,,143,1,138
+P1,Mistral Song (OT stands in front),Damage,,,Tankbuster,1,11.5,OT,119,1,Magic
+P1,Mistral Song (the 6 behind; MT not hit),Damage,,,Light,1,11.5,6,71,1,Magic
+P1,Cyclone (OT),Damage,,,Light,1,28.0,OT,75,1,Magic
+P1,Downburst (MT),Damage,,,Light,1,28.2,MT,63,1,Physical
+P1,Cyclone (OT),Damage,,,Light,2,37.1,OT,77,1,Magic
+P1,Mistral Shriek,Damage,,,Light,1,42.9,All,83,1,Magic
+P1,Friction,Damage,,,Light,1,52.8,All,40,1,Magic
+P1,Friction,Damage,,,Light,2,59.0,All,70,1,Magic
+P1,Aerial Blast,Damage,,,Light,1,78.4,All,99,1,Magic
+P1,Mistral Song (both tanks in front),Damage,,,Light,2,100.4,Tanks,70,1,Magic
+P1,Mistral Song,Damage,,,Light,3,100.4,All,30,1,Magic
+P2,Ifrit appears,Targetable,Ifrit,0x221A,,1,0.0
+P2,Hellfire,CastStart,Ifrit,0x221A,11102,1,0.1
+P2,Eruption,CastStart,Ifrit,0x221A,11097,1,38.8
+P2,Ifrit disappears,Untargetable,Ifrit,0x221A,,1,58.7
+P2,Ifrit appears,Targetable,Ifrit,0x221A,,2,63.0
+P2,Hellfire,CastStart,Ifrit,0x221A,11102,2,63.0
+P2,Eruption,CastStart,Ifrit,0x221A,11097,2,77.5
+P2,Crimson Cyclone,CastStart,Ifrit,0x221A,11103,1,84.5
+P2,Ifrit disappears,Untargetable,Ifrit,0x221A,,2,95.2
+P2,Geocrush,CastStart,Titan,0x2217,11517,1,97.4
+P2,Ifrit leaves (Infernal Nails / Crimson Cyclone),Downtime,Ifrit,0x221A,,1,58.7
+P2,Ifrit leaves (end of P2; Titan hittable 7.6s later in all 8 kills),Downtime,Ifrit,0x221A,,2,95.2,,7.6
+P2,Vulcan Burst (knockback),Knockback,,,,1,11.9
+P2,Potion as Ifrit appears,Potion,,,8,1,0
+P2,Hellfire,Damage,,,Light,1,5.6,All,93,1,Magic
+P2,Incinerate (Ifrit's tank),Damage,,,Tankbuster,1,14.1,Tank,92,1,Magic
+P2,Incinerate (Ifrit's tank),Damage,,,Tankbuster,2,17.2,Tank,177,1,Magic
+P2,Incinerate (Ifrit's tank),Damage,,,Tankbuster,3,21.2,Tank,173,1,Magic
+P2,Infernal Surge (Infernal Nails as they die: players decide when; lands 50-55),Damage,,,Light,1,50.3,All,31,3@1.8,Magic
+P2,Hellfire,Damage,,,Light,2,68.5,All,102,1,Magic
+P3,Titan appears,Targetable,Titan,0x2217,,1,0.0
+P3,Earthen Fury,CastStart,Titan,0x2217,11152,1,0.1
+P3,Weight of the Land,CastStart,Titan,0x2217,11108,1,16.5
+P3,Titan disappears,Untargetable,Titan,0x2217,,1,22.5
+P3,Geocrush,CastStart,Titan,0x2217,11110,1,24.7
+P3,Titan appears,Targetable,Titan,0x2217,,2,30.1
+P3,Upheaval,CastStart,Titan,0x2217,11111,1,32.2
+P3,Granite Impact,CastStart,Granite Gaol,0x2219,11117,1,45.4
+P3,Weight of the Land,CastStart,Titan,0x2217,11108,2,62.2
+P3,Titan disappears,Untargetable,Titan,0x2217,,2,76.7
+P3,Geocrush,CastStart,Titan,0x2217,11110,2,78.9
+P3,Titan appears,Targetable,Titan,0x2217,,3,84.3
+P3,Granite Impact,CastStart,Granite Gaol,0x2219,11448,1,91.4
+P3,Titan disappears,Untargetable,Titan,0x2217,,3,115.5
+P3,Titan leaves (Geocrush),Downtime,Titan,0x2217,,1,22.5
+P3,Titan leaves (Geocrush),Downtime,Titan,0x2217,,2,76.7
+P3,Upheaval (knockback),Knockback,,,,1,36.7
+P3,Earthen Fury,Damage,,,Light,1,5.4,All,92,1,Magic
+P3,Rock Buster (Titan's tank),Damage,,,Light,1,12.4,Tank,45,1,Physical
+P3,Mountain Buster (Titan's tank),Damage,,,Tankbuster,1,15.5,Tank,119,1,Physical
+P3,Geocrush,Damage,,,Light,1,28.1,All,33,1,Magic
+P3,Upheaval,Damage,,,Light,1,36.7,All,27,1,Magic
+P3,Tumult (8 hits),Damage,,,Light,1,50.1,All,18,8@1.1,Magic
+P3,Geocrush,Damage,,,Light,2,82.3,All,37,1,Magic
+P3,Tumult (8 hits; lands 100.8-106.7 with the HP push),Damage,,,Light,2,105.0,All,19,8@1.1,Magic
+P4,Self-Detonate,CastStart,Magitek Bit,0x221D,11122,1,0.0
+P4,Blight,Ability,Lahabrea,0x221C,11123,1,11.2
+P4,Dark IV,CastStart,Lahabrea,0x221C,11124,1,20.2
+P4,Ultima,CastStart,The Ultima Weapon,0x221E,11147,1,38.5
+P4,Magitek Bits die (Lahabrea hittable at Dark IV),Downtime,Magitek Bit,0x221D,,1,9.0,,11.2
+P4,Lahabrea leaves (end of P4; The Ultima Weapon hittable 49.8s later in all 8 kills),Downtime,Lahabrea,0x221C,,1,33.4,,49.8
+P4,Potion before The Ultima Weapon appears,Potion,,,84,1,77
+P4,Ultima (every top kill uses tank LB3),Damage,,,Heavy,1,46.6,All,459,1,Magic,TankLB3
+P5,The Ultima Weapon appears,Targetable,The Ultima Weapon,0x221E,,1,0.0
+P5,Tank Purge,CastStart,The Ultima Weapon,0x221E,11143,1,0.1
+P5,Homing Lasers,CastStart,The Ultima Weapon,0x221E,11131,1,9.5
+P5,Ultimate Predation,CastStart,The Ultima Weapon,0x221E,11126,1,20.7
+P5,The Ultima Weapon disappears,Untargetable,The Ultima Weapon,0x221E,,1,28.1
+P5,Crimson Cyclone,CastStart,Ifrit,0x221A,11103,1,35.6
+P5,Wicked Wheel,CastStart,Garuda,0x2212,11086,1,35.6
+P5,The Ultima Weapon appears,Targetable,The Ultima Weapon,0x221E,,2,47.8
+P5,Eruption,CastStart,Ifrit,0x221A,11097,1,57.2
+P5,Radiant Plume,CastStart,The Ultima Weapon,0x221E,11133,1,67.3
+P5,Wicked Wheel,CastStart,Chirada,0x2213,11084,1,84.8
+P5,Mistral Shriek,CastStart,Garuda,0x2212,11092,1,86.8
+P5,Homing Lasers,CastStart,The Ultima Weapon,0x221E,11131,2,91.9
+P5,Ultimate Annihilation,CastStart,The Ultima Weapon,0x221E,11596,1,99.1
+P5,The Ultima Weapon disappears,Untargetable,The Ultima Weapon,0x221E,,2,106.5
+P5,The Ultima Weapon appears,Targetable,The Ultima Weapon,0x221E,,3,110.8
+P5,Weight of the Land,CastStart,Titan,0x2217,11108,1,110.9
+P5,Crimson Cyclone,CastStart,Ifrit,0x221A,11103,2,125.3
+P5,Tank Purge,CastStart,The Ultima Weapon,0x221E,11143,2,135.4
+P5,The Ultima Weapon disappears,Untargetable,The Ultima Weapon,0x221E,,3,143.4
+P5,The Ultima Weapon appears,Targetable,The Ultima Weapon,0x221E,,4,147.6
+P5,Homing Lasers,CastStart,The Ultima Weapon,0x221E,11131,3,151.8
+P5,Ultimate Suppression,CastStart,The Ultima Weapon,0x221E,11597,1,157.0
+P5,The Ultima Weapon disappears,Untargetable,The Ultima Weapon,0x221E,,4,164.4
+P5,Eruption,CastStart,Ifrit,0x221A,11097,2,168.8
+P5,Granite Impact,CastStart,Granite Gaol,0x2219,11448,1,177.9
+P5,Aetherochemical Laser,CastStart,The Ultima Weapon,0x221E,11140|11141|11142,1,178.9
+P5,Aetherochemical Laser,CastStart,The Ultima Weapon,0x221E,11140|11141|11142,2,183.0
+P5,Aetherochemical Laser,CastStart,The Ultima Weapon,0x221E,11140|11141|11142,3,187.2
+P5,Tank Purge,CastStart,The Ultima Weapon,0x221E,11143,3,194.4
+P5,The Ultima Weapon appears,Targetable,The Ultima Weapon,0x221E,,5,204.6
+P5,Ultima,CastStart,The Ultima Weapon,0x221E,11147,1,204.8
+P5,Aetheric Boom,CastStart,The Ultima Weapon,0x221E,11144,1,215.9
+P5,The Ultima Weapon leaves (Ultimate Predation),Downtime,The Ultima Weapon,0x221E,,1,28.1
+P5,The Ultima Weapon leaves (Ultimate Annihilation),Downtime,The Ultima Weapon,0x221E,,2,106.5
+P5,The Ultima Weapon leaves,Downtime,The Ultima Weapon,0x221E,,3,143.4
+P5,The Ultima Weapon leaves (Ultimate Suppression),Downtime,The Ultima Weapon,0x221E,,4,164.4
+P5,Aetheric Boom (knockback),Knockback,,,,1,220.7
+P5,Potion for the last burst,Potion,,,276,1,264
+P5,Tank Purge,Damage,,,Light,1,4.8,All,83,1,Magic
+P5,Homing Lasers (OT),Damage,,,Tankbuster,1,15.1,OT,143,1,Magic
+P5,Viscous Aetheroplasm (stack),Damage,,,Light,1,18.1,All,48,1,Magic
+P5,Tumult (8 hits),Damage,,,Light,1,80.8,All,19,8@1.1,Magic
+P5,Mistral Shriek,Damage,,,Light,1,90.7,All,93,1,Magic
+P5,Viscous Aetheroplasm (MT alone),Damage,,,Tankbuster,2,94.4,MT,164,1,Magic
+P5,Homing Lasers (MT),Damage,,,Tankbuster,2,97.5,MT,145,1,Magic
+P5,Flaming Crush (stack),Damage,,,Light,1,116.8,All,48,1,Magic
+P5,Tank Purge,Damage,,,Light,2,140.1,All,84,1,Magic
+P5,Homing Lasers (OT),Damage,,,Tankbuster,3,154.8,OT,145,1,Magic
+P5,Mistral Song (both tanks in front),Damage,,,Light,1,175.3,Tanks,74,1,Magic
+P5,Mistral Song,Damage,,,Light,2,175.3,All,30,1,Magic
+P5,Flaming Crush (stack; 7 players),Damage,,,Light,2,194.0,7,56,1,Magic
+P5,Tank Purge,Damage,,,Light,3,199.2,All,83,1,Magic
+P5,Ultima (every top kill uses tank LB3),Damage,,,Heavy,1,212.7,All,510,1,Magic,TankLB3
+P5,Aetheroplasm (every top kill uses tank LB1),Damage,,,Light,1,223.4,All,82,1,Magic,TankLB1
+P5,Aetheroplasm (every top kill uses tank LB1),Damage,,,Light,2,226.6,All,80,1,Magic,TankLB1
+P5,Viscous Aetheroplasm (stack),Damage,,,Light,2,254.5,All,49,1,Magic
+P5,Viscous Aetheroplasm (stack),Damage,,,Light,3,274.5,All,49,1,Magic
+P5,Viscous Aetheroplasm (stack; only kills that last this long),Damage,,,Light,4,294.5,All,54,1,Magic

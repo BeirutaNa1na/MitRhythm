@@ -1,0 +1,10 @@
+# M2 (Feint consensus of 5 kills)
+Phase,Start,End,Action,Target
+P1,82.0,85.0,Feint,
+P2,22.0,25.0,Feint,
+P2,115.0,118.0,Feint,
+P3,63.0,66.0,Feint,
+P4,67.0,70.0,Feint,
+P5,30.5,33.5,Feint,
+P5,147.5,150.5,Feint,
+P5,238.3,241.3,Feint,

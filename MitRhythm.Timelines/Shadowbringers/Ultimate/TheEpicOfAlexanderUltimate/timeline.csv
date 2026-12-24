@@ -1,0 +1,137 @@
+# Duty: TheEpicofAlexanderUltimate
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,Living Liquid,0x2C47,,1,0.0
+P1,Cascade,CastStart,Living Liquid,0x2C47,18470,1,15.0
+P1,Jagd Dolls appear,Targetable,Jagd Doll,0x2C4A,,1,34.2
+P1,Hand of Pain,CastStart,Liquid Hand,0x2C48,18477,1,39.5
+P1,Protean Wave,CastStart,Living Liquid,0x2C47,18466,1,66.6
+P1,Hand of Pain,CastStart,Liquid Hand,0x2C48,18477,2,66.7
+P1,Hand of Pain,CastStart,Liquid Hand,0x2C48,18477,3,85.9
+P1,Cascade,CastStart,Living Liquid,0x2C47,18470,2,87.5
+P1,Living Liquid gone (end of P1),Gone,Living Liquid,0x2C47,,1,106.5
+P1,Living Liquid leaves (end of P1; Brute Justice / Cruise Chaser hittable ~34.5s later in 10 kills),Downtime,Living Liquid,0x2C47,,1,106.5,,34.5
+P1,Fluid Swing (Living Liquid's tank),Damage,,,Tankbuster,1,11.7,Tank,56,1
+P1,Cascade,Damage,,,Light,1,20.1,All,92,1
+P1,Fluid Swing + Fluid Strike (each tank),Damage,,,Tankbuster,1,38.0,Tanks,56,1
+P1,Protean Wave (one tank takes the first; ~236%),Damage,,,Tankbuster,1,39.1,Tank,236,1
+P1,Fluid Swing + Fluid Strike (each tank),Damage,,,Tankbuster,1,57.3,Tanks,57,1
+P1,Splash (3 hits; 15-22% each),Damage,,,Light,1,81.2,All,22,3@2.25
+P1,Drainage (both tanks),Damage,,,Tankbuster,1,86.9,Tanks,81,1
+P1,Cascade,Damage,,,Light,1,92.6,All,92,1
+P2,Alpha Sword (Limit Cut),Ability,Cruise Chaser,0x2C4E,18484,1,7.4
+P2,Alpha Sword (Limit Cut),Ability,Cruise Chaser,0x2C4E,18484,2,12.1
+P2,Alpha Sword (Limit Cut),Ability,Cruise Chaser,0x2C4E,18484,3,16.7
+P2,Alpha Sword (Limit Cut),Ability,Cruise Chaser,0x2C4E,18484,4,21.3
+P2,J Kick,Ability,Brute Justice,0x2C4C,18516,1,26.0
+P2,J Kick,Damage,,,Light,1,27.2,All,75,1
+P3,Brute Justice appears,Targetable,Brute Justice,0x2C4C,,1,0.0
+P3,Cruise Chaser appears,Targetable,Cruise Chaser,0x2C4E,,1,0.0
+P3,Whirlwind,CastStart,Cruise Chaser,0x2C4E,18882,1,5.1
+P3,Judgment Nisi,CastStart,Brute Justice,0x2C4C,18494,1,8.2
+P3,Link-Up,CastStart,Brute Justice,0x2C4C,18495,1,15.3
+P3,Optical Sight,CastStart,Cruise Chaser,0x2C4E,18479,1,24.3
+P3,Photon,CastStart,Cruise Chaser,0x2C4E,18486,1,30.4
+P3,Spin Crusher,CastStart,Cruise Chaser,0x2C4E,19058,1,40.6
+P3,Missile Command,CastStart,Brute Justice,0x2C4C,18509,1,52.5
+P3,Verdict,CastStart,Brute Justice,0x2C4C,18491,1,75.6
+P3,Limit Cut,CastStart,Cruise Chaser,0x2C4E,18483,1,82.7
+P3,Flarethrower,CastStart,Brute Justice,0x2C4C,18501,1,82.8
+P3,Whirlwind,CastStart,Cruise Chaser,0x2C4E,18882,2,94.9
+P3,Propeller Wind,CastStart,Cruise Chaser,0x2C4E,18482,1,120.0
+P3,Gavel,CastStart,Brute Justice,0x2C4C,18492,1,123.1
+P3,Photon,CastStart,Cruise Chaser,0x2C4E,18486,2,135.3
+P3,Brute Justice disappears,Untargetable,Brute Justice,0x2C4C,,1,141.2
+P3,Cruise Chaser disappears,Untargetable,Cruise Chaser,0x2C4E,,1,142.6
+P3,Brute Justice leaves (end of P3; Alexander Prime hittable ~27.4s later),Downtime,Brute Justice,0x2C4C,,1,141.2,,27.4
+P3,Cruise Chaser leaves (end of P3; Alexander Prime hittable ~26.7s later),Downtime,Cruise Chaser,0x2C4E,,1,142.6,,26.7
+P3,Whirlwind,Damage,,,Light,1,10.0,All,62,1
+P3,Whirlwind,Damage,,,Light,1,99.7,All,63,1
+P4,Temporal Stasis,CastStart,Alexander Prime,0x2C53,18522,1,7.5
+P4,Potion before Temporal Stasis freezes the party (it lasts into Alexander Prime's first window),Potion,,,16.2,1,12
+P4,Temporal Stasis: the party is frozen,NoAction,,,26.0,1,16.3
+P5,Alexander Prime appears,Targetable,Alexander Prime,0x2C53,,1,0.0
+P5,Chastening Heat,CastStart,Alexander Prime,0x2C53,19072,1,5.3
+P5,Inception Formation,CastStart,Alexander Prime,0x2C53,18543,1,22.8
+P5,Alexander Prime disappears (Inception),Untargetable,Alexander Prime,0x2C53,,1,29.9
+P5,Judgment Crystal,CastStart,Alexander Prime,0x2C53,18523,1,38.3
+P5,Inception,CastStart,Alexander Prime,0x2C53,18526,1,65.0
+P5,Super Jump,CastStart,Brute Justice,0x2C4C,18505,1,83.3
+P5,Alexander Prime appears,Targetable,Alexander Prime,0x2C53,,2,89.5
+P5,Chastening Heat,CastStart,Alexander Prime,0x2C53,19072,2,94.7
+P5,Wormhole Formation,CastStart,Alexander Prime,0x2C53,18542,1,114.3
+P5,Alexander Prime disappears (Wormhole),Untargetable,Alexander Prime,0x2C53,,2,121.3
+P5,Limit Cut,CastStart,Cruise Chaser,0x2C4E,19215,1,124.7
+P5,Link-Up,CastStart,Brute Justice,0x2C4C,18495,1,126.7
+P5,Void of Repentance,CastStart,Alexander Prime,0x2C53,18534,1,129.8
+P5,Super Jump,CastStart,Brute Justice,0x2C4C,18505,2,135.9
+P5,Sacrament,CastStart,Alexander Prime,0x2C53,18519,1,140.9
+P5,Missile Command,CastStart,Brute Justice,0x2C4C,18509,1,152.5
+P5,Incinerating Heat,CastStart,Alexander Prime,0x2C53,19025,1,154.1
+P5,Alexander Prime appears,Targetable,Alexander Prime,0x2C53,,3,163.3
+P5,Mega Holy,CastStart,Alexander Prime,0x2C53,19075,1,168.0
+P5,Mega Holy,CastStart,Alexander Prime,0x2C53,19075,2,175.2
+P5,Summon Alexander,CastStart,Alexander Prime,0x2C53,19029,1,185.6
+P5,Alexander Prime disappears,Untargetable,Alexander Prime,0x2C53,,3,194.8
+P5,Cruise Chaser appears,Targetable,Cruise Chaser,0x2C4E,,1,196.0
+P5,Eternal Darkness,CastStart,Cruise Chaser,0x2C4E,18549,1,196.1
+P5,Brute Justice appears,Targetable,Brute Justice,0x2C4C,,1,196.9
+P5,Alexander Prime disappears (end of P5),Untargetable,Alexander Prime,0x2C53,,4,239.3
+P5,Alexander Prime leaves (Inception),Downtime,Alexander Prime,0x2C53,,1,29.9
+P5,Alexander Prime leaves (Wormhole),Downtime,Alexander Prime,0x2C53,,2,121.3
+P5,Alexander Prime leaves (end of P5; Perfect Alexander hittable ~71.2s later in 10 kills),Downtime,Alexander Prime,0x2C53,,4,239.3,,71.2
+P5,Potion when Alexander Prime appears (if it wasn't ready in Temporal Stasis),Potion,,,4,1,0
+P5,Cutscene after Divine Judgment,NoAction,,,310.5,1,253
+P5,Chastening Heat (the boss's target),Damage,,,Tankbuster,1,11.1,Tank,135,1
+P5,Divine Spear (3 hits on the tank in front; invulned in 5 of 10 kills),Damage,,,Tankbuster,1,14.3,Tank,410,3@2.1
+P5,Chastening Heat (the boss's target),Damage,,,Tankbuster,1,100.5,Tank,140,1
+P5,Divine Spear (3 hits on the tank in front; invulned in 3 of 10 kills),Damage,,,Tankbuster,1,105.7,Tank,410,3@2.1
+P5,Incinerating Heat (stack),Damage,,,Light,1,159.9,All,91,1
+P5,Mega Holy,Damage,,,Light,1,172.9,All,107,1
+P5,Mega Holy,Damage,,,Light,1,180.1,All,109,1
+P5,J Storm,Damage,,,Light,1,196.1,All,73,1
+P5,J Wave (every 3s while Brute Justice lives; 27% rising to 70%),Damage,,,Light,1,200.6,All,50,9@3.05
+P5,Divine Judgment (every top kill uses tank LB3 ~5s after Alexander Prime leaves),Damage,,,Heavy,1,252.9,All,496,1,,TankLB3
+P6,Perfect Alexander appears,Targetable,Perfect Alexander,0x2C55,,1,0.0
+P6,The Final Word,CastStart,Perfect Alexander,0x2C55,18557,1,10.2
+P6,Ordained Motion / Stillness,CastStart,Perfect Alexander,0x2C55,18558|18559,1,17.4
+P6,Ordained Motion / Stillness,CastStart,Perfect Alexander,0x2C55,18558|18559,2,28.5
+P6,Optical Sight,CastStart,Perfect Alexander,0x2C55,18570|18571,1,39.7
+P6,Optical Sight,CastStart,Perfect Alexander,0x2C55,18570|18571,2,45.8
+P6,Fate Projection Alpha,CastStart,Perfect Alexander,0x2C55,18555,1,58.7
+P6,Fate Calibration Alpha,CastStart,Perfect Alexander,0x2C55,18556,1,66.9
+P6,Perfect Alexander disappears (Fate Calibration Alpha),Untargetable,Perfect Alexander,0x2C55,,1,91.9
+P6,Perfect Alexander appears,Targetable,Perfect Alexander,0x2C55,,2,106.1
+P6,Ordained Capital Punishment,CastStart,Perfect Alexander,0x2C55,18578,1,111.4
+P6,Ordained Punishment,CastStart,Perfect Alexander,0x2C55,18577,1,118.5
+P6,Fate Projection Beta,CastStart,Perfect Alexander,0x2C55,19219,1,133.4
+P6,Fate Calibration Beta,CastStart,Perfect Alexander,0x2C55,19220,1,141.6
+P6,Perfect Alexander disappears (Fate Calibration Beta),Untargetable,Perfect Alexander,0x2C55,,2,179.6
+P6,Perfect Alexander appears,Targetable,Perfect Alexander,0x2C55,,3,205.8
+P6,Ordained Capital Punishment,CastStart,Perfect Alexander,0x2C55,18578,2,211.1
+P6,Ordained Punishment,CastStart,Perfect Alexander,0x2C55,18577,2,218.3
+P6,Almighty Judgment,CastStart,Perfect Alexander,0x2C55,18574,1,230.5
+P6,Irresistible Grace,CastStart,Perfect Alexander,0x2C55,18580,1,244.6
+P6,Ordained Capital Punishment,CastStart,Perfect Alexander,0x2C55,18578,3,256.8
+P6,Ordained Punishment,CastStart,Perfect Alexander,0x2C55,18577,3,264.0
+P6,Almighty Judgment,CastStart,Perfect Alexander,0x2C55,18574,2,272.9
+P6,Irresistible Grace,CastStart,Perfect Alexander,0x2C55,18580,2,287.0
+P6,Temporal Interference,CastStart,Perfect Alexander,0x2C55,18582,1,302.3
+P6,Perfect Alexander leaves (Fate Calibration Alpha),Downtime,Perfect Alexander,0x2C55,,1,91.9
+P6,Perfect Alexander leaves (Fate Calibration Beta),Downtime,Perfect Alexander,0x2C55,,2,179.6
+P6,Potion as Perfect Alexander appears,Potion,,,10,1,0
+P6,Potion with the last burst,Potion,,,285,1,268
+P6,The Final Word resolves (party stopped),NoAction,,,30.0,1,24.9
+P6,Fate Calibration Beta resolves (party stopped),NoAction,,,186.6,1,181.3
+P6,Optical Sight: Collective / Individual Reprobation,Damage,,,Light,1,45.1,All,66,1
+P6,Optical Sight: Collective / Individual Reprobation,Damage,,,Light,1,51.2,All,66,1
+P6,Fate Calibration Alpha resolves (Plaints of Obloquy / Solidarity / Severity: every player takes one),Damage,,,Light,1,99.7,All,70,1
+P6,Ordained Capital Punishment (shared by both tanks),Damage,,,Tankbuster,1,118.1,Tanks,52,3@1.05
+P6,Ordained Punishment,Damage,,,Tankbuster,1,124.6,Tank,135,1
+P6,Fate Calibration Beta resolves (Plaint of Solidarity on 5 / J Jump on 3),Damage,,,Light,1,189.3,All,54,1
+P6,Fate Calibration Beta: Collective / Individual Reprobation,Damage,,,Light,1,196.2,All,66,1
+P6,Ordained Capital Punishment (one tank; invulned in 7 of 10 kills),Damage,,,Tankbuster,1,217.2,Tank,110,3@1.1
+P6,Ordained Punishment,Damage,,,Tankbuster,1,223.3,Tank,137,1
+P6,Irresistible Grace (stack),Damage,,,Heavy,1,250.7,All,125,1
+P6,Ordained Capital Punishment (one tank),Damage,,,Tankbuster,1,263.5,Tank,110,3@1.1
+P6,Ordained Punishment,Damage,,,Tankbuster,1,270.1,Tank,139,1
+P6,Irresistible Grace (stack),Damage,,,Heavy,1,293.1,All,126,1

@@ -1,0 +1,52 @@
+# Default AST
+Phase,Start,End,Action,Target
+P1,3.4,6.4,Lightspeed,
+P1,16.0,19.0,Horoscope,
+P1,35.5,38.5,Lightspeed,
+P1,40.0,43.0,Neutral Sect,
+P1,40.5,43.5,Collective Unconscious,
+P1,40.5,43.5,Sun Sign,
+P1,48.1,51.1,Celestial Opposition,
+P1,62.3,65.3,Earthly Star,
+P1,70.2,73.2,Lightspeed,
+P1,89.0,92.0,Horoscope,
+P1,124.3,127.3,Earthly Star,
+P1,129.1,132.1,Lightspeed,
+P1,153.3,156.3,Horoscope,
+P1,159.0,162.0,Horoscope,
+P1,161.5,164.5,Celestial Opposition,
+P1,183.7,186.7,Collective Unconscious,
+P1,186.8,189.8,Helios Conjunction,Precast
+P1,188.4,191.4,Earthly Star,
+P1,203.2,206.2,Neutral Sect,
+P1,204.4,207.4,Sun Sign,
+P1,206.5,210.5,Helios Conjunction,Precast
+P1,208.1,211.1,Lightspeed,
+P1,215.2,218.2,Horoscope,
+P1,249.9,252.9,Earthly Star,
+P1,253.5,256.5,Lightspeed,
+P2,39.1,43.1,Helios Conjunction,Precast
+P2,44.3,47.3,Earthly Star,
+P2,47.3,50.3,Collective Unconscious,
+P2,60.9,63.9,Macrocosmos,
+P2,68.9,72.9,Helios Conjunction,Precast
+P2,76.5,79.5,Horoscope,
+P2,99.6,103.6,Helios Conjunction,Precast
+P2,106.3,109.3,Earthly Star,
+P2,118.4,121.4,Neutral Sect,
+P2,120.2,124.2,Helios Conjunction,Precast
+P3,0.0,3.0,Sun Sign,
+P3,1.7,4.3,Collective Unconscious,
+P3,8.7,12.7,Helios Conjunction,Precast
+P3,44.7,47.7,Lightspeed,
+P3,46.1,49.1,Earthly Star,
+P3,69.9,72.9,Celestial Opposition,
+P3,74.2,77.2,Horoscope,
+P3,82.3,85.3,Horoscope,
+P3,85.5,88.5,Lightspeed,
+P3,86.2,89.2,Helios Conjunction,Precast
+P3,86.7,89.7,Collective Unconscious,
+P3,106.3,109.3,Earthly Star,
+P3,170.6,173.6,Lightspeed,
+P3,179.1,182.1,Earthly Star,
+P3,191.7,194.7,Celestial Opposition,

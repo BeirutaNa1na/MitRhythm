@@ -1,0 +1,10 @@
+# Default NIN
+Phase,Start,End,Action,Target
+P1,101.7,104.7,Shade Shift,
+P2,24.0,31.0,Suiton,
+P3,94.5,97.5,Shade Shift,
+P5,153.0,156.0,Shade Shift,
+P5,158.3,165.3,Suiton,
+P5,191.0,198.0,Doton,
+P6,180.4,183.4,Shade Shift,
+P6,200.8,207.8,Suiton,

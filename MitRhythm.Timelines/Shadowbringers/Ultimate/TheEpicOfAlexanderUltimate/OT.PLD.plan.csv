@@ -1,0 +1,67 @@
+# OT PLD
+Phase,Start,End,Action,Target
+P1,8.1,11.1,Intervention,OtherTank
+P1,17.4,20.4,Passage of Arms,
+P1,22.3,25.3,Divine Veil,
+P1,42.5,45.5,Provoke,
+P1,43.1,46.1,Sentinel,
+P1,50.7,53.7,Reprisal,
+P1,53.1,56.1,Sheltron,
+P1,53.7,56.7,Intervention,OtherTank
+P1,67.5,70.5,Rampart,
+P1,78.0,81.0,Bulwark,
+P1,81.0,84.0,Sheltron,
+P1,107.9,110.9,Intervention,OtherTank
+P3,4.7,7.7,Reprisal,
+P3,30.1,33.1,Divine Veil,
+P3,42.2,45.2,Intervention,OtherTank
+P3,53.6,56.6,Rampart,
+P3,56.0,59.0,Sentinel,
+P3,58.5,61.5,Bulwark,
+P3,63.8,66.8,Sheltron,
+P3,71.8,74.8,Intervention,OtherTank
+P3,92.5,95.5,Reprisal,
+P3,98.5,101.5,Intervention,OtherTank
+P3,115.7,118.7,Sheltron,
+P3,137.8,140.8,Divine Veil,
+P3,141.0,144.0,Rampart,
+P3,141.6,144.6,Sheltron,
+P3,142.8,145.8,Passage of Arms,
+P5,1.0,4.0,Provoke,
+P5,8.6,11.6,Bulwark,
+P5,9.9,12.9,Sentinel,
+P5,11.4,14.4,Hallowed Ground,
+P5,19.7,22.7,Shirk,OtherTank
+P5,75.8,78.8,Intervention,LowHP
+P5,83.2,86.2,Rampart,
+P5,85.2,88.2,Sheltron,
+P5,109.4,112.4,Provoke,
+P5,166.8,169.8,Sentinel,
+P5,203.1,206.1,Rampart,
+P5,204.7,207.7,Intervention,LowHP
+P5,208.5,211.5,Divine Veil,
+P5,211.8,214.6,Reprisal,
+P5,222.3,225.3,Passage of Arms,
+P6,33.0,36.0,Divine Veil,
+P6,52.4,55.4,Intervention,OtherTank
+P6,93.5,96.5,Passage of Arms,
+P6,104.8,107.8,Rampart,
+P6,110.4,113.4,Sentinel,
+P6,113.0,116.0,Reprisal,
+P6,114.6,117.6,Bulwark,
+P6,115.1,118.1,Intervention,OtherTank
+P6,116.9,119.9,Sheltron,
+P6,120.4,123.4,Provoke,
+P6,180.1,183.1,Divine Veil,
+P6,215.6,218.6,Hallowed Ground,
+P6,220.3,223.3,Shirk,OtherTank
+P6,230.3,233.3,Reprisal,
+P6,241.0,244.0,Intervention,OtherTank
+P6,248.9,251.9,Passage of Arms,
+P6,270.9,273.9,Provoke,
+P6,276.3,279.3,Divine Veil,
+P6,277.6,280.6,Rampart,
+P6,278.8,281.8,Sentinel,
+P6,286.4,289.4,Sheltron,
+P6,287.0,290.0,Bulwark,
+P6,288.4,291.4,Reprisal,

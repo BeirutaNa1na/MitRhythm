@@ -1,0 +1,79 @@
+# MT WAR
+Phase,Start,End,Action,Target
+P1,6.6,9.6,Nascent Flash,OtherTank
+P1,15.7,18.7,Reprisal,
+P1,21.2,24.2,Holmgang,
+P1,29.9,32.9,Thrill of Battle,
+P1,32.4,35.4,Shake It Off,
+P1,33.1,36.1,Bloodwhetting,
+P1,56.0,59.0,Arm's Length,
+P1,73.0,76.0,Nascent Flash,OtherTank
+P1,82.3,85.3,Reprisal,
+P1,95.1,98.1,Rampart,
+P1,98.1,101.1,Bloodwhetting,
+P1,119.0,122.0,Shake It Off,
+P1,123.5,126.5,Nascent Flash,LowHP
+P2,11.9,14.9,Reprisal,
+P2,13.8,16.8,Bloodwhetting,
+P2,54.8,57.8,Rampart,
+P2,56.1,59.1,Shake It Off,
+P2,57.8,60.8,Thrill of Battle,
+P2,58.4,61.4,Bloodwhetting,
+P2,79.9,82.9,Holmgang,
+P2,86.5,89.5,Bloodwhetting,
+P2,141.5,144.5,Arm's Length,
+P2,183.5,186.5,Shake It Off,
+P3,3.7,6.7,Nascent Flash,OtherTank
+P3,19.7,22.3,Reprisal,
+P3,46.6,49.6,Nascent Flash,LowHP
+P3,69.0,72.0,Rampart,
+P3,76.5,79.5,Thrill of Battle,
+P3,77.2,80.2,Bloodwhetting,
+P3,79.9,82.5,Reprisal,
+P4,3.7,6.7,Shake It Off,
+P4,4.4,7.4,Provoke,
+P4,21.7,24.7,Nascent Flash,OtherTank
+P4,34.7,37.7,Rampart,
+P5,12.5,15.5,Shake It Off,
+P5,14.7,17.7,Reprisal,
+P5,18.0,21.0,Nascent Flash,LowHP
+P6,13.7,16.7,Bloodwhetting,
+P6,43.5,46.5,Shake It Off,
+P6,54.9,57.9,Nascent Flash,LowHP
+P6,69.9,72.9,Holmgang,
+P6,79.9,82.9,Bloodwhetting,
+P6,83.7,86.7,Shirk,OtherTank
+P6,135.7,138.7,Shake It Off,
+P6,139.4,142.4,Nascent Flash,LowHP
+P6,187.9,190.9,Reprisal,
+P7,2.9,5.9,Bloodwhetting,
+P7,30.1,33.1,Rampart,
+P7,36.9,39.9,Bloodwhetting,
+P7,54.4,57.4,Shake It Off,
+P7,61.0,64.0,Reprisal,
+P7,102.3,105.3,Thrill of Battle,
+P7,104.6,107.6,Bloodwhetting,
+P7,124.1,127.1,Rampart,
+P7,135.0,138.0,Reprisal,
+P7,137.6,140.6,Holmgang,
+P7,138.2,141.2,Nascent Flash,OtherTank
+P7,191.6,194.6,Shake It Off,
+P7,192.8,195.8,Nascent Flash,LowHP
+P8,10.8,13.8,Rampart,
+P8,25.3,28.3,Bloodwhetting,
+P8,29.9,32.9,Provoke,
+P8,49.9,52.9,Reprisal,
+P8,64.8,67.8,Bloodwhetting,
+P8,80.7,83.7,Provoke,
+P8,100.9,103.9,Rampart,
+P8,102.6,105.6,Thrill of Battle,
+P8,104.9,107.9,Bloodwhetting,
+P8,114.7,117.7,Provoke,
+P8,124.6,127.6,Shake It Off,
+P8,131.1,134.1,Reprisal,
+P8,143.9,146.9,Shirk,OtherTank
+P8,172.9,175.9,Provoke,
+P8,185.2,188.2,Holmgang,
+P8,186.7,189.7,Nascent Flash,OtherTank
+P8,199.2,202.2,Reprisal,
+P8,216.8,219.8,Shake It Off,

@@ -1,0 +1,42 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+	<PropertyGroup>
+		<Version>0.1.0.0</Version>
+		<Authors>Beiruta</Authors>
+		<Description>Shows your raid plan as a rhythm-game lane.</Description>
+		<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+		<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+		<EnableWindowsTargeting>true</EnableWindowsTargeting>
+		<AssemblyName>MitRhythm</AssemblyName>
+		<RootNamespace>MitRhythm</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>$(MSBuildThisFileDirectory)..\bin\MitRhythm\$(Configuration)\</OutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="ECommons" Version="3.2.1.26" />
+		<Reference Include="Dalamud.Common" Private="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="System.Numerics" />
+		<Using Include="Dalamud.Interface" />
+		<Using Include="Dalamud.Bindings.ImGui" />
+		<Using Include="Newtonsoft.Json" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Built-in timelines and plans, read from the plugin folder next to the player's own Timelines folder. -->
+		<None Include="..\MitRhythm.Timelines\**\*.csv" Link="Timelines\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+		<None Include="images\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<!-- Dalamud brings everything else; only ECommons goes next to the plugin. -->
+	<Target Name="PruneOutputDlls" AfterTargets="ResolveReferences">
+		<ItemGroup>
+			<ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)' != 'ECommons'" />
+		</ItemGroup>
+	</Target>
+</Project>

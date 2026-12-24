@@ -1,0 +1,58 @@
+# OT GNB
+Phase,Start,End,Action,Target
+P1,4.9,7.9,Heart of Corundum,OtherTank
+P1,57.7,60.7,Heart of Corundum,Self
+P1,78.0,81.0,Heart of Light,
+P1,90.0,93.0,Reprisal,
+P1,107.7,110.7,Superbolide,
+P1,120.8,123.8,Rampart,
+P1,121.5,124.5,Camouflage,
+P2,8.9,11.9,Heart of Corundum,Self
+P2,26.2,29.2,Provoke,
+P2,64.3,67.3,Heart of Corundum,Self
+P2,66.1,69.1,Reprisal,
+P2,89.3,92.3,Rampart,
+P2,89.9,92.9,Camouflage,
+P2,91.9,94.9,Heart of Corundum,Self
+P2,104.3,107.3,Heart of Light,
+P3,29.4,32.4,Heart of Corundum,OtherTank
+P3,50.7,53.7,Reprisal,
+P3,71.7,74.7,Heart of Corundum,OtherTank
+P3,86.1,89.1,Heart of Light,
+P3,108.6,111.6,Heart of Corundum,OtherTank
+P3,111.7,114.7,Reprisal,
+P4,13.3,16.3,Heart of Corundum,OtherTank
+P4,21.5,24.5,Reprisal,
+P4,21.5,24.5,Heart of Light,
+P5,0.8,3.8,Provoke,
+P5,6.3,9.3,Superbolide,
+P5,74.8,77.8,Rampart,
+P5,75.4,78.4,Camouflage,
+P5,87.8,90.8,Heart of Corundum,Self
+P5,88.4,91.4,Shirk,OtherTank
+P5,102.2,105.2,Heart of Light,
+P5,184.2,187.2,Heart of Corundum,OtherTank
+P5,192.3,195.3,Heart of Light,
+P5,210.2,213.2,Heart of Corundum,OtherTank
+P5,252.4,255.4,Rampart,
+P5,253.1,256.1,Camouflage,
+P5,258.7,261.7,Heart of Corundum,Self
+P5,260.5,263.5,Provoke,
+P5,268.6,271.6,Shirk,OtherTank
+P5,282.5,285.5,Heart of Light,
+P6,5.2,8.2,Reprisal,
+P6,26.6,29.6,Rampart,
+P6,27.3,30.3,Camouflage,
+P6,41.4,44.4,Heart of Corundum,Self
+P6,78.2,81.2,Heart of Light,
+P6,82.4,85.4,Superbolide,
+P6,84.8,87.8,Reprisal,
+P6,86.5,89.5,Heart of Corundum,OtherTank
+P6,119.0,122.0,Heart of Corundum,Self
+P6,146.9,149.9,Rampart,
+P6,147.5,150.5,Camouflage,
+P6,154.2,157.2,Reprisal,
+P6,154.8,157.8,Heart of Corundum,Self
+P6,177.8,180.8,Heart of Light,
+P6,182.0,185.0,Heart of Corundum,LowHP
+P6,224.4,227.4,Heart of Corundum,LowHP

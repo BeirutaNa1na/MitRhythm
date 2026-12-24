@@ -1,0 +1,16 @@
+# Default NIN
+Phase,Start,End,Action,Target
+P1,47.1,50.1,Shade Shift,
+P1,76.0,83.0,Hyosho Ranryu,
+P1,151.9,158.9,Suiton,
+P2,53.6,56.6,Shade Shift,
+P2,67.0,74.0,Suiton,
+P2,155.9,162.9,Hyosho Ranryu,
+P2,177.2,180.2,Shade Shift,
+P2,272.8,279.8,Suiton,
+P3,66.2,69.2,Shade Shift,
+P3,162.1,169.1,Raiton,
+P4,134.4,137.4,Shade Shift,
+P4,143.4,150.4,Suiton,
+P5,99.6,102.6,Shade Shift,
+P5,238.3,241.3,Shade Shift,

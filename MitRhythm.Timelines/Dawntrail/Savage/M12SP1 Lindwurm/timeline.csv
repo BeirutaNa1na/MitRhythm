@@ -1,0 +1,51 @@
+# Duty: AACHeavyweightM4Savage
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,Lindwurm,0x4AFB,,1,0.0
+P1,The Fixer,CastStart,Lindwurm,0x4AFB,46295,1,11.0
+P1,Mortal Slayer,CastStart,Lindwurm,0x4AFB,46229,1,29.3
+P1,Grotesquerie: Act 1,CastStart,Lindwurm,0x4AFB,48829,1,67.7
+P1,The Fixer,CastStart,Lindwurm,0x4AFB,46295,2,103.2
+P1,Grotesquerie: Act 2,CastStart,Lindwurm,0x4AFB,48830,1,117.5
+P1,Cruel Coil,CastStart,Lindwurm,0x4AFB,46266,1,132.7
+P1,Splattershed,CastStart,Lindwurm,0x4AFB,47556,1,183.6
+P1,Grotesquerie: Act 3,CastStart,Lindwurm,0x4AFB,48831,1,203.9
+P1,Lindwurm disappears,Untargetable,Lindwurm,0x4AFB,,1,210.0
+P1,Lindwurm appears,Targetable,Lindwurm,0x4AFB,,1,222.3
+P1,The Fixer,CastStart,Lindwurm,0x4AFB,46295,3,236.5
+P1,Grotesquerie: Curtain Call,CastStart,Lindwurm,0x4AFB,48832,1,250.7
+P1,Splattershed,CastStart,Lindwurm,0x4AFB,47555,2,285.2
+P1,Mortal Slayer,CastStart,Lindwurm,0x4AFB,46229,2,304.5
+P1,Slaughtershed,CastStart,Lindwurm,0x4AFB,46278,1,337.7
+P1,Slaughtershed,CastStart,Lindwurm,0x4AFB,46278,2,366.7
+P1,Slaughtershed,CastStart,Lindwurm,0x4AFB,46278,3,395.6
+P1,Lindwurm leaves (Grotesquerie: Act 3),Downtime,Lindwurm,0x4AFB,,1,210.0
+P1,The Fixer,Damage,,,Heavy,1,17.2,All,182,,Magic
+P1,Mortal Slayer (each tank in one of the four waves),Damage,,,Tankbuster,1,41.9,Tanks,180,4@3.0,Magic
+P1,Dramatic Lysis + Fourth-Wall Fusion,Damage,,,Heavy,1,89.4,All,139,,Magic
+P1,Fourth-Wall Fusion,Damage,,,,1,98.6,NonTanks,84,,Magic
+P1,Visceral Burst,Damage,,,Tankbuster,1,98.8,Tanks,274,,Magic
+P1,The Fixer,Damage,,,Heavy,2,109.4,All,179,,Magic
+P1,Splattershed,Damage,,,,1,189.3,All,88,,Magic
+P1,Metamitosis + Dramatic Lysis,Damage,,,,1,220.1,All,25,,Magic
+P1,Split Scourge,Damage,,,Tankbuster,1,230.0,Tanks,157,,Magic
+P1,Venomous Scourge,Damage,,,,1,232.8,NonTanks,81,,Magic
+P1,The Fixer,Damage,,,Heavy,3,242.7,All,182,,Magic
+P1,Cell Shedding + Ravenous Reach,Damage,,,Heavy,1,268.7,4,144,,Magic
+P1,Dramatic Lysis,Damage,,,Heavy,1,269.4,4,148,,Magic
+P1,Dramatic Lysis,Damage,,,,2,277.0,All,60,,Magic
+P1,Splattershed,Damage,,,,2,290.8,All,91,,Magic
+P1,Mortal Slayer (each tank in one of the four waves),Damage,,,Tankbuster,2,317.0,Tanks,180,4@3.0,Magic
+P1,Slaughtershed,Damage,,,,1,343.4,All,116,,Magic
+P1,Dramatic Lysis + Fourth-Wall Fusion,Damage,,,,2,352.4,All,81,,Magic
+P1,Potion for the six-minute burst,Potion,,,368,1,355.0
+P1,Raptor Knuckles,Damage,,,,1,358.4,All,17,,Physical
+P1,Raptor Knuckles (knockback),Knockback,,,,1,358.4
+P1,Raptor Knuckles,Damage,,,,2,363.0,All,17,,Physical
+P1,Raptor Knuckles (knockback),Knockback,,,,2,363.0
+P1,Slaughtershed,Damage,,,Heavy,2,372.3,All,121,,Magic
+P1,Dramatic Lysis + Fourth-Wall Fusion,Damage,,,,3,381.3,All,81,,Magic
+P1,Raptor Knuckles,Damage,,,,3,387.3,All,17,,Physical
+P1,Raptor Knuckles (knockback),Knockback,,,,3,387.3
+P1,Raptor Knuckles,Damage,,,,4,391.9,All,17,,Physical
+P1,Raptor Knuckles (knockback),Knockback,,,,4,391.9
+P1,Slaughtershed,Damage,,,Heavy,3,401.3,All,121,,Magic

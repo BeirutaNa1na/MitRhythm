@@ -1,0 +1,22 @@
+# OT PLD
+Phase,Start,End,Action,Target
+P1,16.2,19.2,Guardian,
+P1,18.4,21.4,Holy Sheltron,
+P1,25.6,28.6,Shirk,OtherTank
+P1,43.8,46.8,Reprisal,
+P1,135.6,138.6,Reprisal,
+P1,141.5,144.5,Divine Veil,
+P1,217.4,220.4,Guardian,
+P1,219.3,222.3,Holy Sheltron,
+P1,256.1,259.1,Reprisal,
+P1,279.5,282.5,Divine Veil,
+P1,295.9,298.9,Holy Sheltron,
+P1,296.5,299.5,Rampart,
+P1,308.9,311.9,Bulwark,
+P1,311.0,314.0,Holy Sheltron,
+P1,330.0,333.0,Holy Sheltron,
+P1,345.4,348.4,Reprisal,
+P1,406.1,409.1,Reprisal,
+P1,406.1,409.1,Divine Veil,
+P1,410.6,413.6,Guardian,
+P1,496.1,499.1,Reprisal,

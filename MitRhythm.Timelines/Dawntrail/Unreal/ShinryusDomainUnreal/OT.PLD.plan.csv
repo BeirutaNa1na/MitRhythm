@@ -1,0 +1,21 @@
+# OT PLD
+Phase,Start,End,Action,Target
+P1,13.4,16.4,Reprisal,
+P1,17.3,20.3,Divine Veil,
+P1,105.8,108.8,Guardian,
+P1,106.4,109.4,Holy Sheltron,
+P1,115.9,118.9,Divine Veil,
+P1,198.9,201.9,Provoke,
+P1,270.9,273.9,Hallowed Ground,
+P2,61.8,64.8,Intervention,OtherTank
+P2,67.6,70.6,Divine Veil,
+P2,75.5,78.5,Provoke,
+P2,83.1,86.1,Intervention,OtherTank
+P2,83.7,86.7,Rampart,
+P2,106.0,109.0,Provoke,
+P3,0.0,3.0,Holy Sheltron,
+P3,1.6,4.6,Passage of Arms,
+P3,55.4,58.4,Intervention,OtherTank
+P3,56.9,59.9,Provoke,
+P3,67.6,70.6,Divine Veil,
+P3,103.1,106.1,Guardian,

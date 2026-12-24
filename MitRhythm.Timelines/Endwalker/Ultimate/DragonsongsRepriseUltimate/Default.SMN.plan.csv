@@ -1,0 +1,4 @@
+# Default SMN
+Phase,Start,End,Action,Target
+P1,56.0,59.0,Surecast,
+P2,141.5,144.5,Surecast,

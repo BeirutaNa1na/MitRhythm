@@ -1,0 +1,35 @@
+# OT GNB
+Phase,Start,End,Action,Target
+P1,8.9,11.9,Heart of Stone,Self
+P1,21.1,24.1,Provoke,
+P1,23.4,26.4,Nebula,
+P1,24.0,27.0,Camouflage,
+P1,28.9,31.9,Reprisal,
+P1,47.8,50.8,Heart of Light,
+P1,95.5,98.5,Heart of Stone,Self
+P2,0.9,3.9,Provoke,
+P2,13.2,16.2,Superbolide,
+P2,42.5,45.3,Heart of Light,
+P3,47.7,50.7,Heart of Light,
+P3,53.7,56.7,Provoke,
+P3,108.0,111.0,Nebula,
+P3,108.6,111.6,Camouflage,
+P3,110.0,113.0,Rampart,
+P3,110.7,113.7,Heart of Stone,Self
+P4,80.3,83.3,Heart of Light,
+P5,0.4,3.4,Camouflage,
+P5,4.7,7.7,Rampart,
+P5,12.0,15.0,Heart of Stone,Self
+P5,85.2,88.2,Provoke,
+P5,127.6,130.6,Heart of Light,
+P5,151.8,154.8,Superbolide,
+P5,171.6,174.6,Heart of Stone,Self
+P5,213.5,216.5,Camouflage,
+P5,214.2,217.2,Rampart,
+P5,214.8,217.8,Nebula,
+P5,216.0,219.0,Heart of Stone,Self
+P5,237.6,240.6,Reprisal,
+P5,241.7,244.7,Heart of Stone,Self
+P5,261.7,264.7,Shirk,OtherTank
+P5,268.5,271.5,Heart of Stone,Self
+P5,269.8,272.8,Heart of Light,

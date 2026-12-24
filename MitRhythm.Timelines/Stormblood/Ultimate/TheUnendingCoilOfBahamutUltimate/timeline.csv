@@ -1,0 +1,149 @@
+# Duty: TheUnendingCoilofBahamutUltimate
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,Twintania,0x1FDF,,1,0.0
+P1,Twister,CastStart,Twintania,0x1FDF,9898,1,11.0
+P1,Fireball,Ability,Twintania,0x1FDF,9900,1,16.2
+P1,Death Sentence,CastStart,Twintania,0x1FDF,9897,1,20.3
+P1,Generate,CastStart,Twintania,0x1FDF,9902,1,41.6
+P1,Death Sentence,CastStart,Twintania,0x1FDF,9897,2,55.8
+P1,Fireball,Ability,Twintania,0x1FDF,9900,2,90.8
+P1,Death Sentence,CastStart,Twintania,0x1FDF,9897,3,96.0
+P1,Twister,CastStart,Twintania,0x1FDF,9898,2,111.3
+P1,Twintania disappears,Untargetable,Twintania,0x1FDF,,1,126.5
+P1,Twintania leaves (end of P1; Nael Deus Darnus hittable 21.9s later in all 11 kills),Downtime,Twintania,0x1FDF,,1,126.5,,21.9
+P1,Heavensfall (knockback),Knockback,,,,1,135.3
+P1,Fireball (stack; the tanks stay out),Damage,,,Light,1,16.9,NonTanks,116,1,Magic
+P1,Death Sentence (Twintania's tank),Damage,,,Tankbuster,1,25.2,Tank,89,1,Physical
+P1,Death Sentence (Twintania's tank),Damage,,,Tankbuster,2,60.7,Tank,91,1,Physical
+P1,Fireball (stack),Damage,,,Light,2,91.5,6,97,1,Magic
+P1,Death Sentence (Twintania's tank),Damage,,,Tankbuster,3,100.9,Tank,89,1,Physical
+P1,Heavensfall,Damage,,,Light,1,135.3,All,73,1,Magic
+P1,Meteor Stream (4 players),Damage,,,Light,1,141.0,4,78,1,Physical
+P1,Meteor Stream (the other 4),Damage,,,Light,2,144.2,4,71,1,Physical
+P2,Dalamud Dive,Ability,Nael Deus Darnus,0x1FE1,9921,1,0.0
+P2,Nael Deus Darnus appears,Targetable,Nael Deus Darnus,0x1FE1,,1,2.0
+P2,Bahamut's Claw,Ability,Nael Deus Darnus,0x1FE1,9909,1,2.2
+P2,Bahamut's Favor,CastStart,Nael Deus Darnus,0x1FE1,9922,1,8.3
+P2,Bahamut's Claw,Ability,Nael Deus Darnus,0x1FE1,9909,2,38.8
+P2,Bahamut's Claw,Ability,Nael Deus Darnus,0x1FE1,9909,3,75.1
+P2,Raven Dive,Ability,Nael Deus Darnus,0x1FE1,9918,1,86.3
+P2,Ravensbeak,CastStart,Nael Deus Darnus,0x1FE1,9910,1,110.5
+P2,Nael Deus Darnus disappears,Untargetable,Nael Deus Darnus,0x1FE1,,1,116.6
+P2,Nael leaves (end of P2; Bahamut Prime hittable 16.3s later in all 11 kills),Downtime,Nael Deus Darnus,0x1FE1,,1,116.6,,16.3
+P2,Potion before Bahamut Prime appears,Potion,,,133,1,127
+P2,Seventh Umbral Era (knockback),Knockback,,,,1,122.1
+P2,Thermionic Beam,Damage,,,Light,1,53.6,All,77,1,Magic
+P2,Ravensbeak (Nael's tank),Damage,,,Tankbuster,1,114.6,Tank,95,1,Physical
+P2,Seventh Umbral Era,Damage,,,Light,1,122.1,All,79,1,Magic
+P2,Calamitous Flame (3 hits),Damage,,,Light,1,125.1,All,43,3@1.1,Magic
+P2,Calamitous Blaze (every top kill uses tank LB3),Damage,,,Heavy,1,130.1,All,170,1,Magic,TankLB3
+P3,Bahamut Prime appears,Targetable,Bahamut Prime,0x1FE8,,1,0.0
+P3,Flatten,CastStart,Bahamut Prime,0x1FE8,9941,1,10.3
+P3,Quickmarch Trio,CastStart,Bahamut Prime,0x1FE8,9954,1,17.4
+P3,Bahamut Prime disappears,Untargetable,Bahamut Prime,0x1FE8,,1,23.5
+P3,Megaflare Dive,CastStart,Bahamut Prime,0x1FE8,9953,1,25.8
+P3,Bahamut Prime appears,Targetable,Bahamut Prime,0x1FE8,,2,35.0
+P3,Flatten,CastStart,Bahamut Prime,0x1FE8,9941,2,50.4
+P3,Blackfire Trio,CastStart,Bahamut Prime,0x1FE8,9955,1,58.6
+P3,Bahamut Prime disappears,Untargetable,Bahamut Prime,0x1FE8,,2,64.6
+P3,Megaflare Dive,CastStart,Bahamut Prime,0x1FE8,9953,2,67.0
+P3,Bahamut Prime appears,Targetable,Bahamut Prime,0x1FE8,,3,81.2
+P3,Gigaflare,CastStart,Bahamut Prime,0x1FE8,9942,1,81.3
+P3,Fellruin Trio,CastStart,Bahamut Prime,0x1FE8,9956,1,109.8
+P3,Bahamut Prime disappears,Untargetable,Bahamut Prime,0x1FE8,,3,115.8
+P3,Aetheric Profusion,CastStart,Twintania,0x1FDF,9905,1,125.2
+P3,Gigaflare,CastStart,Bahamut Prime,0x1FE8,9942,2,132.4
+P3,Flatten,CastStart,Bahamut Prime,0x1FE8,9941,3,148.9
+P3,Heavensfall Trio,CastStart,Bahamut Prime,0x1FE8,9957,1,162.2
+P3,Bahamut Prime disappears,Untargetable,Bahamut Prime,0x1FE8,,4,168.2
+P3,Megaflare Dive,CastStart,Bahamut Prime,0x1FE8,9953,3,170.6
+P3,Heavensfall,CastStart,Nael Deus Darnus,0x1FE1,9911,1,177.1
+P3,Bahamut Prime appears,Targetable,Bahamut Prime,0x1FE8,,4,195.9
+P3,Gigaflare,CastStart,Bahamut Prime,0x1FE8,9942,3,195.9
+P3,Tenstrike Trio,CastStart,Bahamut Prime,0x1FE8,9958,1,223.5
+P3,Bahamut Prime disappears,Untargetable,Bahamut Prime,0x1FE8,,5,229.5
+P3,Generate,CastStart,Twintania,0x1FDF,9902,1,231.8
+P3,Generate,CastStart,Twintania,0x1FDF,9902,2,236.0
+P3,Bahamut Prime appears,Targetable,Bahamut Prime,0x1FE8,,5,248.9
+P3,Gigaflare,CastStart,Bahamut Prime,0x1FE8,9942,4,256.1
+P3,Flatten,CastStart,Bahamut Prime,0x1FE8,9941,4,269.2
+P3,Grand Octet,CastStart,Bahamut Prime,0x1FE8,9959,1,280.5
+P3,Bahamut Prime disappears,Untargetable,Bahamut Prime,0x1FE8,,6,286.5
+P3,Lunar Dive,CastStart,Nael Deus Darnus,0x1FE1,9923,1,292.9
+P3,Megaflare Dive,CastStart,Bahamut Prime,0x1FE8,9953,4,310.1
+P3,Twisting Dive,CastStart,Twintania,0x1FDF,9906,1,319.1
+P3,Bahamut Prime leaves (Quickmarch Trio),Downtime,Bahamut Prime,0x1FE8,,1,23.5
+P3,Bahamut Prime leaves (Blackfire Trio),Downtime,Bahamut Prime,0x1FE8,,2,64.6
+P3,Bahamut Prime leaves (Fellruin Trio),Downtime,Bahamut Prime,0x1FE8,,3,115.8
+P3,Bahamut Prime leaves (Heavensfall Trio),Downtime,Bahamut Prime,0x1FE8,,4,168.2
+P3,Bahamut Prime leaves (Tenstrike Trio),Downtime,Bahamut Prime,0x1FE8,,5,229.5
+P3,Bahamut Prime leaves (end of P3; Twintania and Nael hittable 53.8s later in all 11 kills),Downtime,Bahamut Prime,0x1FE8,,6,286.5,,53.8
+P3,Potion before Twintania and Nael appear (P4),Potion,,,341,1,336
+P3,Heavensfall (knockback),Knockback,,,,1,182.6
+P3,Flare Breath (Bahamut's tank),Damage,,,Light,1,7.1,Tank,50,1,Magic
+P3,Flatten (Bahamut's tank),Damage,,,Tankbuster,1,15.0,Tank,118,1,Physical
+P3,Megaflare (4 players),Damage,,,Light,1,34.2,4,74,1,Magic
+P3,Megaflare (stacks),Damage,,,Light,2,38.2,4,84,1,Magic
+P3,Earth Shaker (4 players),Damage,,,Light,1,41.3,4,72,1,Physical
+P3,Flare Breath (Bahamut's tank),Damage,,,Light,2,47.2,Tank,50,1,Magic
+P3,Flatten (Bahamut's tank),Damage,,,Tankbuster,2,55.2,Tank,107,1,Physical
+P3,Thermionic Beam,Damage,,,Light,1,70.8,All,76,1,Magic
+P3,Megaflare (4 players),Damage,,,Light,3,79.3,4,84,1,Magic
+P3,Megaflare (towers),Damage,,,Light,4,81.3,4,29,1,Magic
+P3,Gigaflare,Damage,,,Light,1,91.0,All,108,1,Magic
+P3,Flare Breath (Bahamut's tank; 3 hits),Damage,,,Light,3,97.3,Tank,53,3@2.1,Magic
+P3,Aetheric Profusion,Damage,,,Light,1,131.0,All,46,1,Magic
+P3,Meteor Stream (4 players),Damage,,,Light,1,134.3,4,79,1,Physical
+P3,Gigaflare,Damage,,,Light,2,142.1,All,108,1,Magic
+P3,Flare Breath (Bahamut's tank),Damage,,,Light,4,144.7,Tank,50,1,Magic
+P3,Flatten (Bahamut's tank),Damage,,,Tankbuster,3,153.7,Tank,104,1,Physical
+P3,Flare Breath (Bahamut's tank),Damage,,,Light,5,158.9,Tank,43,1,Magic
+P3,Heavensfall,Damage,,,Light,1,182.6,All,66,1,Magic
+P3,Megaflare (towers),Damage,,,Light,5,184.9,All,29,1,Magic
+P3,Fireball (stack),Damage,,,Light,1,197.6,All,80,1,Magic
+P3,Gigaflare,Damage,,,Light,3,205.6,All,107,1,Magic
+P3,Flare Breath (Bahamut's tank; 3 hits),Damage,,,Light,6,212.0,Tank,54,3@2.1,Magic
+P3,Meteor Stream (spreads; land over 7s),Damage,,,Light,2,236.4,All,80,1,Physical
+P3,Earth Shaker (4 players),Damage,,,Light,2,250.1,4,67,1,Physical
+P3,Earth Shaker (the other 4),Damage,,,Light,3,255.1,4,67,1,Physical
+P3,Gigaflare,Damage,,,Light,4,265.8,All,106,1,Magic
+P3,Flatten (Bahamut's tank),Damage,,,Tankbuster,4,274.0,Tank,122,1,Physical
+P3,Flare Breath (Bahamut's tank),Damage,,,Light,7,277.2,Tank,50,1,Magic
+P4,Twintania appears,Targetable,Twintania,0x1FDF,,1,1.4
+P4,Generate,CastStart,Twintania,0x1FDF,9902,1,18.7
+P4,Twister,CastStart,Twintania,0x1FDF,9898,1,23.9
+P4,Twister,CastStart,Twintania,0x1FDF,9898,2,41.1
+P4,Megaflare,CastStart,Nael Deus Darnus,0x1FE1,9914,1,49.1
+P4,Death Sentence,CastStart,Twintania,0x1FDF,9897,1,58.2
+P4,Generate,CastStart,Twintania,0x1FDF,9902,2,81.5
+P4,Nael Deus Darnus dies,Untargetable,Nael Deus Darnus,0x1FE1,,1,93.5
+P4,Twintania and Nael die (Bahamut Prime hittable 60.2s later),Downtime,Nael Deus Darnus,0x1FE1,,1,93.5,,60.2
+P4,Potion as Twintania and Nael appear,Potion,,,5,1,0
+P4,Thermionic Beam,Damage,,,Light,1,40.8,All,81,1,Magic
+P4,Megaflare,Damage,,,Light,1,56.8,All,107,1,Magic
+P4,Ravensbeak (Nael's tank),Damage,,,Tankbuster,1,62.7,OT,99,1,Physical
+P4,Death Sentence (Twintania's tank),Damage,,,Tankbuster,1,63.1,MT,101,1,Physical
+P5,Teraflare,Ability,Bahamut Prime,0x1FE8,9961,1,0.0
+P5,Bahamut Prime appears,Targetable,Bahamut Prime,0x1FE8,,1,44.9
+P5,Morn Afah,CastStart,Bahamut Prime,0x1FE8,9964,1,45.0
+P5,Akh Morn,CastStart,Bahamut Prime,0x1FE8,9962,1,53.3
+P5,Exaflare,CastStart,Bahamut Prime,0x1FE8,9967,1,65.5
+P5,Akh Morn,CastStart,Bahamut Prime,0x1FE8,9962,2,84.7
+P5,Morn Afah,CastStart,Bahamut Prime,0x1FE8,9964,2,100.2
+P5,Exaflare,CastStart,Bahamut Prime,0x1FE8,9967,2,114.4
+P5,Morn Afah,CastStart,Bahamut Prime,0x1FE8,9964,3,133.6
+P5,Akh Morn,CastStart,Bahamut Prime,0x1FE8,9962,3,147.7
+P5,Exaflare,CastStart,Bahamut Prime,0x1FE8,9967,3,164.2
+P5,Morn Afah,CastStart,Bahamut Prime,0x1FE8,9964,4,183.3
+P5,Akh Morn,CastStart,Bahamut Prime,0x1FE8,9962,4,197.5
+P5,Teraflare kills everyone (raised at ~27),FakeDeath,,,27,1,1.5
+P5,Potion for the last burst,Potion,,,176,1,158
+P5,Morn Afah (everyone stacks),Damage,,,Heavy,1,52.0,All,137,1,Magic
+P5,Akh Morn (both tanks),Damage,,,Tankbuster,1,58.2,Tanks,98,1,Magic
+P5,Akh Morn (both tanks; 2 more hits),Damage,,,Light,2,60.2,Tanks,42,2@1.1,Magic
+P5,Akh Morn (one tank invulns; MT in most kills),Damage,,,Tankbuster,3,89.6,MT,199,1,Magic
+P5,Akh Morn (the same tank; 3 more hits),Damage,,,Tankbuster,4,91.7,MT,91,3@1.1,Magic
+P5,Morn Afah (everyone stacks),Damage,,,Heavy,2,107.1,All,136,1,Magic
+P5,Morn Afah (everyone stacks; 10 of 11 kills use tank LB3),Damage,,,Heavy,3,140.5,All,153,1,Magic,TankLB3
+P5,Akh Morn (the other tank invulns; 5 hits),Damage,,,Tankbuster,5,153.8,OT,199,5@1.1,Magic
+P5,Morn Afah (everyone stacks),Damage,,,Heavy,4,190.2,All,138,1,Magic

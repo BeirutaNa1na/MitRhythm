@@ -1,0 +1,64 @@
+# OT DRK
+Phase,Start,End,Action,Target
+P1,11.8,14.4,Reprisal,
+P1,20.4,23.4,Provoke,
+P1,21.4,24.2,The Blackest Night,OtherTank
+P1,23.6,26.6,Rampart,
+P1,32.9,36.4,Oblation,Self
+P1,46.8,49.8,Dark Missionary,
+P1,55.7,58.7,Oblation,LowHP
+P1,108.3,111.1,Reprisal,
+P1,126.4,129.4,Living Dead,
+P1,131.8,134.8,Rampart,
+P1,135.7,138.7,Shadowed Vigil,
+P1,138.2,141.2,Oblation,Self
+P1,138.6,140.6,Dark Mind,
+P1,142.3,145.3,The Blackest Night,Self
+P2,8.7,10.7,The Blackest Night,OtherTank
+P2,36.3,39.3,Dark Missionary,
+P2,54.0,57.0,Oblation,LowHP
+P2,74.8,77.8,Reprisal,
+P2,141.3,144.3,Oblation,LowHP
+P2,143.5,146.5,Dark Missionary,
+P2,161.4,164.4,Reprisal,
+P2,249.6,252.6,Dark Missionary,
+P3,13.4,16.4,Oblation,LowHP
+P3,25.8,28.8,Reprisal,
+P3,63.9,65.9,Dark Missionary,
+P3,78.0,81.0,The Blackest Night,OtherTank
+P3,78.6,81.6,Oblation,OtherTank
+P3,119.5,122.5,Rampart,
+P3,121.2,123.8,Shadowed Vigil,
+P3,126.5,129.5,Oblation,Self
+P3,127.6,129.6,The Blackest Night,Self
+P3,141.6,143.8,Reprisal,
+P4,22.8,25.8,Dark Missionary,
+P4,26.2,29.2,Provoke,
+P4,64.9,69.7,Oblation,Self
+P4,66.4,68.6,Reprisal,
+P4,105.4,108.4,Oblation,LowHP
+P4,130.2,133.2,Dark Missionary,
+P4,132.9,135.9,Shadowed Vigil,
+P4,134.7,137.7,Rampart,
+P4,149.1,152.1,The Blackest Night,OtherTank
+P4,150.2,157.6,Oblation,OtherTank
+P4,150.8,152.8,Reprisal,
+P5,18.7,21.7,Oblation,Self
+P5,21.6,23.9,Dark Missionary,
+P5,31.5,34.5,Reprisal,
+P5,50.7,53.7,Provoke,
+P5,52.5,55.5,Living Dead,
+P5,53.4,56.4,Oblation,Self
+P5,55.0,57.0,The Blackest Night,OtherTank
+P5,108.9,111.6,Reprisal,
+P5,132.5,135.5,Oblation,Self
+P5,133.7,136.7,Dark Missionary,
+P5,163.6,166.6,Rampart,
+P5,165.4,168.4,Shadowed Vigil,
+P5,168.2,171.2,Dark Mind,
+P5,168.3,171.3,Provoke,
+P5,170.7,173.7,The Blackest Night,Self
+P5,172.8,179.2,Oblation,OtherTank
+P5,186.6,189.6,Reprisal,
+P5,223.7,226.5,Dark Missionary,
+P5,227.8,230.8,Oblation,Self

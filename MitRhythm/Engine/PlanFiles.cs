@@ -1,0 +1,502 @@
+using Dalamud.Game;
+using ECommons.DalamudServices;
+using ECommons.ExcelServices;
+using Lumina.Excel.Sheets;
+using System.Globalization;
+using System.Text.RegularExpressions;
+
+namespace MitRhythm.Engine;
+
+/// <summary>
+/// A timeline folder: what the duty is called, which of its bosses it's for when it's fought as two (1 or 2, else 0), the
+/// picture the Duty Finder has for it, and what's planned for whom.
+/// </summary>
+internal sealed record DutyFolder(string Path, string Folder, string Duty, int Half, string Name, string Short, string Expansion,
+	uint ExpansionOrder, string Category, uint Order, uint Image, bool Own, PlannedJobs Plans)
+{
+	/// <summary>Whether another timeline is for the same boss, so that only one of them is used.</summary>
+	public bool SameBoss(DutyFolder other) =>
+		Duty.Equals(other.Duty, StringComparison.OrdinalIgnoreCase) && (Half == other.Half || Half == 0 || other.Half == 0);
+}
+
+/// <summary>
+/// The jobs a fight has something planned for. Files: each job's own plan files. OwnPlan: the jobs with more in those than the
+/// Feints or Addles their whole role has. Shared: the roles that have those.
+/// </summary>
+internal sealed record PlannedJobs(Dictionary<Job, List<string>> Files, HashSet<Job> OwnPlan, HashSet<Role> Shared)
+{
+	public bool Any(Job job) => OwnPlan.Contains(job) || Shared.Contains(PartyPositions.RoleOf(job));
+}
+
+// The timeline folders and plan files: the player's own Timelines folder (in the plugin's config folder) and the
+// built-in one next to the DLL. A timeline of the player's own replaces the built-in one of the same duty; their plans for
+// a built-in timeline go in the same path under their folder, and win over built-in plans of the same name.
+//   <Expansion>/<Category>/<Duty>/timeline.csv, <name>.<JOB>.plan.csv, <slot>.<Feint|Addle>.plan.csv
+internal static partial class PlanFiles
+{
+	private const uint UltimateContentType = 28;
+	private const string Other = "Other";
+
+	private sealed record DutyInfo(string Name, string Expansion, uint ExpansionOrder, string Category, int Level, uint Order, uint Image);
+
+	// Most wanted first.
+	private static readonly string[] Categories = ["Ultimate", "Savage", "Extreme", "Chaotic", "Unreal"];
+
+	// Whether a plan file has more than Feints or Addles, and when it was written: read again only after that changes.
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (long Written, bool More)> MoreThanShared = new();
+
+	// What players call the Ultimates.
+	private static readonly Dictionary<string, string> ShortNames = new(StringComparer.OrdinalIgnoreCase)
+	{
+		["TheUnendingCoilOfBahamutUltimate"] = "UCOB",
+		["TheWeaponsRefrainUltimate"] = "UWU",
+		["TheEpicOfAlexanderUltimate"] = "TEA",
+		["DragonsongsRepriseUltimate"] = "DSR",
+		["TheOmegaProtocolUltimate"] = "TOP",
+		["FuturesRewrittenUltimate"] = "FRU",
+		["DancingMadUltimate"] = "DMU",
+	};
+
+	private static readonly TimeSpan ScanEvery = TimeSpan.FromSeconds(3);
+
+	// By name, as timelines have it. Read once.
+	private static readonly Lazy<Dictionary<string, DutyInfo>> Duties = new(ReadDuties);
+
+	private static List<DutyFolder>? _folders;
+	private static Task<List<DutyFolder>>? _scan;
+	private static DateTime _nextScan;
+	private static volatile bool _changed;
+
+	internal static string TimelineRoot => Path.Combine(Svc.PluginInterface.ConfigDirectory.FullName, "Timelines");
+
+	internal static string BundledRoot => Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName ?? string.Empty, "Timelines");
+
+	#region Duties
+
+	/// <summary>The duty the player is in, as timelines name it (its English name, letters and digits only), or empty.</summary>
+	internal static string DutyOf(uint territory) =>
+		territory != 0 && Svc.Data.GetExcelSheet<TerritoryType>(ClientLanguage.English).TryGetRow(territory, out var row)
+			? Normalize(row.ContentFinderCondition.ValueNullable?.Name.ExtractText())
+			: string.Empty;
+
+	internal static string Category(ContentFinderCondition row, string name)
+	{
+		if (row.ContentType.RowId == UltimateContentType)
+		{
+			return "Ultimate";
+		}
+
+		foreach (var tag in (ReadOnlySpan<string>)["Savage", "Extreme", "Unreal", "Chaotic"])
+		{
+			if (name.EndsWith($"({tag})", StringComparison.OrdinalIgnoreCase))
+			{
+				return tag;
+			}
+		}
+
+		var type = row.ContentType.ValueNullable?.Name.ExtractText();
+		return string.IsNullOrEmpty(type) ? Other : type;
+	}
+
+	private static Dictionary<string, DutyInfo> ReadDuties()
+	{
+		var duties = new Dictionary<string, DutyInfo>(StringComparer.OrdinalIgnoreCase);
+		foreach (var row in Svc.Data.GetExcelSheet<ContentFinderCondition>(ClientLanguage.English))
+		{
+			var name = row.Name.ExtractText();
+			if (string.IsNullOrEmpty(name))
+			{
+				continue;
+			}
+
+			var ex = row.TerritoryType.ValueNullable?.ExVersion.ValueNullable;
+			var expansion = ex?.Name.ExtractText();
+			_ = duties.TryAdd(Normalize(name), new DutyInfo(char.ToUpperInvariant(name[0]) + name[1..],
+				string.IsNullOrEmpty(expansion) ? Other : expansion, ex?.RowId ?? 0, Category(row, name), row.ClassJobLevelSync,
+				row.RowId, row.Image));
+		}
+
+		return duties;
+	}
+
+	/// <summary>The level a timeline's duty is synced to (100 when it isn't known).</summary>
+	internal static int LevelOf(string dir)
+	{
+		var file = Path.Combine(dir, "timeline.csv");
+		var duty = File.Exists(file) ? TimelineHeader(file, "Duty") : string.Empty;
+		return Duties.Value.GetValueOrDefault(Normalize(duty.Length > 0 ? duty : Path.GetFileName(dir)))?.Level is > 0 and var level ? level : 100;
+	}
+
+	// "AAC Cruiserweight M4 (Savage)" is M8S. Empty when there's no such name.
+	private static string ShortName(string duty)
+	{
+		if (ShortNames.TryGetValue(duty, out var known))
+		{
+			return known;
+		}
+
+		var arcadion = ArcadionName().Match(duty);
+		var before = arcadion.Groups[1].Value switch { "Light" => 0, "Cruiser" => 4, _ => 8 };
+		return arcadion.Success ? $"M{before + int.Parse(arcadion.Groups[2].Value)}S" : string.Empty;
+	}
+
+	// "M12SP1 Lindwurm": the first of a duty's two bosses, each a pull of its own.
+	private static int HalfOf(string folder) => HalfName().Match(folder) is { Success: true } m ? int.Parse(m.Groups[1].Value) : 0;
+
+	[GeneratedRegex(@"^M\d+SP([12])\b")]
+	private static partial Regex HalfName();
+
+	[GeneratedRegex("^AAC(Light|Cruiser|Heavy)[a-z]+M([1-4])Savage$")]
+	private static partial Regex ArcadionName();
+
+	/// <summary>
+	/// Every timeline folder: newest expansion first, in it Ultimates, Savage and so on, and of those the newest first.
+	/// Looked through again every few seconds so new files show up, in the background: there can be many, and this is asked
+	/// for in every fight.
+	/// </summary>
+	internal static List<DutyFolder> Folders()
+	{
+		if (_changed)
+		{
+			(_changed, _folders, _scan) = (false, null, null);
+		}
+
+		if (_scan is { IsCompleted: true } done)
+		{
+			_folders = done.IsCompletedSuccessfully ? done.Result : _folders;
+			(_scan, _nextScan) = (null, DateTime.Now + ScanEvery);
+		}
+
+		if (_folders == null)
+		{
+			(_folders, _nextScan) = (FindFolders(), DateTime.Now + ScanEvery);
+		}
+		else if (_scan == null && DateTime.Now >= _nextScan)
+		{
+			_scan = Task.Run(FindFolders);
+		}
+
+		return _folders;
+	}
+
+	/// <summary>Starts looking for the folders, so the first to ask for them doesn't have to wait.</summary>
+	internal static void Prepare() => _scan ??= Task.Run(FindFolders);
+
+	/// <summary>Files were added: they're there the next time the folders are asked for. Can be called from any thread.</summary>
+	internal static void Rescan() => _changed = true;
+
+	private static List<DutyFolder> FindFolders()
+	{
+		var own = Scan(TimelineRoot, true);
+		List<DutyFolder> all = [.. own];
+		foreach (var f in Scan(BundledRoot, false))
+		{
+			if (!own.Exists(f.SameBoss))
+			{
+				all.Add(f);
+			}
+		}
+
+		all.Sort(static (a, b) =>
+		{
+			var c = b.ExpansionOrder.CompareTo(a.ExpansionOrder);
+			c = c != 0 ? c : Rank(a.Category).CompareTo(Rank(b.Category));
+			c = c != 0 ? c : string.Compare(a.Category, b.Category, StringComparison.OrdinalIgnoreCase);
+			c = c != 0 ? c : b.Order.CompareTo(a.Order);
+			return c != 0 ? c : string.Compare(a.Folder, b.Folder, StringComparison.OrdinalIgnoreCase);
+		});
+		return all;
+	}
+
+	/// <summary>Where a kind of duty goes in a list: the most wanted first.</summary>
+	internal static int Rank(string category) => Array.IndexOf(Categories, category) is >= 0 and var i ? i : Categories.Length;
+
+	private static List<DutyFolder> Scan(string root, bool own)
+	{
+		List<DutyFolder> result = [];
+		foreach (var dir in FoldersWithTimeline(root))
+		{
+			try
+			{
+				var folder = Path.GetFileName(dir);
+				var duty = TimelineHeader(Path.Combine(dir, "timeline.csv"), "Duty");
+				duty = Normalize(duty.Length > 0 ? duty : folder);
+				var info = Duties.Value.GetValueOrDefault(duty) ?? new DutyInfo(folder, Other, 0, Other, 0, 0, 0);
+				var half = HalfOf(folder);
+				var name = (ShortName(duty) + (half > 0 ? $" P{half}" : string.Empty)).TrimStart();
+				result.Add(new DutyFolder(dir, folder, duty, half, info.Name, name, info.Expansion, info.ExpansionOrder,
+					info.Category, info.Order, info.Image, own, PlansIn(dir)));
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+				// Being written: the next scan gets it.
+			}
+		}
+
+		return result;
+	}
+
+	internal static List<string> FoldersWithTimeline(string root)
+	{
+		List<string> result = [];
+		if (!Directory.Exists(root))
+		{
+			return result;
+		}
+
+		try
+		{
+			foreach (var file in Directory.EnumerateFiles(root, "timeline.csv", SearchOption.AllDirectories))
+			{
+				result.Add(Path.GetDirectoryName(file)!);
+			}
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			Svc.Log.Warning($"Couldn't list {root}: {ex.Message}");
+		}
+
+		return result;
+	}
+
+	#endregion
+
+	#region Plans
+
+	/// <summary>Where a timeline folder's plans are: the player's own for it first, then the folder itself.</summary>
+	private static List<string> PlanDirs(string dir)
+	{
+		List<string> dirs = [];
+		if (dir.StartsWith(BundledRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+		{
+			var own = OwnFolder(dir);
+			if (Directory.Exists(own))
+			{
+				dirs.Add(own);
+			}
+		}
+
+		if (Directory.Exists(dir))
+		{
+			dirs.Add(dir);
+		}
+
+		return dirs;
+	}
+
+	/// <summary>The player's folder for a timeline: the folder itself, or the same path in their Timelines folder.</summary>
+	internal static string OwnFolder(string dir) =>
+		dir.StartsWith(BundledRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+			? Path.Combine(TimelineRoot, Path.GetRelativePath(BundledRoot, dir))
+			: dir;
+
+	/// <summary>Plan files matching a pattern, by name; the player's file wins over a built-in one of the same name.</summary>
+	internal static List<string> Files(string dir, string pattern)
+	{
+		var byName = new SortedDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+		foreach (var d in PlanDirs(dir))
+		{
+			foreach (var file in Directory.GetFiles(d, pattern))
+			{
+				_ = byName.TryAdd(Path.GetFileName(file), file);
+			}
+		}
+
+		return [.. byName.Values];
+	}
+
+	private static PlannedJobs PlansIn(string dir)
+	{
+		Dictionary<Job, List<string>> plans = [];
+		HashSet<Job> more = [];
+		HashSet<Role> shared = [];
+		foreach (var file in Files(dir, "*.plan.csv"))
+		{
+			var parts = Path.GetFileName(file).Split('.');
+			if (parts.Length >= 4 && parts[^3] is "Feint" or "Addle")
+			{
+				_ = shared.Add(parts[^3] == "Feint" ? Role.Melee : Role.Caster);
+				continue;
+			}
+
+			if (parts.Length < 4 || !Enum.TryParse<Job>(parts[^3], true, out var job) || PartyPositions.RoleOf(job) == Role.None)
+			{
+				continue;
+			}
+
+			if (!plans.TryGetValue(job, out var list))
+			{
+				plans[job] = list = [];
+			}
+
+			list.Add(file);
+			_ = !more.Contains(job) && HasMore(file, SharedAction(job)) && more.Add(job);
+		}
+
+		return new PlannedJobs(plans, more, shared);
+	}
+
+	private static bool HasMore(string file, string? shared)
+	{
+		if (shared == null)
+		{
+			return true;
+		}
+
+		var written = File.GetLastWriteTimeUtc(file).Ticks;
+		if (!MoreThanShared.TryGetValue(file, out var known) || known.Written != written)
+		{
+			known = (written, ReadCsv(file).Any(c => c.Length > 3 && FightPlan.IsAction(c[3]) && !c[3].Equals(shared, StringComparison.OrdinalIgnoreCase)));
+			MoreThanShared[file] = known;
+		}
+
+		return known.More;
+	}
+
+	private static string ChoiceKey(string dir, Job job, PartyPosition? position) => $"{Path.GetFileName(dir)}|{job}|{position}";
+
+	/// <summary>The plan used for a job: the player's pick for their position, else the one made for it, else any.</summary>
+	internal static string FindPlan(string dir, Job job)
+	{
+		var files = Files(dir, $"*.{job}.plan.csv");
+		var position = PartyPositions.Get(job);
+		if (Plugin.Config.PlanChoice.TryGetValue(ChoiceKey(dir, job, position), out var chosen) &&
+			files.Find(f => Path.GetFileName(f).Equals(chosen, StringComparison.OrdinalIgnoreCase)) is { } picked)
+		{
+			return picked;
+		}
+
+		// "MT.WAR" before its variants like "MT (Alt P5).WAR", then plans for any position.
+		return files.Find(f => Path.GetFileName(f).Equals($"{position}.{job}.plan.csv", StringComparison.OrdinalIgnoreCase))
+			?? files.Find(f => position != null && PartyPositions.OfPlan(f, job) == position)
+			?? files.Find(f => PartyPositions.OfPlan(f, job) == null)
+			?? (files.Count > 0 ? files[0] : string.Empty);
+	}
+
+	/// <summary>Picks a plan; one made for another position (OT ...) also changes the position.</summary>
+	internal static void ChoosePlan(string dir, Job job, string file)
+	{
+		if (PartyPositions.OfPlan(file, job) is { } position)
+		{
+			Plugin.Config.Positions[job] = position;
+		}
+
+		Plugin.Config.PlanChoice[ChoiceKey(dir, job, PartyPositions.Get(job))] = Path.GetFileName(file);
+		Plugin.Config.Save();
+	}
+
+	/// <summary>The action a role splits by position, so that it has a plan for each position: Feint, Addle or none.</summary>
+	internal static string? SharedAction(Job job) => PartyPositions.RoleOf(job) switch
+	{
+		Role.Melee => "Feint",
+		Role.Caster => "Addle",
+		_ => null,
+	};
+
+	/// <summary>The shared Feint / Addle plan of the position played ("M1.Feint.plan.csv"), or none.</summary>
+	internal static (string Path, string Action)? SharedPlan(string dir, Job job, string planPath)
+	{
+		if (SharedAction(job) is not { } action || PartyPositions.Get(job) is not { } slot)
+		{
+			return null;
+		}
+
+		// A plan named "Default (Static)" takes "M1 (Static)" first.
+		if (Variant(planPath, job) is { } variant && Files(dir, $"{slot} ({variant}).{action}.plan.csv") is { Count: > 0 } named)
+		{
+			return (named[0], action);
+		}
+
+		return Files(dir, $"{slot}.{action}.plan.csv") is { Count: > 0 } files ? (files[0], action) : null;
+	}
+
+	private static string? Variant(string planPath, Job job)
+	{
+		var name = Path.GetFileName(planPath);
+		var suffix = $".{job}.plan.csv";
+		if (!name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+		{
+			return null;
+		}
+
+		name = name[..^suffix.Length].TrimEnd();
+		var open = name.LastIndexOf('(');
+		return name.EndsWith(')') && open >= 0 && open < name.Length - 2 ? name[(open + 1)..^1].Trim() : null;
+	}
+
+	/// <summary>A plan as the player knows it: its file name without the job ("MT (Alt P5)").</summary>
+	internal static string PlanLabel(string path, Job job)
+	{
+		var name = Path.GetFileName(path);
+		var suffix = $".{job}.plan.csv";
+		return name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase) ? name[..^suffix.Length] : name;
+	}
+
+	#endregion
+
+	#region CSV
+
+	internal static string TimelineHeader(string path, string key)
+	{
+		foreach (var line in File.ReadLines(path))
+		{
+			if (!line.StartsWith('#'))
+			{
+				break;
+			}
+
+			var colon = line.IndexOf(':');
+			if (colon > 1 && line[1..colon].Trim().Equals(key, StringComparison.OrdinalIgnoreCase))
+			{
+				return line[(colon + 1)..].Trim();
+			}
+		}
+
+		return string.Empty;
+	}
+
+	/// <summary>The rows under the heading row; lines starting with # are notes. No quoting: names can't have commas.</summary>
+	internal static IEnumerable<string[]> ReadCsv(string path)
+	{
+		var first = true;
+		foreach (var line in File.ReadAllLines(path))
+		{
+			if (line.StartsWith('#') || string.IsNullOrWhiteSpace(line))
+			{
+				continue;
+			}
+
+			if (first)
+			{
+				first = false;
+				continue;
+			}
+
+			yield return line.Split(',', StringSplitOptions.TrimEntries);
+		}
+	}
+
+	internal static string Normalize(string? name)
+	{
+		var sb = new System.Text.StringBuilder();
+		foreach (var ch in name ?? string.Empty)
+		{
+			if (char.IsLetterOrDigit(ch))
+			{
+				_ = sb.Append(ch);
+			}
+		}
+
+		return sb.ToString();
+	}
+
+	internal static uint UInt(string s) =>
+		s.StartsWith("0x", StringComparison.OrdinalIgnoreCase)
+			? uint.TryParse(s[2..], NumberStyles.HexNumber, null, out var h) ? h : 0
+			: uint.TryParse(s, out var d) ? d : 0;
+
+	internal static float Float(string s) =>
+		float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : 0f;
+
+	#endregion
+}

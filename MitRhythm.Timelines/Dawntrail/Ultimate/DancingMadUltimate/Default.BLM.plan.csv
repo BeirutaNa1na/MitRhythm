@@ -1,0 +1,32 @@
+# Default BLM
+Phase,Start,End,Action,Target
+P1,1.0,5.0,Ley Lines,
+P1,27.0,37.0,Triplecast,
+P1,52.0,60.5,Ley Lines,
+P1,74.0,85.0,Triplecast,
+P1,125.5,131.0,Ley Lines,
+P1,153.0,160.5,Triplecast,
+P1,161.0,169.0,Triplecast,
+P2,60.0,72.0,Triplecast,
+P2,98.0,112.0,Triplecast,
+P2,133.5,136.5,Ley Lines,
+P3,47.0,51.0,Ley Lines,
+P3,100.0,110.0,Triplecast,
+P3,101.0,107.5,Ley Lines,
+P3,121.0,138.0,Triplecast,
+P3,186.0,216.0,Triplecast,IfNoStatus:Third in Line
+P3,226.0,252.0,Triplecast,IfNoStatus:Second in Line|Third in Line
+P3,229.0,234.0,Ley Lines,IfNoStatus:First in Line
+P3,244.0,260.0,Triplecast,IfStatus:Second in Line
+P3,255.0,260.0,Ley Lines,IfNoStatus:Second in Line|Third in Line
+P3,258.0,272.0,Triplecast,IfStatus:Third in Line
+P3,314.0,328.0,Triplecast,
+P4,4.0,8.5,Ley Lines,
+P4,80.0,92.0,Triplecast,
+P4,94.0,110.0,Triplecast,
+P5,31.0,34.0,Ley Lines,
+P5,52.0,66.0,Triplecast,
+P5,113.0,119.0,Ley Lines,
+P5,133.0,147.0,Triplecast,
+P5,197.0,208.0,Triplecast,
+P5,225.0,233.0,Ley Lines,

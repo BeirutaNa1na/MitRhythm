@@ -1,0 +1,13 @@
+# Default NIN
+Phase,Start,End,Action,Target
+P1,56.0,59.0,Arm's Length,
+P1,104.0,111.0,Suiton,
+P2,55.3,58.3,Shade Shift,
+P2,59.7,66.7,Suiton,
+P2,141.5,144.5,Arm's Length,
+P2,147.8,154.8,Suiton,
+P2,184.0,187.0,Shade Shift,
+P4,88.7,95.7,Suiton,
+P6,50.2,57.2,Suiton,
+P6,174.0,181.0,Suiton,
+P7,186.0,189.0,Shade Shift,

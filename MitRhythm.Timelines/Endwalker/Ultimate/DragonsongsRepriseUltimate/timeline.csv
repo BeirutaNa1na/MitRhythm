@@ -1,0 +1,195 @@
+# Duty: DragonsongsRepriseUltimate
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits
+P1,Combat starts,CombatStart,Ser Adelphel,0x3139,,1,0.0
+P1,Holiest of Holy,CastStart,Ser Adelphel,0x3139,25300,1,6.1
+P1,Empty Dimension,CastStart,Ser Grinnaux,0x313A,25306,1,18.2
+P1,Heavensblaze,CastStart,Ser Charibert,0x313B,25309,1,23.2
+P1,Ser Adelphel disappears,Untargetable,Ser Adelphel,0x3139,,1,38.5
+P1,Hyperdimensional Slash,CastStart,Ser Grinnaux,0x313A,25302,1,38.6
+P1,Ser Adelphel appears,Targetable,Ser Adelphel,0x3139,,1,54.6
+P1,Faith Unmoving,CastStart,Ser Grinnaux,0x313A,25308,1,55.8
+P1,Holiest of Holy,CastStart,Ser Adelphel,0x3139,25300,2,56.8
+P1,Ser Adelphel disappears,Untargetable,Ser Adelphel,0x3139,,2,67.4
+P1,Ser Adelphel appears,Targetable,Ser Adelphel,0x3139,,2,70.8
+P1,Holiest Hallowing,CastStart,Ser Adelphel,0x3139,25296,1,71.9
+P1,Heavensflame,CastStart,Ser Charibert,0x313B,25310,1,80.9
+P1,Faith Unmoving,CastStart,Ser Grinnaux,0x313A,25308,2,81.9
+P1,Holiest Hallowing,CastStart,Ser Adelphel,0x3139,25296,2,90.1
+P1,Holiest of Holy,CastStart,Ser Adelphel,0x3139,25300,3,98.1
+P1,Ser Charibert disappears,Untargetable,Ser Charibert,0x313B,,1,108.5
+P1,Ser Charibert appears,Targetable,Ser Charibert,0x313B,,1,109.1
+P1,Pure of Heart,CastStart,Ser Charibert,0x313B,25316,1,109.2
+P1,Ser Charibert disappears,Untargetable,Ser Charibert,0x313B,,2,146.7
+P1,Ser Adelphel leaves (Hyperdimensional Slash),Downtime,Ser Adelphel,0x3139,,1,38.5
+P1,Ser Charibert leaves (end of P1; Thordan's pull starts 22-29s later in 2 top runs: the shorter one),Downtime,Ser Charibert,0x313B,,1,146.7,,22
+P1,Faith Unmoving (knockback),Knockback,,,,1,60.4
+P1,Faith Unmoving (knockback),Knockback,,,,2,86.6
+P1,Planar Prison: everyone stunned and moved,NoAction,,,110.2,1,109.3
+P1,Holiest of Holy,Damage,,,Light,1,10.7,All,95,1
+P1,Holy Shield Bash (stun + bash on a tank),Damage,,,Tankbuster,1,23.8,Tank,306,1
+P1,Heavensblaze (stack),Damage,,,Light,1,29.0,All,94,1
+P1,Hyperdimensional Slash,Damage,,,Light,1,45.4,All,80,1
+P1,Hyperdimensional Slash,Damage,,,Light,2,52.5,All,79,1
+P1,Holiest of Holy,Damage,,,Light,2,61.4,All,101,1
+P1,Execution,Damage,,,Tankbuster,1,69.6,Tank,155,1
+P1,Heavensflame,Damage,,,Light,1,89.1,All,95,1
+P1,Planar Prison,Damage,,,Light,1,109.1,All,41,1
+P1,Pure of Heart,Damage,,,Light,1,145.3,All,97,1
+P2,Combat starts (checkpoint: wipes restart here),CombatStart,King Thordan,0x313C,,1,0.0
+P2,Ascalon's Mercy Concealed,CastStart,King Thordan,0x313C,25544,1,9.3
+P2,Strength of the Ward,CastStart,King Thordan,0x313C,25555,1,26.5
+P2,King Thordan disappears,Untargetable,King Thordan,0x313C,,1,33.6
+P2,Spiral Thrust,CastStart,Ser Ignasse,0x315B,25556,1,37.2
+P2,Lightning Storm,CastStart,King Thordan,0x313C,25548,1,37.2
+P2,Ascalon's Mercy Concealed,CastStart,King Thordan,0x313C,25544,2,45.3
+P2,Dimensional Collapse,CastStart,Ser Grinnaux,0x313A,25563,1,50.3
+P2,The Dragon's Rage,CastStart,King Thordan,0x313C,25550,1,53.6
+P2,King Thordan appears,Targetable,King Thordan,0x313C,,1,64.7
+P2,Ancient Quaga,CastStart,King Thordan,0x313C,25542,1,64.8
+P2,Heavenly Heel,CastStart,King Thordan,0x313C,25543,1,76.9
+P2,Sanctity of the Ward,CastStart,King Thordan,0x313C,25569,1,95.1
+P2,King Thordan disappears,Untargetable,King Thordan,0x313C,,2,102.1
+P2,The Dragon's Gaze,CastStart,King Thordan,0x313C,25552,1,107.7
+P2,Heavens' Stake,CastStart,Ser Charibert,0x313B,28590,1,123.2
+P2,Faith Unmoving,CastStart,Ser Grinnaux,0x313A,25308,1,141.5
+P2,King Thordan appears,Targetable,King Thordan,0x313C,,2,152.8
+P2,King Thordan leaves (Strength of the Ward),Downtime,King Thordan,0x313C,,1,33.6
+P2,King Thordan leaves (Sanctity of the Ward),Downtime,King Thordan,0x313C,,2,102.1
+P2,Faith Unmoving (knockback),Knockback,,,,1,146.3
+P2,Lightning Storm,Damage,,,Light,1,43.6,All,64,1
+P2,The Dragon's Rage (stacks),Damage,,,Light,1,60.2,4,100,1
+P2,Ancient Quaga,Damage,,,Heavy,1,71.9,All,126,1
+P2,Heavenly Heel (invulned in some kills),Damage,,,Tankbuster,1,80.9,Tank,170,1
+P2,Hiemal Storm,Damage,,,Light,1,131.2,All,51,1
+P2,Ultimate End,Damage,,,Heavy,1,166.6,All,148,1
+P3,Nidhogg appears,Targetable,Nidhogg,0x313D,,1,0.0
+P3,Dive from Grace,CastStart,Nidhogg,0x313D,26381,1,13.2
+P3,Gnash and Lash,CastStart,Nidhogg,0x313D,26386|26387,1,20.4
+P3,Gnash and Lash,CastStart,Nidhogg,0x313D,26386|26387,2,41.9
+P3,Drachenlance,CastStart,Nidhogg,0x313D,26379,1,64.9
+P3,Drachenlance,CastStart,Nidhogg,0x313D,26379,2,102.9
+P3,Potion with the P3 burst,Potion,,,95,1,72
+P3,Final Chorus,Damage,,,Heavy,1,0.2,All,147,1
+P3,Eye of the Tyrant (stack),Damage,,,Light,1,29.0,5,110,1
+P3,Eye of the Tyrant (stack),Damage,,,Light,2,50.5,5,111,1
+P3,Soul Tether (both tanks),Damage,,,Tankbuster,1,83.1,Tanks,252,1
+P4,left eye appears,Targetable,left eye,0x3141,,1,0.0
+P4,right eye appears,Targetable,right eye,0x3142,,1,0.0
+P4,Hatebound,CastStart,left eye / right eye,,26814,1,12.7
+P4,Mirage Dive,CastStart,right eye,0x3142,26819,1,38.8
+P4,Steep in Rage,CastStart,right eye,0x3142,26813,1,61.8
+P4,Resentment,Damage,,,Light,1,8.6,All,62,1
+P4,Flare Nova (stack),Damage,,,Light,1,24.6,4,92,1
+P4,Flare Star,Damage,,,Light,1,29.8,4,92,1
+P5,Ser Charibert disappears,Untargetable,Ser Charibert,0x313B,,1,0.0
+P5,Spear of the Fury,CastStart,Ser Zephirin,0x3130,25314,1,0.1
+P5,Ser Charibert appears,Targetable,Ser Charibert,0x313B,,1,0.5
+P5,Pure of Heart,CastStart,Ser Charibert,0x313B,25316,1,0.6
+P5,spear of the Fury appears,Targetable,spear of the Fury,0x2E22,,1,38.1
+P5,Ser Charibert disappears,Untargetable,Ser Charibert,0x313B,,2,38.2
+P5,Pierce,CastStart,spear of the Fury,0x2E22,26971,1,40.8
+P5,Ser Charibert leaves (spear of the Fury next),Downtime,Ser Charibert,0x313B,,1,38.2
+P5,Planar Prison: everyone stunned and moved,NoAction,,,1.7,1,0.5
+P5,Planar Prison,Damage,,,Light,1,0.5,All,40,1
+P5,Pure of Heart,Damage,,,Light,1,36.7,All,95,1
+P6,King Thordan appears,Targetable,King Thordan,0x3143,,1,0.0
+P6,Incarnation,CastStart,King Thordan,0x3143,27526,1,0.1
+P6,The Dragon's Eye,CastStart,King Thordan,0x3143,27527,1,7.2
+P6,Wrath of the Heavens,CastStart,King Thordan,0x3143,27529,1,24.9
+P6,King Thordan disappears,Untargetable,King Thordan,0x3143,,1,32.0
+P6,Twisting Dive,CastStart,Vedrfolnir,0x3166,27531,1,34.8
+P6,Ascalon's Mercy Revealed,CastStart,King Thordan,0x3143,25546,1,43.0
+P6,Altar Flare,CastStart,Ser Charibert,0x313B,25572,1,47.1
+P6,Cauterize,CastStart,Darkscale,0x3156,27533,1,48.0
+P6,Empty Dimension,CastStart,Ser Grinnaux,0x313A,25306,1,49.2
+P6,King Thordan appears,Targetable,King Thordan,0x3143,,2,55.2
+P6,Ancient Quaga,CastStart,King Thordan,0x3143,25542,1,55.3
+P6,Heavenly Heel,CastStart,King Thordan,0x3143,25543,1,67.7
+P6,Death of the Heavens,CastStart,King Thordan,0x3143,27538,1,85.2
+P6,King Thordan disappears,Untargetable,King Thordan,0x3143,,2,92.3
+P6,Spear of the Fury,CastStart,Ser Zephirin,0x3130,27539,1,100.3
+P6,Lightning Storm,CastStart,King Thordan,0x3143,25548,1,100.3
+P6,Twisting Dive,CastStart,Vedrfolnir,0x3166,27531,2,100.3
+P6,Cauterize,CastStart,Darkscale,0x3156,27533,2,100.3
+P6,Heavensflame,CastStart,Ser Charibert,0x313B,25310,1,114.5
+P6,The Dragon's Gaze,CastStart,King Thordan,0x3143,25552,1,114.5
+P6,Faith Unmoving,CastStart,Ser Grinnaux,0x313A,25308,1,115.6
+P6,King Thordan appears,Targetable,King Thordan,0x3143,,3,136.7
+P6,Ancient Quaga,CastStart,King Thordan,0x3143,25542,2,138.9
+P6,Heavenly Heel,CastStart,King Thordan,0x3143,25543,2,151.1
+P6,King Thordan disappears,Untargetable,King Thordan,0x3143,,3,168.7
+P6,Nidhogg appears,Targetable,Nidhogg,0x3144,,1,179.0
+P6,Hraesvelgr appears,Targetable,Hraesvelgr,0x3145,,1,179.0
+P6,King Thordan leaves (Wrath of the Heavens),Downtime,King Thordan,0x3143,,1,32.0
+P6,King Thordan leaves (Death of the Heavens),Downtime,King Thordan,0x3143,,2,92.3
+P6,Faith Unmoving (knockback),Knockback,,,,1,120.3
+P6,Potion as Nidhogg and Hraesvelgr appear,Potion,,,190,1,174
+P6,Ascalon's Mercy Revealed,Damage,,,Light,1,47.5,All,32,1
+P6,Ancient Quaga,Damage,,,Heavy,1,62.5,All,135,1
+P6,Heavenly Heel (invulned in some kills),Damage,,,Tankbuster,1,71.7,Tank,185,1
+P6,Lightning Storm,Damage,,,Light,1,106.7,All,70,1
+P6,Heavensflame,Damage,,,Light,1,122.7,All,87,1
+P6,Ancient Quaga,Damage,,,Heavy,2,146.1,All,133,1
+P6,Heavenly Heel,Damage,,,Tankbuster,1,156.0,Tank,191,1
+P7,Great Wyrmsbreath,CastStart,Hraesvelgr,0x3145,27956|27957,1,0.0
+P7,Dread Wyrmsbreath,CastStart,Nidhogg,0x3144,27954|27955,1,0.0
+P7,Akh Afah,CastStart,Hraesvelgr / Nidhogg,,27969|27971,1,17.4
+P7,Nidhogg disappears,Untargetable,Nidhogg,0x3144,,1,29.4
+P7,Nidhogg appears,Targetable,Nidhogg,0x3144,,1,30.6
+P7,Hallowed Wings,CastStart,Hraesvelgr,0x3145,27939|27940|27942|27943,1,31.3
+P7,Cauterize,CastStart,Nidhogg,0x3144,27966,1,34.8
+P7,Nidhogg disappears,Untargetable,Nidhogg,0x3144,,2,39.8
+P7,Nidhogg appears,Targetable,Nidhogg,0x3144,,2,42.9
+P7,Wroth Flames,CastStart,Nidhogg,0x3144,27973,1,51.4
+P7,Hraesvelgr disappears,Untargetable,Hraesvelgr,0x3145,,1,54.4
+P7,Hraesvelgr appears,Targetable,Hraesvelgr,0x3145,,1,55.5
+P7,Akh Morn,CastStart,Nidhogg,0x3144,27974,1,56.7
+P7,Cauterize,CastStart,Hraesvelgr,0x3145,27967,2,59.7
+P7,Hraesvelgr disappears,Untargetable,Hraesvelgr,0x3145,,2,64.7
+P7,Hraesvelgr appears,Targetable,Hraesvelgr,0x3145,,2,69.9
+P7,Hot Wing,CastStart,Nidhogg,0x3144,27947|27949,1,71.1
+P7,Akh Afah,CastStart,Hraesvelgr,0x3145,27969,2,86.7
+P7,Hallowed Wings,CastStart,Hraesvelgr,0x3145,27939|27940|27942|27943,2,99.3
+P7,Hot Wing,CastStart,Nidhogg,0x3144,27947|27949,2,101.4
+P7,Great Wyrmsbreath,CastStart,Hraesvelgr,0x3145,27956|27957,2,120.4
+P7,Dread Wyrmsbreath,CastStart,Nidhogg,0x3144,27954|27955,2,120.4
+P7,Nidhogg disappears,Untargetable,Nidhogg,0x3144,,3,132.5
+P7,Hraesvelgr disappears,Untargetable,Hraesvelgr,0x3145,,3,132.5
+P7,Nidhogg appears,Targetable,Nidhogg,0x3144,,3,133.7
+P7,Hraesvelgr appears,Targetable,Hraesvelgr,0x3145,,3,133.7
+P7,Cauterize,CastStart,Hraesvelgr / Nidhogg,,27966|27967,3,135.0
+P7,Hraesvelgr disappears,Untargetable,Hraesvelgr,0x3145,,4,140.0
+P7,Nidhogg disappears,Untargetable,Nidhogg,0x3144,,4,140.0
+P7,Hraesvelgr appears,Targetable,Hraesvelgr,0x3145,,4,147.1
+P7,Nidhogg appears,Targetable,Nidhogg,0x3144,,4,147.1
+P7,left eye disappears,Untargetable,left eye,0x3141,,1,169.3
+P7,King Thordan disappears,Untargetable,King Thordan,0x3143,,1,173.1
+P7,Dragon-king Thordan appears,Targetable,Dragon-king Thordan,0x3148,,1,206.9
+P7,Nidhogg leaves (Cauterize),Downtime,Nidhogg,0x3144,,1,140.0
+P7,Hraesvelgr leaves (Cauterize),Downtime,Hraesvelgr,0x3145,,1,140.0
+P7,Flame Breath + Ice Breath (Wyrmsbreath),Damage,,,Light,1,7.7,6,47,1
+P7,Akh Afah,Damage,,,Light,1,26.8,All,106,1
+P7,Hallowed Plume (both tanks),Damage,,,Tankbuster,1,40.2,Tanks,128,1
+P7,Akh Morn,Damage,,,Light,1,65.5,All,88,4@1.6
+P7,Entangled Flames,Damage,,,Light,1,79.1,4,67,1
+P7,Akh Afah,Damage,,,Light,2,96.0,All,107,1
+P7,Hallowed Plume (both tanks),Damage,,,Tankbuster,2,108.4,Tanks,127,1
+P7,Flame Breath + Ice Breath (Wyrmsbreath),Damage,,,Light,2,128.1,6,48,1
+P7,Cauterize (both dragons; tanks take ~225),Damage,,,Light,1,140.8,All,81,1
+P7,Resentment,Damage,,,Light,1,166.4,All,62,1
+P7,Shockwave,Damage,,,Light,1,182.3,All,55,1
+P7,Alternative End,Damage,,,Heavy,1,198.0,All,182,1
+P8,Exaflare's Edge,CastStart,Dragon-king Thordan,0x3148,28059,1,0.0
+P8,Akh Morn's Edge,CastStart,Dragon-king Thordan,0x3148,28051,1,21.2
+P8,Gigaflare's Edge,CastStart,Dragon-king Thordan,0x3148,28057,1,45.7
+P8,Exaflare's Edge,CastStart,Dragon-king Thordan,0x3148,28059,2,78.9
+P8,Akh Morn's Edge,CastStart,Dragon-king Thordan,0x3148,28051,2,100.1
+P8,Gigaflare's Edge,CastStart,Dragon-king Thordan,0x3148,28057,2,125.7
+P8,Exaflare's Edge,CastStart,Dragon-king Thordan,0x3148,28059,3,158.9
+P8,Akh Morn's Edge,CastStart,Dragon-king Thordan,0x3148,28051,3,180.1
+P8,Potion with the held burst,Potion,,,62,1,47
+P8,Akh Morn's Edge (tank stack ~70 a hit),Damage,,,Light,1,28.1,All,55,5@1.35
+P8,Gigaflare's Edge,Damage,,,Light,1,55.1,All,93,3@4.0
+P8,Akh Morn's Edge (tank stack ~75 a hit),Damage,,,Light,1,106.8,All,27,6@1.3
+P8,Gigaflare's Edge,Damage,,,Light,2,135.1,All,94,3@4.0
+P8,Akh Morn's Edge (tank stack ~130 a hit),Damage,,,Light,1,187.0,All,27,7@1.27

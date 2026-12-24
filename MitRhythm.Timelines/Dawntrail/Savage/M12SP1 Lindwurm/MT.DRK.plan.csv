@@ -1,0 +1,30 @@
+# MT DRK
+Phase,Start,End,Action,Target
+P1,0.3,3.3,Provoke,
+P1,12.4,15.4,Reprisal,
+P1,14.2,17.2,The Blackest Night,Self
+P1,32.1,35.1,Rampart,
+P1,39.7,42.7,Dark Mind,
+P1,42.0,45.0,Oblation,Self
+P1,42.7,45.7,The Blackest Night,Self
+P1,82.2,85.2,Dark Missionary,
+P1,90.1,93.1,Shadowed Vigil,
+P1,90.9,93.9,Oblation,Self
+P1,92.6,95.6,The Blackest Night,Self
+P1,94.4,97.4,Reprisal,
+P1,104.9,107.9,Dark Mind,
+P1,186.6,189.6,The Blackest Night,LowHP
+P1,223.1,226.1,Rampart,
+P1,225.9,228.9,Living Dead,
+P1,241.8,244.8,The Blackest Night,Self
+P1,262.8,265.8,Reprisal,
+P1,264.6,267.6,Dark Missionary,
+P1,266.3,269.3,Oblation,LowHP
+P1,287.1,290.1,The Blackest Night,LowHP
+P1,308.8,311.8,Shadowed Vigil,
+P1,309.4,312.4,Dark Mind,
+P1,313.8,316.8,Rampart,
+P1,339.6,342.6,Reprisal,
+P1,339.7,342.7,The Blackest Night,LowHP
+P1,367.9,370.9,The Blackest Night,LowHP
+P1,368.6,371.6,Dark Missionary,

@@ -1,0 +1,8 @@
+# Default MCH
+Phase,Start,End,Action,Target
+P1,87.2,90.2,Tactician,
+P3,83.7,86.7,Tactician,
+P3,198.3,201.3,Dismantle,
+P5,47.4,50.4,Tactician,
+P5,185.7,188.7,Tactician,
+P5,190.6,193.6,Dismantle,

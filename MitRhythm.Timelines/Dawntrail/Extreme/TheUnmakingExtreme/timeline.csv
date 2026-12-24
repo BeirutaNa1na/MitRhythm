@@ -1,0 +1,61 @@
+# Duty: TheUnmakingExtreme
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,Enuo,0x4DC1,,1,0.0
+P1,Meteorain,CastStart,Enuo,0x4DC1,50049,1,9.9
+P1,Naught Grows,CastStart,Enuo,0x4DC1,49975,1,22.4
+P1,Meltdown,CastStart,Enuo,0x4DC1,50040,1,40.7
+P1,Airy / Dense Emptiness,CastStart,Enuo,0x4DC1,50032|50033,1,53.1
+P1,Naught Grows,CastStart,Enuo,0x4DC1,49975,2,60.5
+P1,Gaze of the Void,CastStart,Enuo,0x4DC1,50002,1,78.0
+P1,Airy / Dense Emptiness,CastStart,Enuo,0x4DC1,50032|50033,2,118.5
+P1,Deep Freeze,CastStart,Enuo,0x4DC1,50043,1,128.6
+P1,Meteorain,CastStart,Enuo,0x4DC1,50049,2,136.8
+P1,All for Naught,CastStart,Enuo,0x4DC1,50010,1,150.4
+P1,Enuo disappears,Untargetable,Enuo,0x4DC1,,1,155.6
+P1,Looming Emptiness,CastStart,Looming Shadow,0x4DC7,50011,1,169.8
+P1,Voidal Turbulence,CastStart,Looming Shadow,0x4DC7,50036,1,178.0
+P1,Enuo leaves (add phase; its first add is there 20s later),Downtime,Enuo,0x4DC1,,1,155.6,,20.4
+P1,Meteorain,Damage,,,,1,16.6,All,69,,Magic
+P1,Naught Grows (Return / Great Return to Nothing),Damage,,,,1,31.6,All,66,,Magic
+P1,Meltdown,Damage,,,,1,51.8,All,60,,Magic
+P1,Airy / Dense Emptiness,Damage,,,,1,58.6,All,66,,Magic
+P1,Naught Grows (Return / Great Return to Nothing),Damage,,,,2,69.6,All,66,,Magic
+P1,Burst (Gaze of the Void),Damage,,,,1,94.1,NonTanks,50,,Magic
+P1,Violent Burst (Gaze of the Void),Damage,,,,1,94.8,Tanks,57,,Magic
+P1,Burst (Gaze of the Void),Damage,,,,2,101.2,NonTanks,51,,Magic
+P1,Violent Burst (Gaze of the Void),Damage,,,,2,101.4,Tanks,57,,Magic
+P1,Airy / Dense Emptiness,Damage,,,,2,124.0,All,67,,Magic
+P1,Deep Freeze (the tanks),Damage,,,Tankbuster,1,134.6,Tanks,90,,Magic
+P1,Deep Freeze,Damage,,,,1,135.1,All,60,,Magic
+P1,Meteorain,Damage,,,,2,143.5,All,69,,Magic
+P1,Looming Emptiness (knockback),Knockback,,,,1,175.7
+P2,Lightless World,CastStart,Enuo,0x4DC1,50029,1,0.0
+P2,Almagest,CastStart,Enuo,0x4DC1,49972,1,20.2
+P2,Naught Grows,CastStart,Enuo,0x4DC1,49976,1,30.9
+P2,Shrouded Holy,CastStart,Enuo,0x4DC1,50045,1,66.4
+P2,Naught Grows,CastStart,Enuo,0x4DC1,49976,2,80.1
+P2,Dimension Zero,CastStart,Enuo,0x4DC1,50047,1,94.2
+P2,Meltdown,CastStart,Enuo,0x4DC1,50040,1,114.2
+P2,Gaze of the Void,CastStart,Enuo,0x4DC1,50002,1,131.4
+P2,Almagest,CastStart,Enuo,0x4DC1,49972,2,165.5
+P2,Naught Hunts,CastStart,Enuo,0x4DC1,49992,1,183.2
+P2,Airy / Dense Emptiness,CastStart,Enuo,0x4DC1,50032|50033,1,212.4
+P2,Naught Hunts,CastStart,Enuo,0x4DC1,49992,2,222.6
+P2,Airy / Dense Emptiness,CastStart,Enuo,0x4DC1,50032|50033,2,251.9
+P2,Dimension Zero,CastStart,Enuo,0x4DC1,50047,2,261.1
+P2,Lightless World,Damage,,,,1,11.2,All,44,2@0.5,Magic
+P2,Lightless World,Damage,,,,2,12.7,All,41,2@1.0,Magic
+P2,Almagest,Damage,,,,1,26.3,All,82,,Magic
+P2,Naught Grows (Return / Great Return to Nothing),Damage,,,,1,40.2,All,65,,Magic
+P2,Shrouded Holy,Damage,,,,1,73.0,All,66,,Magic
+P2,Naught Grows (Return / Great Return to Nothing),Damage,,,,2,89.2,All,66,,Magic
+P2,Dimension Zero,Damage,,,,1,100.3,All,52,3@1.4,Magic
+P2,Meltdown,Damage,,,,1,124.6,All,61,,Magic
+P2,Burst (Gaze of the Void),Damage,,,,1,148.5,NonTanks,50,,Magic
+P2,Violent Burst (Gaze of the Void),Damage,,,,1,148.8,Tanks,56,,Magic
+P2,Burst (Gaze of the Void),Damage,,,,2,155.0,NonTanks,51,,Magic
+P2,Violent Burst (Gaze of the Void),Damage,,,,2,155.8,Tanks,56,,Magic
+P2,Almagest,Damage,,,,2,171.7,All,82,,Magic
+P2,Airy / Dense Emptiness,Damage,,,,1,217.9,All,65,,Magic
+P2,Airy / Dense Emptiness,Damage,,,,2,257.4,All,65,,Magic
+P2,Dimension Zero,Damage,,,,2,267.5,All,54,3@1.4,Magic

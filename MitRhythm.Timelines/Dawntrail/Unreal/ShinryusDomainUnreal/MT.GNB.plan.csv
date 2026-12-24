@@ -1,0 +1,24 @@
+# MT GNB
+Phase,Start,End,Action,Target
+P1,9.4,12.4,Heart of Light,
+P1,14.4,17.4,Shirk,OtherTank
+P1,91.4,94.4,Reprisal,
+P1,104.8,107.8,Rampart,
+P1,105.5,108.5,Camouflage,
+P1,106.8,109.8,Heart of Corundum,Self
+P1,114.4,117.4,Provoke,
+P1,135.0,138.0,Shirk,OtherTank
+P1,161.2,164.2,Reprisal,
+P1,194.9,197.9,Provoke,
+P1,270.5,273.5,Superbolide,
+P1,272.1,275.1,Provoke,
+P2,66.8,69.8,Provoke,
+P2,87.3,90.3,Heart of Corundum,Self
+P2,97.3,100.3,Heart of Light,
+P2,108.2,111.2,Provoke,
+P3,57.6,60.6,Provoke,
+P3,59.8,62.8,Heart of Corundum,OtherTank
+P3,67.7,70.7,Heart of Light,
+P3,105.0,108.0,Great Nebula,
+P3,105.6,108.6,Heart of Corundum,Self
+P3,111.0,114.0,Shirk,OtherTank

@@ -1,0 +1,115 @@
+# Default AST
+Phase,Start,End,Action,Target
+P1,10.9,13.9,Collective Unconscious,
+P1,39.3,45.3,Helios Conjunction,Precast
+P1,55.2,61.2,Helios Conjunction,Precast
+P1,59.1,68.7,Earthly Star,
+P1,73.2,81.7,Helios Conjunction,
+P1,76.7,79.7,Horoscope,
+P1,82.8,85.8,Collective Unconscious,
+P1,83.3,85.8,Macrocosmos,
+P1,98.0,106.5,Helios Conjunction,
+P1,100.5,103.5,Neutral Sect,
+P1,105.5,108.5,Sun Sign,
+P1,119.1,127.3,Earthly Star,
+P1,120.8,126.8,Helios Conjunction,Precast
+P1,122.7,125.7,Celestial Opposition,
+P2,13.8,19.8,Helios Conjunction,Precast
+P2,27.0,35.4,Earthly Star,
+P2,32.2,35.2,Collective Unconscious,
+P2,37.4,45.9,Helios Conjunction,
+P2,43.4,46.4,Horoscope,
+P2,46.0,51.7,Helios Conjunction,
+P2,50.2,53.2,Celestial Opposition,
+P2,62.6,68.6,Helios Conjunction,Precast
+P2,76.9,82.9,Helios Conjunction,Precast
+P2,84.9,90.9,Helios Conjunction,Precast
+P2,90.0,100.1,Earthly Star,
+P2,101.6,104.6,Neutral Sect,
+P2,109.7,112.7,Sun Sign,
+P2,119.7,122.7,Collective Unconscious,
+P2,121.2,123.7,Macrocosmos,
+P2,122.2,128.2,Helios Conjunction,Precast
+P2,122.2,125.2,Celestial Opposition,
+P2,131.6,137.6,Helios Conjunction,Precast
+P2,139.6,145.6,Helios Conjunction,Precast
+P2,150.5,159.0,Helios Conjunction,
+P2,153.1,162.8,Earthly Star,
+P2,156.5,159.5,Horoscope,
+P2,159.1,165.2,Helios Conjunction,
+P2,185.6,188.6,Collective Unconscious,
+P2,188.1,191.1,Celestial Opposition,
+P2,193.5,199.5,Helios Conjunction,Precast
+P2,212.3,221.3,Earthly Star,
+P2,255.2,258.2,Collective Unconscious,
+P3,2.4,12.3,Earthly Star,
+P3,21.3,27.3,Helios Conjunction,Precast
+P3,26.2,34.7,Helios Conjunction,
+P3,28.7,31.7,Neutral Sect,
+P3,32.2,35.2,Horoscope,
+P3,34.8,39.9,Helios Conjunction,
+P3,35.9,38.9,Sun Sign,
+P3,48.1,52.8,Helios Conjunction,
+P3,51.3,54.3,Celestial Opposition,
+P3,56.4,62.4,Helios Conjunction,Precast
+P3,61.3,67.3,Helios Conjunction,Precast
+P3,65.5,68.0,Macrocosmos,
+P3,69.0,72.0,Earthly Star,
+P3,73.3,79.3,Helios Conjunction,Precast
+P3,75.0,78.0,Collective Unconscious,
+P3,104.7,113.2,Helios Conjunction,
+P3,110.7,113.7,Horoscope,
+P3,128.3,137.9,Earthly Star,
+P3,132.7,138.7,Helios Conjunction,Precast
+P3,137.6,140.6,Celestial Opposition,
+P3,138.3,141.3,Collective Unconscious,
+P3,160.6,166.6,Helios Conjunction,Precast
+P4,24.0,27.0,Earthly Star,
+P4,25.0,31.0,Helios Conjunction,Precast
+P4,27.0,33.0,Helios Conjunction,Precast
+P4,33.9,36.9,Collective Unconscious,
+P4,48.6,51.6,Celestial Opposition,
+P4,58.8,67.3,Helios Conjunction,
+P4,64.8,67.8,Horoscope,
+P4,66.6,73.8,Helios Conjunction,
+P4,67.8,70.8,Neutral Sect,
+P4,69.8,72.8,Sun Sign,
+P4,72.9,75.9,Helios Conjunction,
+P4,76.0,84.0,Helios Conjunction,
+P4,82.1,85.1,Earthly Star,
+P4,95.6,98.6,Collective Unconscious,
+P4,102.1,104.6,Macrocosmos,
+P4,104.1,110.1,Helios Conjunction,Precast
+P4,123.0,131.5,Helios Conjunction,
+P4,129.0,132.0,Horoscope,
+P4,130.0,133.0,Celestial Opposition,
+P4,131.6,137.2,Helios Conjunction,
+P4,144.6,149.6,Earthly Star,
+P4,155.9,161.9,Helios Conjunction,Precast
+P4,162.2,168.2,Helios Conjunction,Precast
+P4,162.7,165.7,Collective Unconscious,
+P5,0.9,11.0,Earthly Star,
+P5,13.6,16.6,Collective Unconscious,
+P5,46.8,49.8,Celestial Opposition,
+P5,61.7,67.7,Helios Conjunction,Precast
+P5,67.8,70.8,Earthly Star,
+P5,74.1,77.1,Horoscope,
+P5,75.3,78.3,Neutral Sect,
+P5,76.6,85.1,Helios Conjunction,
+P5,85.2,89.7,Helios Conjunction,
+P5,85.7,88.7,Sun Sign,
+P5,90.4,98.9,Helios Conjunction,
+P5,115.2,117.7,Macrocosmos,
+P5,127.0,130.0,Collective Unconscious,
+P5,128.0,133.9,Earthly Star,
+P5,160.3,163.3,Celestial Opposition,
+P5,163.5,169.5,Helios Conjunction,Precast
+P5,188.7,197.2,Helios Conjunction,
+P5,194.7,197.7,Horoscope,
+P5,194.7,197.7,Earthly Star,
+P5,195.8,198.8,Neutral Sect,
+P5,198.0,206.5,Helios Conjunction,
+P5,206.6,213.3,Helios Conjunction,
+P5,207.1,210.1,Sun Sign,
+P5,217.7,220.7,Collective Unconscious,
+P5,224.1,227.1,Celestial Opposition,

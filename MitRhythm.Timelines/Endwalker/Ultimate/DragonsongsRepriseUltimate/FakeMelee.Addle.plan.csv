@@ -1,0 +1,8 @@
+# Fake Melee
+Phase,Start,End,Action,Target
+P1,38.5,44.5,Addle,
+P3,41.0,47.0,Addle,
+P5,28.0,34.0,Addle,
+P6,136.5,142.5,Addle,
+P8,48.0,54.0,Addle,
+P8,180.5,186.5,Addle,

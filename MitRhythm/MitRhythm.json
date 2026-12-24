@@ -1,0 +1,14 @@
+{
+  "Author": "Beiruta",
+  "Name": "MitRhythm",
+  "InternalName": "MitRhythm",
+  "RepoUrl": "https://github.com/BeirutaNa1na/MitRhythm",
+  "Punchline": "Shows when to use your raid cooldowns, and what each one covers.",
+  "Description": "Shows your raid plan as a lane that follows the fight: each action reaches the bar when it's time to use it, and is checked against the hits it has to cover (too early, excellent or too late). Lists every fight it has plans for, each with a preview and a sheet of what covers what. Shows mechanics as words or icons, has a simple style without effects, and makes timelines and plans from FFLogs links. It never presses anything for you.",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "Tags": ["raid", "mitigation", "timeline", "cooldowns", "planner", "fflogs"],
+  "CategoryTags": ["jobs"],
+  "IconUrl": "https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/MitRhythm/images/icon.png",
+  "AcceptsFeedback": true
+}

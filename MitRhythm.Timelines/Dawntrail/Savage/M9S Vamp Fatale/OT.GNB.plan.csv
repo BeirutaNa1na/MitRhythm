@@ -1,0 +1,25 @@
+# OT GNB
+Phase,Start,End,Action,Target
+P1,7.2,10.2,Heart of Light,
+P1,10.4,13.4,Great Nebula,
+P1,17.6,20.6,Heart of Corundum,Self
+P1,43.2,46.2,Reprisal,
+P1,52.9,55.9,Shirk,OtherTank
+P1,135.5,138.5,Heart of Light,
+P1,150.0,153.0,Reprisal,
+P1,173.5,176.5,Shirk,OtherTank
+P1,212.0,215.0,Camouflage,
+P1,212.6,215.6,Rampart,
+P1,219.9,222.9,Heart of Corundum,Self
+P1,230.3,233.3,Superbolide,
+P1,253.8,256.8,Reprisal,
+P1,281.2,284.2,Heart of Light,
+P1,294.4,297.4,Heart of Corundum,Self
+P1,312.1,315.1,Great Nebula,
+P1,320.2,323.2,Heart of Corundum,Self
+P1,345.8,348.8,Reprisal,
+P1,414.4,417.4,Camouflage,
+P1,415.0,418.0,Rampart,
+P1,416.3,419.3,Heart of Corundum,Self
+P1,451.1,454.1,Reprisal,
+P1,496.1,499.1,Heart of Light,

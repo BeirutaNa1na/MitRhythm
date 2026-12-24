@@ -1,0 +1,53 @@
+# MT DRK
+Phase,Start,End,Action,Target
+P1,5.5,8.5,The Blackest Night,OtherTank
+P1,19.0,22.0,Rampart,
+P1,23.8,26.8,The Blackest Night,Self
+P1,37.3,40.3,Reprisal,
+P1,47.7,50.7,Dark Missionary,
+P1,56.9,59.9,The Blackest Night,LowHP
+P1,75.4,78.4,The Blackest Night,LowHP
+P1,90.1,93.1,Shadow Wall,
+P1,96.4,99.4,The Blackest Night,Self
+P1,111.5,114.5,Rampart,
+P1,121.1,124.1,Reprisal,
+P1,121.7,124.7,Dark Mind,
+P1,123.5,126.5,The Blackest Night,Self
+P1,140.7,143.7,The Blackest Night,LowHP
+P2,22.6,25.6,Provoke,
+P2,44.2,47.2,Dark Missionary,
+P2,45.2,48.2,Reprisal,
+P3,3.5,6.5,Provoke,
+P3,4.1,7.1,Rampart,
+P3,8.2,11.2,Shadow Wall,
+P3,8.9,11.9,Dark Mind,
+P3,11.7,14.7,The Blackest Night,Self
+P3,84.3,87.3,The Blackest Night,Self
+P3,100.2,103.2,Dark Missionary,
+P3,102.4,105.4,Reprisal,
+P3,110.1,113.1,The Blackest Night,OtherTank
+P4,36.8,39.8,The Blackest Night,Self
+P4,73.6,76.6,Dark Missionary,
+P4,79.2,82.2,Rampart,
+P5,11.2,14.2,The Blackest Night,OtherTank
+P5,60.9,63.9,Dark Mind,
+P5,73.3,76.3,Shadow Wall,
+P5,78.3,81.3,Dark Missionary,
+P5,88.0,91.0,The Blackest Night,LowHP
+P5,90.7,93.7,Living Dead,
+P5,93.0,96.0,Provoke,
+P5,121.3,124.3,The Blackest Night,LowHP
+P5,133.4,136.4,Reprisal,
+P5,153.9,156.9,The Blackest Night,LowHP
+P5,171.3,174.3,Dark Missionary,
+P5,172.5,175.5,The Blackest Night,OtherTank
+P5,194.2,197.2,The Blackest Night,LowHP
+P5,209.7,212.7,Rampart,
+P5,211.2,214.2,Shadow Wall,
+P5,223.6,226.6,The Blackest Night,Self
+P5,224.2,227.2,Dark Mind,
+P5,242.7,245.7,The Blackest Night,Self
+P5,270.3,273.3,Dark Missionary,
+P5,274.0,277.0,The Blackest Night,Self
+P5,284.3,287.3,Dark Mind,
+P5,300.5,303.5,Rampart,

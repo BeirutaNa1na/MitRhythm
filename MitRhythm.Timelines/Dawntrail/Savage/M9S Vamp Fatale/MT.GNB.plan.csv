@@ -1,0 +1,30 @@
+# MT GNB
+Phase,Start,End,Action,Target
+P1,0.7,3.7,Provoke,
+P1,7.3,10.3,Reprisal,
+P1,10.8,13.8,Great Nebula,
+P1,18.4,21.4,Rampart,
+P1,33.5,36.5,Camouflage,
+P1,43.8,46.8,Heart of Light,
+P1,129.5,132.5,Reprisal,
+P1,146.7,149.7,Heart of Light,
+P1,197.1,200.1,Rampart,
+P1,201.7,204.7,Camouflage,
+P1,210.0,213.0,Great Nebula,
+P1,214.9,217.9,Reprisal,
+P1,217.5,220.5,Heart of Corundum,Self
+P1,254.0,257.0,Heart of Light,
+P1,268.0,271.0,Heart of Corundum,Self
+P1,281.3,284.3,Reprisal,
+P1,292.1,295.1,Rampart,
+P1,293.0,296.0,Heart of Corundum,Self
+P1,312.5,315.5,Camouflage,
+P1,318.0,321.0,Heart of Corundum,Self
+P1,328.9,331.9,Superbolide,
+P1,351.1,354.1,Reprisal,
+P1,353.7,356.7,Heart of Corundum,Self
+P1,428.5,431.5,Heart of Light,
+P1,428.5,431.5,Reprisal,
+P1,431.5,434.5,Great Nebula,
+P1,434.0,437.0,Camouflage,
+P1,436.4,439.4,Heart of Corundum,Self

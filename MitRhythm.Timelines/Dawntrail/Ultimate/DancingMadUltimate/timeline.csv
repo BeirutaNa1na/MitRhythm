@@ -1,0 +1,472 @@
+# Duty: DancingMadUltimate
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,,,,1,0.0
+P1,Revolting Ruin III,CastStart,Kefka P1,0x4C30,50179,1,10.1
+P1,Kefka teleports,Ability,Kefka P1,0x4C30,50173,1,24.5
+P1,Graven Image,CastStart,Kefka P1,0x4C30,48370,1,26.1
+P1,Mystery Magic,CastStart,Kefka P1,0x4C30,47764,1,32.3
+P1,Pulse Wave,Ability,Graven Image,0x4C31,47785,1,34.9
+P1,Double-Trouble Trap,CastStart,Kefka P1,0x4C30,47782,1,41.4
+P1,Wave Cannon,Ability,Graven Image,0x4C31,47784,1,42.3
+P1,Mystery Magic,CastStart,Kefka P1,0x4C30,47764,2,48.5
+P1,Light of Judgment,CastStart,Kefka P1,0x4C30,50722,1,57.6
+P1,Hyperdrive (1st hit),Ability,Kefka P1,0x4C30,49739,1,65.8
+P1,Kefka teleports,Ability,Kefka P1,0x4C30,50173,2,75.7
+P1,Graven Image,CastStart,Kefka P1,0x4C30,48370,2,77.2
+P1,Blizzard III Blowout,CastStart,Kefka P1,0x4C30,47765,1,82.3
+P1,Gravitas,Ability,Graven Image,0x4C31,47788,1,87.4
+P1,Vitrophyre,Ability,Graven Image,0x4C31,47792,1,91.4
+P1,Revolting Ruin III,CastStart,Kefka P1,0x4C30,50179,2,92.2
+P1,Gravitas,Ability,Graven Image,0x4C31,47788,2,105.9
+P1,Vitrophyre,Ability,Graven Image,0x4C31,47792,2,109.9
+P1,Light of Judgment,CastStart,Kefka P1,0x4C30,50722,2,127.4
+P1,Hyperdrive (1st hit),Ability,Kefka P1,0x4C30,49739,2,135.5
+P1,Tele-Trouncing,CastStart,Kefka P1,0x4C30,47801,1,146.6
+P1,Graven Image,CastStart,Kefka P1,0x4C30,48370,3,160.7
+P1,Kefka cast (50516),CastStart,Kefka P1,0x4C30,50516,1,165.8
+P1,Indulgent Will,Ability,Graven Image,0x4C31,47797,1,173.5
+P1,Kefka ability (50517),Ability,Kefka P1,0x4C30,50517,1,177.8
+P1,Kefka teleports,Ability,Kefka P1,0x4C30,50173,3,179.9
+P1,Mystery Magic,CastStart,Kefka P1,0x4C30,47764,3,181.4
+P1,Kefka P1 leaves (timed),Downtime,Kefka P1,0x4C30,,1,196.8
+P1,Pulse Wave (knockback),Knockback,,,,1,35.4
+P1,Double-trouble Trap (stack knockback),Knockback,,,,1,50.2
+P1,Double-trouble Trap (stack knockback),Knockback,,,,2,118.8
+P1,Double-trouble Trap (stack knockback),Knockback,,,,3,168.4
+P1,Indulgent Will + Idyllic Will: everyone confused or asleep (arrows are placed meanwhile),NoAction,,,180.1,1,174.1
+P1,Revolting Ruin III (1st aggro),Damage,,,Tankbuster,1,16.0,Aggro1,246,1,Magic
+P1,Revolting Ruin III (2nd aggro: same tank after Provoke + Shirk),Damage,,,Tankbuster,2,19.1,Aggro2,246,1,Magic
+P1,Flagrant Fire III (spread or stack),Damage,,,Light,1,38.7,All,94,1,Magic
+P1,Wave Cannon (lasers),Damage,,,Heavy,1,42.9,4,139,1,Magic
+P1,Explosion (towers: the other 4),Damage,,,Heavy,1,46.3,4,140,1,Magic
+P1,Double-trouble Trap (stacks),Damage,,,Light,1,50.2,6,76,1,Magic
+P1,Light of Judgment,Damage,,,Heavy,1,63.4,All,131,1,Magic
+P1,Hyperdrive (same tank 3 times),Damage,,,Tankbuster,1,66.6,Tank,170,3@2.1,Magic
+P1,Gravitas (overlapping puddles),Damage,,,Light,1,88.0,All,95,1,Magic
+P1,Gravitas (overlapping puddles),Damage,,,Light,2,106.5,All,95,1,Magic
+P1,Double-trouble Trap (stacks),Damage,,,Light,2,118.8,6,75,1,Magic
+P1,Gravity III (players soak it themselves: lands 119-124),Damage,,,Light,1,121.4,All,110,1,Magic
+P1,Light of Judgment,Damage,,,Heavy,2,133.2,All,131,1,Magic
+P1,Hyperdrive (same tank 3 times),Damage,,,Tankbuster,2,136.3,Tank,165,3@2.1,Magic
+P1,Double-trouble Trap (stacks),Damage,,,Light,3,168.4,6,75,1,Magic
+P1,Indulgent Will + Idyllic Will (confusion / sleep),Damage,,,Light,1,174.1,All,94,1,Magic
+P1,Flagrant Fire III (spread or stack),Damage,,,Light,2,187.9,All,94,1,Magic
+P2,Kefka P1 disappears,Untargetable,Kefka P1,0x4C30,,1,0.0
+P2,Kefka P2 appears,Targetable,Kefka P2,0x4C32,,1,10.3
+P2,Ultimate Embrace,CastStart,Kefka P2,0x4C32,49740,1,17.6
+P2,Ultimate Embrace,Ability,Kefka P2,0x4C32,49740,1,22.5
+P2,Forsaken,CastStart,Kefka P2,0x4C32,47804,1,30.8
+P2,Forsaken,Ability,Kefka P2,0x4C32,47804,1,37.8
+P2,Trine,CastStart,Kefka P2,0x4C32,47839,1,152.3
+P2,Trine,Ability,Kefka P2,0x4C32,47839,1,155.3
+P2,Wings of Destruction,CastStart,Kefka P2,0x4C32,50311,1,168.7
+P2,Wings of Destruction,Ability,Kefka P2,0x4C32,50311,1,172.6
+P2,Ultimate Embrace,CastStart,Kefka P2,0x4C32,49740,2,174.8
+P2,Ultimate Embrace,Ability,Kefka P2,0x4C32,49740,2,179.8
+P2,Kefka P2 leaves (timed: P3 started 183.7-184.0s into P2 in 3 PCT recordings; Starry Muse at ~164 is cut there),Downtime,Kefka P2,0x4C32,,1,183.6
+P2,Ultimate Embrace (both tanks),Damage,,,Tankbuster,1,23.3,Tanks,377,1,Physical
+P2,Forsaken,Damage,,,Heavy,1,39.4,All,245,1,Magic
+P2,Tower 1 + Spelldriver,Damage,,,Light,1,52.3,All,88,1,Magic
+P2,Past's / Future's End (4 players),Damage,,,Light,1,61.3,4,76,1,Magic
+P2,Tower 2 + Spellwave / Spellscatter (the other 4),Damage,,,Light,1,62.3,4,88,1,Magic
+P2,Tower 3 + Spelldriver,Damage,,,Light,1,73.3,All,87,1,Magic
+P2,Past's / Future's End (4 players),Damage,,,Light,1,82.4,4,75,1,Magic
+P2,Tower 4 + Spellwave / Spellscatter (the other 4),Damage,,,Light,1,83.3,4,88,1,Magic
+P2,Tower 5 + Spelldriver,Damage,,,Light,1,94.3,All,88,1,Magic
+P2,Past's / Future's End (4 players),Damage,,,Light,1,103.4,4,75,1,Magic
+P2,Tower 6 + Spellwave / Spellscatter (the other 4),Damage,,,Light,1,104.4,4,86,1,Magic
+P2,Tower 7 + Spelldriver,Damage,,,Light,1,115.4,All,87,1,Magic
+P2,Past's / Future's End (4 players),Damage,,,Light,1,124.5,4,75,1,Magic
+P2,Tower 8 + Spellwave / Spellscatter (the other 4),Damage,,,Light,1,125.4,4,88,1,Magic
+P2,Light of Judgment,Damage,,,Heavy,1,144.9,All,190,1,Magic
+P2,Wings of Destruction (both tanks),Damage,,,Tankbuster,1,173.3,Tanks,203,1,Magic
+P2,Ultimate Embrace (both tanks; lands as P3 starts),Damage,,,Tankbuster,1,180.6,Tanks,373,1,Physical
+P3,Kefka P2 gone,Gone,Kefka P2,0x4C32,,1,0.0
+P3,Aero III Assault,CastStart,Kefka P3,0x4C30,50167,1,2.6
+P3,Aero III Assault,Ability,Kefka P3,0x4C30,50167,1,5.5
+P3,Definition of Insanity,CastStart,Kefka P3,0x4C30,47842,1,39.2
+P3,Definition of Insanity,Ability,Kefka P3,0x4C30,47842,1,43.1
+P3,Exdeath + Chaos appear,Targetable,Exdeath,0x4C35,,1,46.2
+P3,The Decisive Battle (1st),CastStart,Exdeath,0x4C35,49891|49890,1,46.3
+P3,the Decisive Battle,Ability,Exdeath,0x4C35,49891,1,49.3
+P3,Kefka cast (50516),CastStart,Kefka P3,0x4C30,50516,1,50.6
+P3,Kefka cast (50516),Ability,Kefka P3,0x4C30,50516,1,53.6
+P3,Bowels of Agony,CastStart,Chaos,0x4C34,47858,1,63.8
+P3,Bowels of Agony,Ability,Chaos,0x4C34,47858,1,68.8
+P3,Thunder III,CastStart,Exdeath,0x4C35,47890,1,80.9
+P3,Thunder III,Ability,Exdeath,0x4C35,47890,1,87.9
+P3,Thunder III,CastStart,Exdeath,0x4C35,47881,1,92.0
+P3,Thunder III,Ability,Exdeath,0x4C35,47881,1,97.0
+P3,Kefka ability (50517),Ability,Kefka P3,0x4C30,50517,1,102.8
+P3,Trance,CastStart,Kefka P3,0x4C30,49878,1,104.9
+P3,Trance,Ability,Kefka P3,0x4C30,49878,1,108.8
+P3,Umbra Smash,CastStart,Chaos,0x4C34,47872,1,125.2
+P3,Ultima Blaster,Ability,Ultima Blaster,0x4BFB,47843,1,126.1
+P3,Umbra Smash,Ability,Chaos,0x4C34,47872,1,130.2
+P3,Aetherlink,Ability,Exdeath,0x4C35,49893,1,138.5
+P3,Thunder III,CastStart,Exdeath,0x4C35,47881,2,150.6
+P3,Thunder III,Ability,Exdeath,0x4C35,47881,2,155.6
+P3,The Decisive Battle (2nd),CastStart,Exdeath,0x4C35,49891|49890,1,160.7
+P3,the Decisive Battle,Ability,Exdeath,0x4C35,49891,2,163.7
+P3,Thunder III,CastStart,Exdeath,0x4C35,47881,3,167.9
+P3,Max,CastStart,Kefka P3,0x4C30,47845,1,169.8
+P3,Thunder III,Ability,Exdeath,0x4C35,47881,3,172.9
+P3,Max,Ability,Kefka P3,0x4C30,47845,1,174.8
+P3,Earthquake,Ability,Chaos,0x4C34,50545,1,177.9
+P3,Slap Happy,CastStart,Kefka P3,0x4C30,47846|47847,1,188.4
+P3,Black Hole,CastStart,Exdeath,0x4C35,47867,1,194.1
+P3,Black Hole,Ability,Exdeath,0x4C35,47867,1,197.1
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,1,204.2
+P3,Thunder III,CastStart,Exdeath,0x4C35,47881,4,209.5
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,2,211.3
+P3,Thunder III,Ability,Exdeath,0x4C35,47881,4,214.5
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,3,234.7
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,4,239.8
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,5,244.9
+P3,Thunder III,CastStart,Exdeath,0x4C35,47881,5,250.8
+P3,Thunder III,Ability,Exdeath,0x4C35,47881,5,255.7
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,6,269.0
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,7,274.1
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,8,279.2
+P3,White Hole,CastStart,Exdeath,0x4C35,48486,1,285.4
+P3,White Hole,Ability,Exdeath,0x4C35,48486,1,290.3
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,9,302.6
+P3,Nothingness,Ability,Nothingness,0x4C38,47868,10,309.7
+P3,Blizzard III,CastStart,Exdeath,0x4C35,47887,1,315.6
+P3,Blizzard III,Ability,Exdeath,0x4C35,47887,1,318.6
+P3,Knock Down,Ability,Chaos,0x4C34,47874,1,324.1
+P3,Blizzard III,CastStart,Exdeath,0x4C35,47889,1,329.0
+P3,Blizzard III,Ability,Exdeath,0x4C35,47889,1,333.0
+P3,Big Bang,Ability,Chaos,0x4C34,47877,1,334.2
+P3,Decisive Battle 2: Chaos leaves for whoever was locked to Exdeath at Decisive Battle 1,Downtime,Chaos,0x4C34,LockedOut,1,163.6
+P3,Decisive Battle 2: Exdeath leaves for whoever was locked to Chaos at Decisive Battle 1,Downtime,Exdeath,0x4C35,LockedOut,1,163.6
+P3,Chaos leaves (untargetable 3.1s after Big Bang in 3 logs),Downtime,Chaos,0x4C34,,1,337.3
+P3,Exdeath leaves (untargetable 3.7-6.5s after Big Bang in 3 logs; the latest so it's never past while it's still up),Downtime,Exdeath,0x4C35,,1,340.7
+P3,Aero III Assault (knockback),Knockback,,,,1,6.0
+P3,Down for the Count: everyone knocked down,NoAction,,,38.9,1,6.5
+P3,Vacuum Wave (knockback),Knockback,,,,1,133.2
+P3,Bowels of Agony,Damage,,,Light,1,69.7,All,76,1,Magic
+P3,Stray Flames / Tsunami (2 players; 89.6 when Tsunami comes first),Damage,,,Heavy,1,88.4,2,121,1,Magic
+P3,Thunder III (1st hit: Exdeath's tank),Damage,,,Tankbuster,1,97.3,Tank,187,1,Magic
+P3,Thunder III (2nd hit: the other tank),Damage,,,Tankbuster,2,100.4,Aggro2,187,1,Magic
+P3,Stray Flames / Tsunami (2 players; 116.5 when Tsunami comes second),Damage,,,Heavy,1,115.5,2,122,1,Magic
+P3,Cyclone (8 instant hits; every top kill uses tank LB3),Damage,,,Heavy,1,137.7,All,567,1,Magic,TankLB3
+P3,Ultima Blaster,Damage,,,Light,1,148.5,All,55,1,Magic
+P3,Thunder III (Exdeath's tank twice),Damage,,,Tankbuster,1,155.9,Tank,174,2@3.1,Magic
+P3,Thunder III (1st hit: Exdeath's tank),Damage,,,Tankbuster,1,173.2,Tank,170,1,Magic
+P3,Thunder III (2nd hit: the other tank),Damage,,,Tankbuster,2,176.2,Aggro2,170,1,Magic
+P3,Earthquake (7 players; players set it off: 183.6-186.5),Damage,,,Light,1,184.5,7,38,1,Magic
+P3,Earthquake (7 players; players set it off: 187.5-192.7),Damage,,,Light,1,189.3,7,38,1,Magic
+P3,Slap Happy (Shockwave / Shocking Impact),Damage,,,Heavy,1,197.4,All,100,1,Magic
+P3,Slap Happy (Shockwave / Shocking Impact),Damage,,,Heavy,1,227.9,All,100,1,Magic
+P3,Earthquake (7 players),Damage,,,Light,1,236.9,7,38,1,Magic
+P3,Earthquake (7 players),Damage,,,Light,1,242.0,7,37,1,Magic
+P3,Earthquake (7 players),Damage,,,Light,1,247.1,7,38,1,Magic
+P3,Thunder III (1st hit: Exdeath's tank),Damage,,,Tankbuster,1,256.1,Tank,171,1,Magic
+P3,Thunder III (2nd hit: the other tank),Damage,,,Tankbuster,2,259.1,Aggro2,171,1,Magic
+P3,Nothingness (3 players),Damage,,,Light,1,269.5,3,31,1,Magic
+P3,Earthquake (7 players),Damage,,,Light,1,271.2,7,37,1,Magic
+P3,Earthquake (7 players),Damage,,,Light,1,276.3,7,38,1,Magic
+P3,Nothingness (3 players),Damage,,,Light,1,279.7,3,44,1,Magic
+P3,Earthquake (7 players),Damage,,,Light,1,281.4,7,38,1,Magic
+P3,Slap Happy (Shockwave / Shocking Impact),Damage,,,Heavy,1,295.9,All,100,1,Magic
+P3,Nothingness (2 players),Damage,,,Light,1,303.1,2,101,1,Magic
+P3,Earthquake (7 players),Damage,,,Light,1,304.8,7,38,1,Magic
+P3,Nothingness (tank),Damage,,,Tankbuster,1,310.2,Tank,125,1,Magic
+P3,Earthquake (7 players),Damage,,,Light,1,311.9,7,38,1,Magic
+P3,Knock Down stack 1 (healers + tanks),Damage,,,Light,1,324.7,4,92,1,Magic
+P3,Stomp-a-Mole (4 stomps to 328.8; 2 players each: everyone once),Damage,,,Light,1,324.9,All,99,1,Magic
+P3,Knock Down stack 2 (DPS),Damage,,,Light,1,330.2,4,91,1,Magic
+P4,Kefka P4 appears,Targetable,Kefka P4,0x482B,,1,4.4
+P4,Kefka Says,CastStart,Kefka P4,0x482B,49884,1,9.6
+P4,Kefka Says,Ability,Kefka P4,0x482B,49884,1,14.6
+P4,Kefka teleports,Ability,Kefka P4,0x482B,50173,1,17.7
+P4,Mystery Magic,CastStart,Kefka P4,0x482B,47764,1,19.2
+P4,Mystery Magic,Ability,Kefka P4,0x482B,47764,1,24.1
+P4,Grand Cross,Ability,Neo Exdeath,0x4C36,47892,1,28.5
+P4,Mystery Magic,CastStart,Kefka P4,0x482B,47764,2,34.1
+P4,Mystery Magic,Ability,Kefka P4,0x482B,47764,2,39.1
+P4,Grand Cross,Ability,Neo Exdeath,0x4C36,47892,2,43.5
+P4,Mystery Magic,CastStart,Kefka P4,0x482B,47764,3,49.3
+P4,Mystery Magic,Ability,Kefka P4,0x482B,47764,3,54.3
+P4,Kefka cast (50516),CastStart,Kefka P4,0x482B,50516,1,57.4
+P4,Grand Cross,Ability,Neo Exdeath,0x4C36,47892,3,58.5
+P4,Kefka cast (50516),Ability,Kefka P4,0x482B,50516,1,60.4
+P4,Flood of Naught,CastStart,Neo Exdeath,0x4C36,50066|50067|50081|50082,1,65.6
+P4,Kefka ability (50517),Ability,Kefka P4,0x482B,50517,1,74.3
+P4,Mana Charge,CastStart,Kefka P4,0x482B,47780,1,76.4
+P4,Mana Charge,Ability,Kefka P4,0x482B,47780,1,79.4
+P4,Thrumming Thunder III,CastStart,Kefka P4,0x482B,50654,1,82.6
+P4,Thrumming Thunder III,Ability,Kefka P4,0x482B,50654,1,87.6
+P4,Ultima Upsurge,CastStart,Kefka P4,0x482B,49738,1,92.8
+P4,Ultima Upsurge,Ability,Kefka P4,0x482B,49738,1,97.8
+P4,Blizzard III Blowout,CastStart,Kefka P4,0x482B,47765,1,100.6
+P4,Blizzard III Blowout,Ability,Kefka P4,0x482B,47765,1,105.6
+P4,Mana Release,CastStart,Kefka P4,0x482B,47781,1,111.8
+P4,Mana Release,Ability,Kefka P4,0x482B,47781,1,118.8
+P4,Kefka teleports,Ability,Kefka P4,0x482B,50173,2,130.2
+P4,Ultima Upsurge,CastStart,Kefka P4,0x482B,49738,2,131.6
+P4,Kefka P4 leaves (timed; untargetable as Ultima Upsurge lands; 17.8s after Mana Release in 3 kills),Downtime,Kefka P4,0x482B,,1,136.5
+P4,Potion as soon as it's ready after Kefka P4 appears,Potion,,,45,1,4.4
+P4,Potion with the 60s burst (60s-burst jobs; PLD / GNB / WAR at 54-64s in top logs),Potion,,,90,1,4.4,DRG|MNK|NIN|SAM|SMN|PLD|GNB|WAR
+P4,Potion when PCT's hammers / Living Muse / Palette line up (PCT),Potion,,,90,1,4.4,PCT
+P4,Grand Cross,Damage,,,Heavy,1,29.7,All,132,1,Magic
+P4,Tsunami / Inferno (whichever comes first; 35.4 if Inferno),Damage,,,Light,1,34.2,All,104,1,Magic
+P4,Grand Cross,Damage,,,Heavy,1,44.6,All,132,1,Magic
+P4,Tsunami / Inferno (the other one; 50.4 if Inferno),Damage,,,Light,1,49.2,All,103,1,Magic
+P4,Grand Cross,Damage,,,Heavy,1,59.6,All,130,1,Magic
+P4,Black / White Antilight,Damage,,,Light,1,71.3,All,29,1,Darkness
+P4,Death Bolt / Death Wave (6 players ~76%; 2 players ~100%),Damage,,,Light,1,80.3,All,76,1,Magic
+P4,Ultima Upsurge,Damage,,,Light,1,98.6,All,99,1,Magic
+P4,Death Bolt / Death Wave (6 players ~76%; 2 players ~100%),Damage,,,Light,1,105.3,All,76,1,Magic
+P4,Ultima Upsurge (as P5 starts),Damage,,,Light,1,137.4,All,99,1,Magic
+P5,Kefka P4 gone,Gone,Kefka P4,0x482B,,1,0.0
+P5,Kefka P5 appears,Targetable,Kefka P5,0x4C37,,1,31.0
+P5,Ultima Repeater,CastStart,Kefka P5,0x4C37,47936,1,34.1
+P5,Ultima Repeater,Ability,Kefka P5,0x4C37,47936,1,38.1
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,1,43.3
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,2,46.4
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,3,49.6
+P5,Flood,CastStart,Kefka P5,0x4C37,49471,1,50.7
+P5,Flood,Ability,Kefka P5,0x4C37,49471,1,55.7
+P5,Maddening Orchestra,CastStart,Kefka P5,0x4C37,47952,1,63.8
+P5,Maddening Orchestra,Ability,Kefka P5,0x4C37,47952,1,68.8
+P5,Maddening Orchestra,Ability,Kefka P5,0x4C37,47953,1,72.0
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,4,80.2
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,5,83.3
+P5,Celestriad,CastStart,Kefka P5,0x4C37,47938,1,85.5
+P5,Celestriad,Ability,Kefka P5,0x4C37,47938,1,90.5
+P5,Ultima Repeater,CastStart,Kefka P5,0x4C37,47936,2,116.0
+P5,Ultima Repeater,Ability,Kefka P5,0x4C37,47936,2,120.0
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,6,125.2
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,7,128.3
+P5,Stray Apocalypse,CastStart,Kefka P5,0x4C37,47931,1,130.6
+P5,Stray Apocalypse,Ability,Kefka P5,0x4C37,47931,1,134.5
+P5,Stray Entropy,CastStart,Kefka P5,0x4C37,47934,1,146.7
+P5,Stray Entropy,Ability,Kefka P5,0x4C37,47934,1,151.7
+P5,Maddening Orchestra,CastStart,Kefka P5,0x4C37,47952,2,155.9
+P5,Maddening Orchestra,Ability,Kefka P5,0x4C37,47952,2,160.9
+P5,Maddening Orchestra,Ability,Kefka P5,0x4C37,47953,2,164.1
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,8,172.3
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,9,175.4
+P5,Fell Forces (50770),Ability,Kefka P5,0x4C37,50770,10,178.5
+P5,Forsaken,CastStart,Kefka P5,0x4C37,47925,1,180.7
+P5,Forsaken,Ability,Kefka P5,0x4C37,47925,1,190.6
+P5,Forsaken,Ability,Kefka P5,0x4C37,47926,1,198.8
+P5,Forsaken,Ability,Kefka P5,0x4C37,47926,2,207.0
+P5,Forsaken,Ability,Kefka P5,0x4C37,47926,3,215.1
+P5,Forsaken Null,CastStart,Kefka P5,0x4C37,47930,1,225.2
+P5,Ultima Repeater,Damage,,,Heavy,1,39.4,All,57,4@0.7,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,44.6,NonTanks,39,1,Magic
+P5,Fell Forces (both tanks' stack),Damage,,,Light,1,44.6,Tanks,128,1,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,47.7,NonTanks,39,1,Magic
+P5,Fell Forces (both tanks' stack),Damage,,,Light,1,47.7,Tanks,128,1,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,50.9,NonTanks,39,1,Magic
+P5,Fell Forces (both tanks' stack),Damage,,,Light,1,50.9,Tanks,128,1,Magic
+P5,Chaotic Flood,Damage,,,Heavy,1,57.3,All,33,4@1.0,Magic
+P5,Holy (3 players) + Flare (tanks),Damage,,,Light,1,70.3,3,74,1,Magic
+P5,Holy (3 players) + Chaotic Flare (tanks),Damage,,,Light,1,73.5,3,68,1,Magic
+P5,Chaotic Holy (one tank),Damage,,,Tankbuster,1,77.0,Tank,330,1,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,81.5,NonTanks,38,1,Magic
+P5,Fell Forces (boss's tank alone),Damage,,,Light,1,81.5,Tank,252,1,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,84.6,NonTanks,38,1,Magic
+P5,Fell Forces (boss's tank alone),Damage,,,Light,1,84.6,Tank,257,1,Magic
+P5,Triad: Fire / Blizzard / Thunder III (6 players),Damage,,,Light,1,100.3,6,75,1,Magic
+P5,Triad: Fire / Blizzard / Thunder III (6 players),Damage,,,Light,1,106.3,6,75,1,Magic
+P5,Triad: Fire / Blizzard / Thunder III (6 players),Damage,,,Light,1,112.3,6,75,1,Magic
+P5,Ultima Repeater,Damage,,,Heavy,1,121.3,All,57,4@0.7,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,126.5,NonTanks,39,1,Magic
+P5,Fell Forces (both tanks' stack),Damage,,,Light,1,126.5,Tanks,128,1,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,129.6,NonTanks,39,1,Magic
+P5,Fell Forces (both tanks' stack),Damage,,,Light,1,129.6,Tanks,128,1,Magic
+P5,Stray Entropy,Damage,,,Light,1,153.2,All,76,1,Magic
+P5,Holy (3 players) + Flare (tanks),Damage,,,Light,1,162.4,3,76,1,Magic
+P5,Holy (3 players) + Chaotic Flare (tanks),Damage,,,Light,1,165.6,3,75,1,Magic
+P5,Flare Diffusion (both tanks),Damage,,,Tankbuster,1,168.4,Tanks,99,1,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,173.6,NonTanks,39,1,Magic
+P5,Fell Forces (the other tank alone),Damage,,,Light,1,173.6,Aggro2,259,1,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,176.7,NonTanks,39,1,Magic
+P5,Fell Forces (the other tank alone),Damage,,,Light,1,176.7,Aggro2,259,1,Magic
+P5,Fell Forces (role stacks: the 6 others),Damage,,,Light,1,179.8,NonTanks,39,1,Magic
+P5,Fell Forces (both tanks' stack),Damage,,,Light,1,179.8,Tanks,128,1,Magic
+P5,Forsaken,Damage,,,Heavy,1,191.4,All,189,1,Magic
+P5,Forsaken Bonds,Damage,,,Heavy,1,196.4,All,131,1,Magic
+P5,Forsaken,Damage,,,Heavy,1,199.6,All,142,1,Magic
+P5,Forsaken Bonds,Damage,,,Heavy,1,204.5,All,129,1,Magic
+P5,Forsaken,Damage,,,Heavy,1,207.8,All,141,1,Magic
+P5,Forsaken Bonds,Damage,,,Heavy,1,212.7,All,129,1,Magic
+P5,Forsaken,Damage,,,Heavy,1,215.9,All,141,1,Magic
+P5,Forsaken Bonds,Damage,,,Heavy,1,220.8,All,129,1,Magic
+P1,Move out of melee (recorded 10/10 pulls),Move,,,36.6,1,34.4,RDM
+P1,Move out of melee (recorded 10/10 pulls),Move,,,47.0,2,44.4,RDM
+P1,Move (recorded 10/10 pulls),Move,,,51.4,3,50.2,RDM
+P1,Move (recorded 10/10 pulls),Move,,,56.0,4,55.0,RDM
+P1,Move (recorded 9/10 pulls),Move,,,75.2,5,74.0,RDM
+P1,Move (recorded 10/10 pulls),Move,,,90.4,6,87.8,RDM
+P1,Move out of melee (recorded 10/10 pulls),Move,,,108.2,7,106.4,RDM
+P1,Move (recorded 10/10 pulls),Move,,,112.0,8,110.6,RDM
+P1,Move (recorded 9/10 pulls),Move,,,123.6,9,121.6,RDM
+P1,Move out of melee (recorded 10/10 pulls),Move,,,155.4,10,152.8,RDM
+P1,Move out of melee (recorded 10/10 pulls),Move,,,161.4,11,160.4,RDM
+P1,Move (recorded 10/10 pulls),Move,,,165.0,12,163.2,RDM
+P1,Move out of melee (recorded 10/10 pulls),Move,,,172.4,13,168.6,RDM
+P1,Move out of melee (recorded 7/10 pulls),Move,,,178.8,14,174.2,RDM
+P1,Move out of melee (recorded 7/10 pulls),Move,,,183.6,15,182.4,RDM
+P2,Move (recorded 9/9 pulls),Move,,,55.0,1,52.8,RDM
+P2,Move (recorded 9/9 pulls),Move,,,64.8,2,62.6,RDM
+P2,Move (recorded 8/8 pulls),Move,,,86.2,3,83.4,RDM
+P2,Move (recorded 7/8 pulls),Move,,,90.4,4,88.4,RDM
+P2,Move (recorded 6/8 pulls),Move,,,96.0,5,94.8,RDM
+P2,Move (recorded 7/7 pulls),Move,,,106.8,6,104.8,RDM
+P2,Move (recorded 7/7 pulls),Move,,,118.4,7,116.4,RDM
+P2,Move (recorded 7/7 pulls),Move,,,128.4,8,126.2,RDM
+P2,Move (recorded 5/7 pulls),Move,,,131.8,9,130.6,RDM
+P2,Move out of melee (recorded 7/7 pulls),Move,,,171.6,10,169.2,RDM
+P3,Move (recorded 6/7 pulls),Move,,,54.2,1,53.2,RDM
+P3,Move out of melee (recorded 6/7 pulls),Move,,,75.2,2,73.2,RDM
+P3,Move out of melee (recorded 6/7 pulls),Move,,,118.4,3,117.0,RDM
+P3,Move out of melee (recorded 5/7 pulls),Move,,,142.2,4,141.2,RDM
+P3,Move (recorded 5/6 pulls),Move,,,159.0,5,158.0,RDM
+P3,Move out of melee (recorded 6/6 pulls),Move,,,190.4,6,189.0,RDM
+P3,Move (recorded 5/6 pulls),Move,,,198.4,7,197.4,RDM
+P3,Move out of melee (recorded 4/5 pulls),Move,,,221.0,8,219.2,RDM
+P3,Move out of melee (recorded 4/5 pulls),Move,,,232.2,9,228.0,RDM
+P3,Move out of melee (recorded 4/4 pulls),Move,,,249.0,10,246.2,RDM
+P3,Move (recorded 3/4 pulls),Move,,,253.4,11,252.0,RDM
+P3,Move out of melee (recorded 3/4 pulls),Move,,,289.0,12,288.0,RDM
+P3,Move out of melee (recorded 4/4 pulls),Move,,,296.6,13,293.4,RDM
+P3,Move (recorded 4/4 pulls),Move,,,307.4,14,306.0,RDM
+P3,Move out of melee (recorded 4/4 pulls),Move,,,312.8,15,311.8,RDM
+P3,Move out of melee (recorded 4/4 pulls),Move,,,315.8,16,314.0,RDM
+P3,Move out of melee (recorded 4/4 pulls),Move,,,320.8,17,319.2,RDM
+P3,Move out of melee (recorded 4/4 pulls),Move,,,323.8,18,322.0,RDM
+P3,Move out of melee (recorded 4/4 pulls),Move,,,327.2,19,325.4,RDM
+P3,Move out of melee (recorded 4/4 pulls),Move,,,336.0,20,330.6,RDM
+P4,Move (recorded 3/4 pulls),Move,,,35.6,1,34.6,RDM
+P4,Move (recorded 4/4 pulls),Move,,,74.4,2,72.8,RDM
+P4,Move (recorded 4/4 pulls),Move,,,90.8,3,89.6,RDM
+P4,Move out of melee (recorded 4/4 pulls),Move,,,98.4,4,96.6,RDM
+P4,Move (recorded 4/4 pulls),Move,,,115.2,5,113.8,RDM
+P4,Move (recorded 4/4 pulls),Move,,,120.8,6,119.2,RDM
+P4,Move (recorded 3/4 pulls),Move,,,124.8,7,123.4,RDM
+P5,Move (recorded 3/3 pulls),Move,,,53.2,1,52.2,RDM
+P5,Move (recorded 3/3 pulls),Move,,,62.6,2,57.2,RDM
+P5,Move (recorded 3/3 pulls),Move,,,72.2,3,70.4,RDM
+P5,Move out of melee (recorded 3/3 pulls),Move,,,75.8,4,73.6,RDM
+P5,Move (recorded 3/3 pulls),Move,,,96.8,5,94.4,RDM
+P5,Move (recorded 3/3 pulls),Move,,,103.0,6,100.6,RDM
+P5,Move (recorded 3/3 pulls),Move,,,109.4,7,107.4,RDM
+P5,Move (recorded 3/3 pulls),Move,,,115.6,8,113.8,RDM
+P5,Move (recorded 2/3 pulls),Move,,,133.2,9,131.6,RDM
+P5,Move (recorded 3/3 pulls),Move,,,140.0,10,136.8,RDM
+P5,Move out of melee (recorded 3/3 pulls),Move,,,142.4,11,141.2,RDM
+P5,Move (recorded 3/3 pulls),Move,,,145.2,12,143.6,RDM
+P5,Move (recorded 2/3 pulls),Move,,,149.0,13,147.8,RDM
+P5,Move (recorded 3/3 pulls),Move,,,164.2,14,162.6,RDM
+P5,Move (recorded 2/3 pulls),Move,,,167.8,15,166.8,RDM
+P5,Move (recorded 2/2 pulls),Move,,,193.2,16,192.2,RDM
+P5,Move (recorded 2/2 pulls),Move,,,202.6,17,200.4,RDM
+P5,Move (recorded 2/2 pulls),Move,,,211.8,18,209.0,RDM
+P5,Move (recorded 2/2 pulls),Move,,,219.6,19,216.6,RDM
+P1,Move out of melee (recorded 10/10 pulls),Move,,,36.0,1,33.0,BLM
+P1,Move out of melee (recorded 9/10 pulls),Move,,,44.2,2,43.2,BLM
+P1,Move (recorded 9/9 pulls),Move,,,51.8,3,50.2,BLM
+P1,Move (recorded 7/9 pulls),Move,,,77.2,4,76.0,BLM
+P1,Move (recorded 9/9 pulls),Move,,,90.0,5,88.0,BLM
+P1,Move (recorded 9/9 pulls),Move,,,108.4,6,107.0,BLM
+P1,Move (recorded 9/9 pulls),Move,,,112.6,7,111.0,BLM
+P1,Move out of melee (recorded 9/9 pulls),Move,,,156.6,8,154.6,BLM
+P1,Move out of melee (recorded 9/9 pulls),Move,,,161.4,9,160.4,BLM
+P1,Move out of melee (recorded 9/9 pulls),Move,,,166.2,10,163.0,BLM
+P1,Move out of melee (recorded 9/9 pulls),Move,,,171.6,11,168.6,BLM
+P1,Move out of melee (recorded 7/9 pulls),Move,,,183.2,12,182.2,BLM
+P2,Move (recorded 6/7 pulls),Move,,,3.6,1,1.6,BLM
+P2,Move out of melee (recorded 6/7 pulls),Move,,,54.4,2,53.0,BLM
+P2,Move out of melee (recorded 7/7 pulls),Move,,,75.6,3,73.8,BLM
+P2,Move (recorded 7/7 pulls),Move,,,86.0,4,83.8,BLM
+P2,Move out of melee (recorded 6/7 pulls),Move,,,97.0,5,96.0,BLM
+P2,Move out of melee (recorded 6/6 pulls),Move,,,106.0,6,104.6,BLM
+P2,Move (recorded 6/6 pulls),Move,,,111.0,7,109.4,BLM
+P2,Move (recorded 5/6 pulls),Move,,,117.4,8,116.4,BLM
+P2,Move out of melee (recorded 5/6 pulls),Move,,,128.6,9,126.4,BLM
+P2,Move out of melee (recorded 6/6 pulls),Move,,,171.2,10,168.8,BLM
+P3,Move (recorded 6/6 pulls),Move,,,41.4,1,38.8,BLM
+P3,Move out of melee (recorded 5/6 pulls),Move,,,75.6,2,74.4,BLM
+P3,Move out of melee (recorded 6/6 pulls),Move,,,144.8,3,140.0,BLM
+P3,Move out of melee (recorded 5/5 pulls),Move,,,191.0,4,189.6,BLM
+P3,Move out of melee (recorded 5/5 pulls),Move,,,200.6,5,196.8,BLM
+P3,Move out of melee (recorded 3/5 pulls),Move,,,209.6,6,205.0,BLM
+P3,Move out of melee (recorded 5/5 pulls),Move,,,221.4,7,219.4,BLM
+P3,Move out of melee (recorded 5/5 pulls),Move,,,232.0,8,228.0,BLM
+P3,Move out of melee (recorded 3/5 pulls),Move,,,237.8,9,236.4,BLM
+P3,Move (recorded 4/4 pulls),Move,,,248.8,10,247.0,BLM
+P3,Move out of melee (recorded 3/3 pulls),Move,,,289.8,11,288.0,BLM
+P3,Move out of melee (recorded 3/3 pulls),Move,,,298.2,12,295.2,BLM
+P3,Move (recorded 2/3 pulls),Move,,,307.2,13,305.2,BLM
+P3,Move out of melee (recorded 3/3 pulls),Move,,,312.4,14,310.8,BLM
+P3,Move out of melee (recorded 3/3 pulls),Move,,,320.8,15,319.2,BLM
+P3,Move out of melee (recorded 3/3 pulls),Move,,,324.0,16,322.0,BLM
+P3,Move out of melee (recorded 2/3 pulls),Move,,,327.2,17,325.6,BLM
+P3,Move out of melee (recorded 2/3 pulls),Move,,,335.2,18,329.6,BLM
+P4,Move out of melee (recorded 2/2 pulls),Move,,,74.4,1,72.4,BLM
+P4,Move (recorded 2/2 pulls),Move,,,121.4,2,120.0,BLM
+P4,Move (recorded 1/1 pulls),Move,,,130.6,3,128.0,BLM
+P5,Move (recorded 1/1 pulls),Move,,,54.2,1,52.6,BLM
+P5,Move (recorded 1/1 pulls),Move,,,59.0,2,57.0,BLM
+P5,Move (recorded 1/1 pulls),Move,,,62.4,3,60.4,BLM
+P5,Move out of melee (recorded 1/1 pulls),Move,,,76.8,4,74.6,BLM
+P5,Move (recorded 1/1 pulls),Move,,,96.8,5,94.0,BLM
+P5,Move (recorded 1/1 pulls),Move,,,103.0,6,100.2,BLM
+P5,Move (recorded 1/1 pulls),Move,,,108.2,7,107.2,BLM
+P5,Move (recorded 1/1 pulls),Move,,,139.4,8,134.6,BLM
+P5,Move out of melee (recorded 1/1 pulls),Move,,,147.2,9,144.0,BLM
+P5,Move out of melee (recorded 1/1 pulls),Move,,,151.4,10,149.0,BLM
+P5,Move out of melee (recorded 1/1 pulls),Move,,,167.2,11,163.6,BLM
+P5,Move out of melee (recorded 1/1 pulls),Move,,,172.0,12,171.0,BLM
+P5,Move (recorded 1/1 pulls),Move,,,184.6,13,183.4,BLM
+P5,Move (recorded 1/1 pulls),Move,,,193.2,14,191.8,BLM
+P1,Move out of melee (recorded 10/10 pulls),Move,,,36.0,1,33.8,PCT
+P1,Move (recorded 8/9 pulls),Move,,,51.8,2,50.2,PCT
+P1,Move (recorded 9/9 pulls),Move,,,90.2,3,87.8,PCT
+P1,Move (recorded 9/9 pulls),Move,,,108.2,4,106.6,PCT
+P1,Move (recorded 8/9 pulls),Move,,,112.4,5,111.2,PCT
+P1,Move (recorded 8/8 pulls),Move,,,120.0,6,118.8,PCT
+P1,Move out of melee (recorded 7/8 pulls),Move,,,157.4,7,155.6,PCT
+P1,Move out of melee (recorded 8/8 pulls),Move,,,161.2,8,160.2,PCT
+P1,Move out of melee (recorded 8/8 pulls),Move,,,165.0,9,163.2,PCT
+P1,Move out of melee (recorded 8/8 pulls),Move,,,171.2,10,168.6,PCT
+P1,Move out of melee (recorded 6/8 pulls),Move,,,184.8,11,183.0,PCT
+P2,Move (recorded 7/7 pulls),Move,,,44.0,1,42.6,PCT
+P2,Move (recorded 6/7 pulls),Move,,,64.8,2,62.8,PCT
+P2,Move (recorded 7/7 pulls),Move,,,69.6,3,67.6,PCT
+P2,Move out of melee (recorded 5/6 pulls),Move,,,77.4,4,75.8,PCT
+P2,Move out of melee (recorded 6/6 pulls),Move,,,85.8,5,83.6,PCT
+P2,Move (recorded 6/6 pulls),Move,,,91.0,6,88.6,PCT
+P2,Move out of melee (recorded 6/6 pulls),Move,,,98.0,7,96.4,PCT
+P2,Move (recorded 6/6 pulls),Move,,,128.6,8,126.6,PCT
+P2,Move out of melee (recorded 6/6 pulls),Move,,,171.6,9,169.4,PCT
+P2,Move out of melee (recorded 6/6 pulls),Move,,,175.4,10,173.4,PCT
+P3,Move out of melee (recorded 6/6 pulls),Move,,,121.6,1,118.6,PCT
+P3,Move out of melee (recorded 5/6 pulls),Move,,,136.2,2,134.8,PCT
+P3,Move out of melee (recorded 6/6 pulls),Move,,,143.2,3,140.8,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,191.0,4,189.2,PCT
+P3,Move (recorded 5/5 pulls),Move,,,199.0,5,197.4,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,221.4,6,220.2,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,228.8,7,227.6,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,248.8,8,247.0,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,254.2,9,252.0,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,289.2,10,287.8,PCT
+P3,Move (recorded 5/5 pulls),Move,,,297.6,11,296.2,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,308.4,12,304.8,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,316.8,13,313.8,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,320.8,14,319.2,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,323.6,15,322.0,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,327.2,16,325.8,PCT
+P3,Move out of melee (recorded 5/5 pulls),Move,,,335.2,17,330.0,PCT
+P3,Move out of melee (recorded 1/1 pulls),Move,,,354.0,18,353.0,PCT
+P4,Move (recorded 3/3 pulls),Move,,,20.8,1,19.8,PCT
+P4,Move (recorded 3/3 pulls),Move,,,50.8,2,49.8,PCT
+P4,Move (recorded 3/3 pulls),Move,,,74.4,3,72.6,PCT
+P4,Move (recorded 2/3 pulls),Move,,,84.0,4,83.0,PCT
+P4,Move (recorded 3/3 pulls),Move,,,90.6,5,89.2,PCT
+P4,Move out of melee (recorded 3/3 pulls),Move,,,105.0,6,101.0,PCT

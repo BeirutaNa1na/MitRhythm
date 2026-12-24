@@ -1,0 +1,89 @@
+# OT DRK
+Phase,Start,End,Action,Target
+P1,6.3,9.3,Reprisal,
+P1,41.1,44.1,Dark Missionary,
+P1,56.0,59.0,Arm's Length,
+P1,65.0,68.0,Living Dead,
+P1,85.6,88.6,The Blackest Night,LowHP
+P1,115.0,118.0,Reprisal,
+P1,116.8,119.8,Oblation,LowHP
+P1,117.4,120.4,The Blackest Night,LowHP
+P1,119.9,122.9,Oblation,LowHP
+P1,135.0,138.0,Dark Missionary,
+P2,15.0,18.0,Oblation,OtherTank
+P2,15.7,18.7,The Blackest Night,OtherTank
+P2,51.6,54.6,Rampart,
+P2,55.3,58.3,Dark Mind,
+P2,56.0,59.0,Oblation,Self
+P2,56.4,59.1,Dark Missionary,
+P2,56.6,59.6,The Blackest Night,Self
+P2,108.0,111.0,The Blackest Night,LowHP
+P2,141.5,144.5,Arm's Length,
+P2,159.1,162.1,The Blackest Night,Self
+P2,175.3,178.3,Dark Missionary,
+P3,21.2,24.2,Reprisal,
+P3,61.1,64.1,Shirk,OtherTank
+P3,75.8,78.8,Living Dead,
+P3,77.7,80.7,The Blackest Night,OtherTank
+P4,3.1,6.1,The Blackest Night,Self
+P4,6.3,9.3,Provoke,
+P4,8.0,11.0,Rampart,
+P4,15.2,18.0,Dark Missionary,
+P4,17.7,20.7,Dark Mind,
+P4,18.3,21.3,Oblation,Self
+P5,10.4,13.4,Reprisal,
+P5,15.3,18.3,Oblation,LowHP
+P5,17.8,20.8,Oblation,LowHP
+P5,21.2,24.2,Dark Missionary,
+P5,27.4,30.4,The Blackest Night,Self
+P6,42.0,45.0,The Blackest Night,LowHP
+P6,49.9,52.9,Dark Missionary,
+P6,63.9,66.9,Shirk,OtherTank
+P6,83.5,86.5,Provoke,
+P6,100.2,103.2,The Blackest Night,LowHP
+P6,140.1,143.1,The Blackest Night,Self
+P6,141.3,144.3,Dark Missionary,
+P6,152.5,155.5,Living Dead,
+P6,189.0,192.0,Reprisal,
+P7,2.4,5.4,The Blackest Night,OtherTank
+P7,23.3,26.3,Rampart,
+P7,32.1,35.1,Dark Mind,
+P7,34.6,37.6,Oblation,Self
+P7,35.2,38.2,The Blackest Night,Self
+P7,60.6,63.6,Reprisal,
+P7,61.0,64.0,Dark Missionary,
+P7,98.2,101.2,Dark Mind,
+P7,100.8,103.8,Oblation,Self
+P7,101.4,104.4,The Blackest Night,Self
+P7,121.8,124.8,Rampart,
+P7,135.5,138.5,Reprisal,
+P7,136.1,139.1,Oblation,Self
+P7,136.8,139.8,The Blackest Night,Self
+P7,192.1,195.1,Dark Missionary,
+P7,192.8,195.8,The Blackest Night,LowHP
+P8,12.4,15.4,Rampart,
+P8,17.5,20.5,The Blackest Night,Self
+P8,22.0,25.0,Provoke,
+P8,22.6,25.6,Dark Mind,
+P8,24.4,27.4,Oblation,Self
+P8,36.9,39.9,The Blackest Night,Self
+P8,51.1,54.1,Reprisal,
+P8,72.4,75.4,The Blackest Night,Self
+P8,83.2,86.2,Provoke,
+P8,96.3,99.3,The Blackest Night,Self
+P8,103.2,106.2,Rampart,
+P8,103.9,106.9,Dark Mind,
+P8,104.5,107.5,Oblation,Self
+P8,118.1,121.1,The Blackest Night,Self
+P8,128.0,131.0,Provoke,
+P8,131.1,134.1,Dark Missionary,
+P8,131.1,134.1,Reprisal,
+P8,153.1,156.1,The Blackest Night,Self
+P8,171.4,174.4,The Blackest Night,Self
+P8,181.5,184.5,Provoke,
+P8,183.1,186.1,Living Dead,
+P8,187.4,190.4,Oblation,OtherTank
+P8,194.1,197.1,Rampart,
+P8,194.7,197.7,Reprisal,
+P8,196.9,199.9,Oblation,Self
+P8,198.5,201.5,Dark Mind,

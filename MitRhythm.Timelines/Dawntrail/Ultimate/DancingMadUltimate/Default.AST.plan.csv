@@ -1,0 +1,130 @@
+# Default AST
+Phase,Start,End,Action,Target
+P1,17.7,20.7,Neutral Sect,
+P1,21.2,24.2,Horoscope,
+P1,24.3,32.8,Helios Conjunction,
+P1,30.0,45.0,Lightspeed,
+P1,34.7,37.7,Sun Sign,
+P1,48.6,52.0,Macrocosmos,
+P1,50.0,53.0,Earthly Star,
+P1,51.0,54.0,Celestial Opposition,
+P1,51.0,54.0,Helios Conjunction,IfNotReady:Celestial Opposition
+P1,59.5,61.5,Collective Unconscious,
+P1,63.6,68.0,Stellar Detonation,
+P1,89.0,91.0,Horoscope,
+P1,106.0,114.0,Lightspeed,
+P1,111.0,114.5,Celestial Opposition,
+P1,111.0,114.5,Helios Conjunction,IfNotReady:Celestial Opposition
+P1,113.5,118.0,Earthly Star,
+P1,129.3,131.3,Collective Unconscious,
+P1,133.4,137.0,Stellar Detonation,
+P1,157.0,158.5,Neutral Sect,
+P1,164.5,167.0,Horoscope,
+P1,167.0,172.5,Lightspeed,
+P1,172.3,173.5,Sun Sign,
+P1,171.0,173.8,Celestial Opposition,
+P1,171.0,173.8,Helios Conjunction,IfNotReady:Celestial Opposition
+P1,173.5,177.0,Earthly Star,
+P1,188.0,192.0,Stellar Detonation,
+P2,14.5,20.5,Helios Conjunction,Precast
+P2,30.0,32.0,Horoscope,
+P2,34.6,38.0,Collective Unconscious,
+P2,36.0,41.0,Earthly Star,
+P2,52.5,56.0,Stellar Detonation,
+P2,58.8,61.5,Macrocosmos,
+P2,83.5,86.0,Celestial Opposition,
+P2,85.5,88.0,Neutral Sect,
+P2,81.0,91.0,Lightspeed,
+P2,92.0,93.2,Horoscope,
+P2,89.6,92.6,Sun Sign,
+P2,97.0,101.0,Earthly Star,
+P2,114.4,115.2,Helios Conjunction,Precast
+P2,115.6,119.0,Stellar Detonation,
+P2,118.3,121.7,Helios Conjunction,
+P2,145.0,150.0,Celestial Opposition,
+P2,145.0,150.0,Helios Conjunction,IfNotReady:Celestial Opposition
+P2,139.9,143.9,Collective Unconscious,
+P2,157.0,161.0,Earthly Star,
+P2,173.5,177.0,Stellar Detonation,
+P3,49.7,57.0,Earthly Star,
+P3,64.8,68.5,Collective Unconscious,
+P3,70.0,73.9,Celestial Opposition,
+P3,70.0,73.9,Helios Conjunction,IfNotReady:Celestial Opposition
+P3,117.7,122.0,Earthly Star,
+P3,105.0,108.0,Sun Sign,
+P3,102.8,105.8,Neutral Sect,
+P3,120.3,128.8,Helios Conjunction,
+P3,121.7,124.7,Horoscope,
+P3,138.0,141.0,Celestial Opposition,
+P3,138.0,141.0,Helios Conjunction,IfNotReady:Celestial Opposition
+P3,182.5,183.5,Macrocosmos,
+P3,182.0,187.0,Earthly Star,
+P3,192.5,196.2,Collective Unconscious,
+P3,194.5,197.5,Horoscope,
+P3,197.6,201.5,Celestial Opposition,
+P3,197.6,201.5,Helios Conjunction,IfNotReady:Celestial Opposition
+P3,223.3,226.3,Neutral Sect,
+P3,224.0,227.5,Sun Sign,
+P3,251.2,254.5,Earthly Star,
+P3,286.0,289.0,Horoscope,
+P3,280.0,292.0,Lightspeed,
+P3,291.0,294.8,Collective Unconscious,
+P3,311.2,314.5,Earthly Star,
+P3,296.1,300.0,Celestial Opposition,
+P3,296.1,300.0,Helios Conjunction,IfNotReady:Celestial Opposition
+P3,315.5,317.5,Helios Conjunction,
+P3,317.0,322.0,Lightspeed,
+P3,324.8,326.0,Helios,
+P3,326.8,329.5,Helios,
+P3,334.9,340.9,Helios Conjunction,Precast
+P4,32.7,38.5,Earthly Star,
+P4,23.7,26.7,Horoscope,
+P4,24.8,28.6,Collective Unconscious,
+P4,34.3,37.3,Neutral Sect,
+P4,42.5,43.8,Sun Sign,
+P4,58.6,59.4,Helios Conjunction,Precast
+P4,65.5,68.5,Macrocosmos,
+P4,80.5,84.0,Celestial Opposition,
+P4,80.5,84.0,Helios Conjunction,IfNotReady:Celestial Opposition
+P4,80.8,89.3,Helios Conjunction,
+P4,117.6,127.0,Earthly Star,
+P4,89.0,90.5,Horoscope,
+P4,93.7,97.5,Collective Unconscious,
+P5,50.5,58.0,Earthly Star,
+P5,31.2,39.7,Helios Conjunction,
+P5,37.2,40.2,Horoscope,
+P5,35.0,38.4,Collective Unconscious,
+P5,38.2,38.9,Helios Conjunction,Force
+P5,40.2,41.4,Helios Conjunction,Force
+P5,48.7,57.2,Helios Conjunction,
+P5,51.2,54.2,Neutral Sect,
+P5,60.5,63.5,Celestial Opposition,
+P5,60.5,63.5,Helios Conjunction,IfNotReady:Celestial Opposition
+P5,61.7,70.2,Helios Conjunction,
+P5,66.2,69.2,Sun Sign,
+P5,133.4,140.0,Earthly Star,
+P5,91.7,100.2,Helios Conjunction,
+P5,97.7,100.7,Horoscope,
+P5,103.8,112.3,Helios Conjunction,
+P5,116.5,120.2,Collective Unconscious,
+P5,123.6,126.0,Celestial Opposition,
+P5,123.6,126.0,Helios Conjunction,IfNotReady:Celestial Opposition
+P5,120.2,120.9,Helios Conjunction,Force
+P5,122.2,123.4,Helios Conjunction,Force
+P5,203.2,210.0,Earthly Star,
+P5,161.4,162.2,Helios Conjunction,Precast
+P5,175.7,176.5,Helios Conjunction,Precast
+P5,182.8,191.3,Helios Conjunction,
+P5,185.3,188.3,Neutral Sect,
+P5,187.0,190.3,Collective Unconscious,
+P5,188.0,194.0,Lightspeed,
+P5,188.8,191.8,Horoscope,
+P5,189.8,190.5,Helios Conjunction,Force
+P5,192.3,193.4,Helios Conjunction,Force
+P5,198.0,218.0,Lightspeed,
+P5,203.5,204.2,Helios Conjunction,Precast
+P5,204.7,207.5,Celestial Opposition,
+P5,204.7,207.5,Helios Conjunction,IfNotReady:Celestial Opposition
+P5,205.8,209.3,Macrocosmos,
+P5,203.6,206.6,Sun Sign,
+P5,223.2,226.2,Stellar Detonation,

@@ -1,0 +1,54 @@
+# Duty: AACHeavyweightM1Savage
+Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
+P1,Combat starts,CombatStart,Vamp Fatale,0x4ADF,,1,0.0
+P1,Killer Voice,CastStart,Vamp Fatale,0x4ADF,45956,1,5.9
+P1,Hardcore,CastStart,Vamp Fatale,0x4ADF,45914,1,16.1
+P1,Vamp Stomp,CastStart,Vamp Fatale,0x4ADF,45898,1,26.3
+P1,Brutal Rain,CastStart,Vamp Fatale,0x4ADF,45917,1,42.5
+P1,Sadistic Screech,CastStart,Vamp Fatale,0x4ADF,45875,1,55.8
+P1,Sadistic Screech,CastStart,Vamp Fatale,0x4ADF,45875,2,133.5
+P1,Finale Fatale,CastStart,Vamp Fatale,0x4ADF,45888,1,166.6
+P1,Aetherletting,CastStart,Vamp Fatale,0x4ADF,45967,1,178.7
+P1,Hardcore,CastStart,Vamp Fatale,0x4ADF,45914,2,216.2
+P1,Vamp Stomp,CastStart,Vamp Fatale,0x4ADF,45898,2,226.3
+P1,Brutal Rain,CastStart,Vamp Fatale,0x4ADF,45917,2,252.6
+P1,Insatiable Thirst,CastStart,Vamp Fatale,0x4ADF,45892,1,265.8
+P1,Sadistic Screech,CastStart,Vamp Fatale,0x4ADF,45875,3,279.1
+P1,Killer Voice,CastStart,Vamp Fatale,0x4ADF,45956,2,301.2
+P1,Killer Voice,CastStart,Vamp Fatale,0x4ADF,45956,3,319.4
+P1,Sadistic Screech,CastStart,Vamp Fatale,0x4ADF,45875,4,351.5
+P1,Finale Fatale,CastStart,Vamp Fatale,0x4ADF,45889,2,384.7
+P1,Hell in a Cell,CastStart,Vamp Fatale,0x4ADF,45973,1,396.9
+P1,Hell in a Cell,CastStart,Vamp Fatale,0x4ADF,45973,2,419.3
+P1,Undead Deathmatch,CastStart,Vamp Fatale,0x4ADF,45984,1,449.7
+P1,Sanguine Scratch,CastStart,Vamp Fatale,0x4ADF,45988,1,458.9
+P1,Sanguine Scratch,CastStart,Vamp Fatale,0x4ADF,45988,2,477.3
+P1,Brutal Rain,CastStart,Vamp Fatale,0x4ADF,45917,3,494.6
+P1,Killer Voice,Damage,,,,1,11.8,All,71,,Magic
+P1,Hardcore,Damage,,,Tankbuster,1,21.6,Tanks,124,,Magic
+P1,Brutal Rain,Damage,,,,1,48.0,All,41,3@1.1,Magic
+P1,Sadistic Screech,Damage,,,,1,61.9,All,83,,Magic
+P1,Sadistic Screech,Damage,,,,2,139.5,All,76,,Magic
+P1,Crowd Kill,Damage,,,,1,154.0,All,90,,Magic
+P1,Finale Fatale,Damage,,,,1,172.9,All,91,,Magic
+P1,Aetherletting (two players at a time),Damage,,,,1,194.3,2,55,4@2.0,Magic
+P1,Hardcore,Damage,,,Tankbuster,2,221.7,Tanks,131,,Magic
+P1,Blast Beat (bats the tanks take),Damage,,,,1,233.5,Tanks,50,4@2.0,Magic
+P1,Brutal Rain,Damage,,,,2,258.1,All,42,4@1.1,Magic
+P1,Insatiable Thirst,Damage,,,,1,272.0,All,66,,Magic
+P1,Sadistic Screech,Damage,,,,3,285.2,All,88,,Magic
+P1,Plummet,Damage,,,Tankbuster,1,297.4,Tanks,47,,Physical
+P1,Killer Voice,Damage,,,,2,307.1,All,75,,Magic
+P1,Plummet,Damage,,,Tankbuster,2,315.5,Tanks,48,,Physical
+P1,Killer Voice,Damage,,,,3,325.2,All,75,,Magic
+P1,Plummet,Damage,,,Tankbuster,3,333.7,Tanks,47,,Physical
+P1,Sadistic Screech,Damage,,,,4,357.6,All,87,,Magic
+P1,Potion for the six-minute burst,Potion,,,370,1,360.5
+P1,Crowd Kill,Damage,,,,2,372.0,All,92,,Magic
+P1,Finale Fatale,Damage,,,,2,391.0,All,95,,Magic
+P1,Ultrasonic Spread / Amp (in your cell),Damage,,,,1,410.3,4,70,,Magic
+P1,Ultrasonic Spread / Amp (in your cell),Damage,,,,2,417.4,4,70,,Magic
+P1,Ultrasonic Spread / Amp (in your cell),Damage,,,,3,432.7,4,70,,Magic
+P1,Ultrasonic Spread / Amp (in your cell),Damage,,,,4,439.8,4,70,,Magic
+P1,Bloody Bondage,Damage,,,,1,455.2,All,71,,Magic
+P1,Brutal Rain,Damage,,,,3,500.2,All,44,5@1.1,Magic

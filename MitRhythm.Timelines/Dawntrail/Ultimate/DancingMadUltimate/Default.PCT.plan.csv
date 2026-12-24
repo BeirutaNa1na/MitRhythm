@@ -1,0 +1,15 @@
+# Default PCT
+Phase,Start,End,Action,Target
+P1,32.0,35.0,Swiftcast,
+P1,55.5,61.5,Tempera Grassa,
+P1,170.0,173.6,Rainbow Drip,
+P2,31.0,37.2,Tempera Grassa,
+P2,62.5,68.0,Swiftcast,
+P2,105.0,111.0,Swiftcast,
+P3,1.5,5.5,Swiftcast,
+P3,129.5,133.0,Swiftcast,
+P3,129.5,134.5,Tempera Grassa,
+P4,22.0,27.9,Tempera Grassa,
+P5,33.0,38.6,Tempera Grassa,
+P5,103.0,110.0,Swiftcast,
+P5,184.5,190.1,Tempera Grassa,

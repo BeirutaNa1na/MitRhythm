@@ -1,0 +1,84 @@
+# MT PLD
+Phase,Start,End,Action,Target
+P1,2.8,5.8,Sheltron,
+P1,7.9,10.9,Rampart,
+P1,17.7,20.7,Reprisal,
+P1,22.7,25.7,Sheltron,
+P1,25.5,28.5,Shirk,OtherTank
+P1,30.2,33.2,Intervention,OtherTank
+P1,54.8,57.8,Intervention,OtherTank
+P1,57.2,60.2,Provoke,
+P1,65.4,68.4,Sentinel,
+P1,81.0,84.0,Bulwark,
+P1,81.5,84.5,Divine Veil,
+P1,89.0,92.0,Passage of Arms,
+P1,97.1,100.1,Rampart,
+P1,98.5,101.5,Reprisal,
+P1,99.0,102.0,Sheltron,
+P1,113.1,116.1,Intervention,OtherTank
+P2,15.1,18.1,Intervention,OtherTank
+P2,20.2,23.2,Reprisal,
+P2,35.5,38.5,Intervention,OtherTank
+P2,40.0,43.0,Divine Veil,
+P2,74.2,77.2,Intervention,OtherTank
+P2,84.3,87.3,Intervention,OtherTank
+P2,89.0,92.0,Reprisal,
+P2,111.6,114.6,Intervention,OtherTank
+P2,113.7,116.7,Provoke,
+P3,5.6,8.6,Hallowed Ground,
+P3,21.5,24.5,Divine Veil,
+P3,40.6,43.6,Sheltron,
+P3,42.0,45.0,Rampart,
+P3,44.4,47.4,Reprisal,
+P3,48.3,51.3,Bulwark,
+P3,52.9,55.9,Sheltron,
+P3,55.4,58.4,Shirk,OtherTank
+P3,68.8,71.8,Passage of Arms,
+P3,93.2,96.2,Intervention,OtherTank
+P3,102.9,105.9,Provoke,
+P3,128.2,131.2,Intervention,OtherTank
+P3,133.8,136.8,Reprisal,
+P3,134.8,137.8,Divine Veil,
+P3,138.7,141.7,Rampart,
+P3,141.0,144.0,Sentinel,
+P3,150.4,153.4,Bulwark,
+P3,150.9,153.9,Sheltron,
+P3,193.4,196.4,Reprisal,
+P3,198.9,201.9,Shirk,OtherTank
+P3,207.0,210.0,Intervention,OtherTank
+P3,217.0,220.0,Provoke,
+P3,255.3,258.3,Divine Veil,
+P3,257.0,260.0,Reprisal,
+P3,259.5,262.5,Rampart,
+P3,267.1,270.1,Sheltron,
+P3,271.8,274.8,Bulwark,
+P3,274.3,277.3,Sheltron,
+P4,2.4,5.4,Reprisal,
+P4,3.4,6.4,Sentinel,
+P4,7.5,10.5,Sheltron,
+P4,22.8,25.8,Bulwark,
+P4,30.5,33.5,Sheltron,
+P4,42.5,45.5,Divine Veil,
+P4,52.4,55.4,Passage of Arms,
+P4,52.9,55.9,Rampart,
+P4,59.2,62.2,Provoke,
+P4,59.8,62.8,Sheltron,
+P4,62.4,65.4,Reprisal,
+P4,76.4,79.4,Sheltron,
+P5,47.9,50.9,Provoke,
+P5,48.5,51.5,Rampart,
+P5,51.5,54.5,Sentinel,
+P5,58.5,61.5,Bulwark,
+P5,70.9,73.9,Sheltron,
+P5,87.7,90.7,Hallowed Ground,
+P5,88.2,91.2,Divine Veil,
+P5,98.9,101.9,Reprisal,
+P5,103.3,106.3,Passage of Arms,
+P5,108.0,111.0,Shirk,OtherTank
+P5,115.7,118.7,Intervention,OtherTank
+P5,137.3,140.3,Intervention,LowHP
+P5,157.4,160.4,Provoke,
+P5,157.9,160.9,Sheltron,
+P5,170.1,173.1,Rampart,
+P5,184.4,187.4,Divine Veil,
+P5,185.0,188.0,Reprisal,

@@ -1,0 +1,81 @@
+# MT GNB
+Phase,Start,End,Action,Target
+P1,14.4,17.4,Rampart,
+P1,21.0,24.0,Provoke,
+P1,28.4,31.4,Camouflage,
+P1,34.2,37.2,Heart of Stone,Self
+P1,46.5,49.5,Nebula,
+P1,53.1,56.1,Reprisal,
+P1,58.0,61.0,Shirk,OtherTank
+P1,60.5,63.5,Heart of Stone,OtherTank
+P1,91.5,94.5,Heart of Light,
+P1,97.7,100.7,Provoke,
+P1,98.4,101.4,Heart of Stone,Self
+P1,105.9,108.9,Rampart,
+P1,117.9,120.9,Camouflage,
+P1,132.9,135.9,Heart of Stone,Self
+P1,145.2,148.2,Superbolide,
+P2,13.6,16.6,Heart of Stone,Self
+P2,37.1,40.1,Nebula,
+P2,38.9,41.9,Heart of Stone,Self
+P2,40.0,43.0,Reprisal,
+P2,42.1,45.1,Heart of Light,
+P2,63.5,66.5,Camouflage,
+P2,66.2,69.2,Rampart,
+P2,74.4,77.4,Heart of Stone,Self
+P2,106.2,109.2,Reprisal,
+P2,108.9,111.9,Heart of Stone,Self
+P2,112.8,115.8,Shirk,OtherTank
+P3,9.5,12.5,Heart of Stone,OtherTank
+P3,48.9,51.9,Heart of Stone,OtherTank
+P3,51.6,54.6,Provoke,
+P3,73.5,76.5,Heart of Light,
+P3,83.7,86.7,Reprisal,
+P3,88.6,91.6,Camouflage,
+P3,89.1,92.1,Nebula,
+P3,91.0,94.0,Rampart,
+P3,94.3,97.3,Heart of Stone,Self
+P3,115.8,118.8,Shirk,OtherTank
+P3,128.1,131.1,Heart of Stone,Self
+P3,148.5,151.5,Reprisal,
+P3,153.7,156.7,Heart of Stone,OtherTank
+P3,165.4,168.4,Provoke,
+P3,178.5,181.5,Heart of Light,
+P3,197.6,200.6,Camouflage,
+P3,198.3,201.3,Rampart,
+P3,206.9,209.9,Heart of Stone,Self
+P3,209.4,212.4,Nebula,
+P3,250.4,253.4,Reprisal,
+P3,267.7,270.7,Heart of Stone,OtherTank
+P3,273.9,276.9,Shirk,OtherTank
+P4,2.6,5.6,Provoke,
+P4,3.1,6.1,Reprisal,
+P4,5.1,8.1,Camouflage,
+P4,5.7,8.7,Rampart,
+P4,9.8,12.8,Heart of Stone,Self
+P4,32.8,35.8,Heart of Light,
+P4,37.9,40.9,Heart of Stone,Self
+P4,53.1,56.1,Nebula,
+P4,59.5,62.5,Provoke,
+P4,63.2,66.2,Heart of Stone,Self
+P4,64.7,67.7,Reprisal,
+P4,90.6,93.6,Heart of Stone,Self
+P5,51.1,54.1,Rampart,
+P5,51.7,54.7,Camouflage,
+P5,54.8,57.8,Nebula,
+P5,56.8,59.8,Heart of Stone,Self
+P5,63.4,66.4,Shirk,OtherTank
+P5,83.2,86.2,Heart of Stone,OtherTank
+P5,94.0,97.0,Provoke,
+P5,98.9,101.9,Heart of Light,
+P5,100.3,103.3,Reprisal,
+P5,112.8,115.8,Heart of Stone,Self
+P5,140.2,143.2,Heart of Stone,Self
+P5,150.3,153.3,Superbolide,
+P5,167.1,170.1,Heart of Stone,OtherTank
+P5,190.2,193.2,Heart of Light,
+P5,192.1,195.1,Camouflage,
+P5,192.7,195.7,Nebula,
+P5,194.3,197.3,Rampart,
+P5,195.0,198.0,Heart of Stone,Self
+P5,196.8,199.8,Reprisal,

@@ -1,0 +1,14 @@
+# Default DNC
+Phase,Start,End,Action,Target
+P1,43.1,46.1,Curing Waltz,
+P1,47.7,50.7,Shield Samba,
+P1,127.0,130.0,Curing Waltz,
+P2,49.9,52.9,Shield Samba,
+P2,56.1,59.1,Curing Waltz,
+P3,100.5,103.5,Shield Samba,
+P3,103.2,106.2,Curing Waltz,
+P5,84.1,87.1,Curing Waltz,
+P5,112.3,115.3,Shield Samba,
+P5,194.0,197.0,Curing Waltz,
+P5,270.0,273.0,Shield Samba,
+P5,276.6,279.6,Curing Waltz,

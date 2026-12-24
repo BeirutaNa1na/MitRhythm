@@ -1,0 +1,82 @@
+# OT PLD
+Phase,Start,End,Action,Target
+P1,17.8,20.8,Intervention,OtherTank
+P1,43.1,46.1,Intervention,LowHP
+P1,53.2,56.2,Intervention,LowHP
+P1,68.2,71.2,Divine Veil,
+P1,81.1,84.1,Intervention,LowHP
+P1,96.3,99.3,Reprisal,
+P1,112.4,115.4,Intervention,LowHP
+P1,114.5,117.5,Hallowed Ground,
+P1,120.2,123.2,Rampart,
+P2,1.0,4.0,Provoke,
+P2,9.7,12.7,Holy Sheltron,
+P2,11.1,14.1,Bulwark,
+P2,31.3,34.3,Provoke,
+P2,59.6,62.6,Holy Sheltron,
+P2,87.0,90.0,Rampart,
+P2,91.4,94.4,Holy Sheltron,
+P2,100.1,103.1,Divine Veil,
+P2,113.0,116.0,Intervention,LowHP
+P2,115.1,118.1,Passage of Arms,
+P2,156.6,159.6,Intervention,LowHP
+P3,2.0,5.0,Shirk,OtherTank
+P3,23.6,26.6,Intervention,OtherTank
+P3,28.5,31.5,Reprisal,
+P3,38.6,41.6,Intervention,OtherTank
+P3,59.4,62.4,Intervention,OtherTank
+P3,83.8,86.8,Divine Veil,
+P3,91.8,94.8,Intervention,OtherTank
+P3,109.5,112.5,Reprisal,
+P3,113.8,116.8,Passage of Arms,
+P3,121.5,124.5,Intervention,OtherTank
+P4,11.0,14.0,Intervention,LowHP
+P4,23.6,26.6,Intervention,LowHP
+P4,31.4,34.4,Reprisal,
+P4,35.9,38.9,Intervention,LowHP
+P4,67.1,70.1,Rampart,
+P5,0.9,3.9,Provoke,
+P5,4.1,7.1,Holy Sheltron,
+P5,5.9,8.9,Bulwark,
+P5,6.5,9.5,Divine Veil,
+P5,8.4,11.4,Shirk,OtherTank
+P5,24.9,27.9,Passage of Arms,
+P5,45.6,48.6,Intervention,LowHP
+P5,97.3,100.3,Divine Veil,
+P5,98.2,101.2,Reprisal,
+P5,165.6,168.6,Rampart,
+P5,175.7,178.7,Provoke,
+P5,177.1,180.1,Holy Sheltron,
+P5,177.7,180.7,Bulwark,
+P5,178.4,181.4,Intervention,OtherTank
+P5,187.3,190.3,Divine Veil,
+P5,192.3,195.3,Reprisal,
+P5,195.3,198.3,Passage of Arms,
+P5,198.4,201.4,Shirk,OtherTank
+P5,203.2,206.2,Intervention,OtherTank
+P5,256.0,259.0,Rampart,
+P5,260.6,263.6,Provoke,
+P5,263.2,266.2,Holy Sheltron,
+P5,277.7,280.7,Divine Veil,
+P6,9.6,12.6,Reprisal,
+P6,32.2,35.2,Rampart,
+P6,37.2,40.2,Bulwark,
+P6,39.7,42.7,Holy Sheltron,
+P6,42.7,45.7,Intervention,OtherTank
+P6,81.6,84.6,Reprisal,
+P6,85.4,88.4,Divine Veil,
+P6,87.8,90.8,Holy Sheltron,
+P6,118.5,121.5,Hallowed Ground,
+P6,120.8,123.8,Intervention,OtherTank
+P6,122.2,125.2,Passage of Arms,
+P6,150.1,153.1,Rampart,
+P6,152.6,155.6,Bulwark,
+P6,153.8,156.8,Intervention,OtherTank
+P6,154.9,157.9,Reprisal,
+P6,155.1,158.1,Holy Sheltron,
+P6,178.1,181.1,Divine Veil,
+P6,183.2,186.2,Intervention,LowHP
+P6,222.0,225.0,Reprisal,
+P6,224.2,227.2,Holy Sheltron,
+P6,230.2,233.2,Intervention,LowHP
+P6,249.2,252.2,Passage of Arms,

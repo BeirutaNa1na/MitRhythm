@@ -1,0 +1,59 @@
+# OT GNB
+Phase,Start,End,Action,Target
+P1,6.5,9.5,Heart of Stone,OtherTank
+P1,41.6,44.6,Provoke,
+P1,42.5,45.2,Heart of Light,
+P1,44.7,47.7,Nebula,
+P1,49.2,52.2,Reprisal,
+P1,52.1,55.1,Heart of Stone,OtherTank
+P1,69.7,72.7,Rampart,
+P1,72.2,75.2,Camouflage,
+P1,80.2,83.2,Heart of Stone,Self
+P2,22.3,25.3,Heart of Light,
+P3,1.2,4.2,Provoke,
+P3,5.5,8.5,Reprisal,
+P3,9.2,12.2,Heart of Stone,Self
+P3,48.7,51.7,Rampart,
+P3,49.3,52.3,Camouflage,
+P3,56.6,59.6,Nebula,
+P3,61.4,64.4,Heart of Stone,Self
+P3,86.4,89.4,Heart of Stone,OtherTank
+P3,94.8,97.8,Heart of Light,
+P3,95.3,98.3,Reprisal,
+P3,142.1,145.1,Camouflage,
+P3,142.6,145.6,Heart of Stone,Self
+P5,6.1,9.1,Reprisal,
+P5,6.6,9.6,Heart of Stone,OtherTank
+P5,19.2,22.2,Provoke,
+P5,48.4,51.4,Heart of Light,
+P5,71.8,74.8,Heart of Stone,LowHP
+P5,86.3,89.3,Camouflage,
+P5,93.4,96.4,Reprisal,
+P5,96.5,99.5,Rampart,
+P5,97.0,100.0,Heart of Stone,Self
+P5,100.8,103.8,Superbolide,
+P5,110.9,113.9,Shirk,OtherTank
+P5,137.5,140.5,Heart of Stone,LowHP
+P5,169.9,172.9,Heart of Stone,LowHP
+P5,195.0,198.0,Heart of Stone,LowHP
+P5,202.5,205.5,Heart of Light,
+P5,211.9,214.6,Reprisal,
+P5,219.4,222.4,Heart of Stone,LowHP
+P5,251.6,254.6,Heart of Stone,LowHP
+P6,5.1,8.1,Heart of Stone,OtherTank
+P6,38.3,41.3,Heart of Light,
+P6,41.6,44.2,Reprisal,
+P6,108.0,111.0,Rampart,
+P6,109.4,112.4,Camouflage,
+P6,111.9,114.9,Nebula,
+P6,119.3,122.3,Heart of Stone,OtherTank
+P6,119.9,122.9,Provoke,
+P6,193.4,196.4,Heart of Stone,LowHP
+P6,215.4,218.4,Superbolide,
+P6,222.3,225.3,Shirk,OtherTank
+P6,244.6,247.6,Heart of Light,
+P6,260.0,263.0,Rampart,
+P6,261.6,264.6,Nebula,
+P6,262.2,265.2,Camouflage,
+P6,265.4,268.4,Provoke,
+P6,288.3,291.3,Reprisal,

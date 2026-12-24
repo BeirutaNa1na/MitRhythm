@@ -1,0 +1,4 @@
+# Default VPR
+Phase,Start,End,Action,Target
+P1,56.0,59.0,Arm's Length,
+P2,141.5,144.5,Arm's Length,

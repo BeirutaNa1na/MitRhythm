@@ -1,0 +1,16 @@
+# Default SAM
+Phase,Start,End,Action,Target
+P1,40.7,43.5,Tengentsu,
+P1,91.6,94.4,Tengentsu,
+P1,145.7,148.5,Tengentsu,
+P1,161.4,164.2,Tengentsu,
+P1,204.6,207.4,Tengentsu,
+P2,1.7,4.7,Meditate,
+P2,38.1,40.9,Tengentsu,
+P2,67.8,70.6,Tengentsu,
+P2,70.8,73.8,Meditate,
+P2,97.6,100.4,Tengentsu,
+P3,2.3,5.3,Tengentsu,
+P3,29.5,32.5,Meditate,
+P3,68.3,71.1,Tengentsu,
+P3,83.5,86.3,Tengentsu,
