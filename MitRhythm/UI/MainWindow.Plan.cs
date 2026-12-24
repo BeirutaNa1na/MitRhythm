@@ -157,9 +157,10 @@ internal sealed partial class MainWindow
 		{
 			Muted($"No {wanted} plan for {_job} here yet: this is the {made} one.");
 		}
-		else if (PlanFiles.SharedAction(_job) is { } shared && PlanFiles.SharedPlan(folder.Path, _job, used) != null && !folder.Plans.OwnPlan.Contains(_job))
+		else if (PlanFiles.SharedAction(_job) is { } shared && PlanFiles.SharedPlan(folder.Path, _job, used) is var from && (from != null || used.Length > 0) && !folder.Plans.OwnPlan.Contains(_job))
 		{
-			Muted($"Only {shared} is planned for {_job} here.");
+			var other = from != null && PartyPositions.RoleOf(_job) == Role.Ranged ? Path.GetFileName(from.Value.Path).Split('.')[^3] : string.Empty;
+			Muted($"Only {shared} is planned for {_job} here{(other.Length > 0 ? $", at the times of the {other} plan" : string.Empty)}.");
 		}
 
 		ImGui.Dummy(new Vector2(0f, Ui.Space1));
@@ -197,9 +198,7 @@ internal sealed partial class MainWindow
 		var picked = UiWidgets.SegmentedButtons("##position", segments, Array.IndexOf(options, PartyPositions.Get(_job) ?? options[0]));
 		if (picked >= 0)
 		{
-			C.Positions[_job] = options[picked];
-			C.Save();
-			FightClock.Reload();
+			PartyPositions.Set(_job, options[picked]);
 		}
 	}
 

@@ -14,5 +14,5 @@ internal static class Icons
 	public static uint OfJob(ECommons.ExcelServices.Job job) => 62100 + (uint)job;
 
 	/// <summary>The game's icon of all the melee, or all the casters.</summary>
-	public static uint OfRole(Engine.Role role) => role == Engine.Role.Melee ? 62584u : 62587u;
+	public static uint OfRole(Engine.Role role) => role switch { Engine.Role.Melee => 62584u, Engine.Role.Ranged => 62586u, _ => 62587u };
 }

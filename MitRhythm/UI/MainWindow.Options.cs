@@ -15,7 +15,7 @@ internal sealed partial class MainWindow
 		{
 			_ = Toggle("Show the lane", ref C.LaneOn, "In a duty with a timeline; a preview always shows it. Also: /mitrhythm lane");
 			_ = Toggle("Between pulls", ref C.LaneBetweenPulls, "Off: only from the countdown to the end of the pull.");
-			_ = Toggle("Lock", ref C.LaneLocked, "Locked, clicks go through it. Unlocked, drag it anywhere and pull its corner to resize. Also: /mitrhythm lock");
+			_ = Toggle("Lock", ref C.LaneLocked, "Locked, clicks go through it, except on your position (MT, M1 ...) between pulls. Unlocked, drag it anywhere and pull its corner to resize. Also: /mitrhythm lock");
 			Muted("Start a preview to place it or to see what these settings do.");
 			_ = PreviewButtons(StartPreview);
 		}
@@ -96,6 +96,7 @@ internal sealed partial class MainWindow
 			_ = Slider("Track width", ref look.Width, 0.2f, 1f, 0.05f, $"{look.Width * 100f:0}%", "Of the window; the rest is room for names.");
 			_ = Slider("Background", ref look.Opacity, 0f, 1f, 0.05f, $"{look.Opacity * 100f:0}%", "0% is see-through.");
 			_ = Slider("Background of names", ref look.NameBack, 0f, 1f, 0.05f, $"{look.NameBack * 100f:0}%", "Of mechanics and actions, so they read over anything.");
+			_ = Toggle("Your position", ref look.Position, "MT or OT, M1 or M2, R2 or Fake melee: on the orb, or on a button behind the bar. Click it to change, not during a pull.");
 			if (C.Style == LaneStyle.Music)
 			{
 				_ = Slider("Perspective", ref look.Perspective, 0f, 1f, 0.05f, $"{look.Perspective * 100f:0}%", "0% is a flat lane.");

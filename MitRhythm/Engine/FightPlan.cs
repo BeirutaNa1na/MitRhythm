@@ -53,8 +53,8 @@ internal sealed class FightPlan
 	{
 		var plan = new FightPlan { Folder = dir, Job = job, PlanPath = planPath, SharedPath = sharedPath, Level = PlanFiles.LevelOf(dir) };
 		plan.ReadTimeline(Path.Combine(dir, "timeline.csv"));
-		plan.ReadPlan(planPath, a => sharedPath.Length == 0 || !a.Equals(sharedAction, StringComparison.OrdinalIgnoreCase));
-		plan.ReadPlan(sharedPath, a => a.Equals(sharedAction, StringComparison.OrdinalIgnoreCase));
+		plan.ReadPlan(planPath, a => sharedPath.Length == 0 || !PlanFiles.IsShared(a, sharedAction));
+		plan.ReadPlan(sharedPath, a => PlanFiles.IsShared(a, sharedAction), sharedAction);
 		plan.Rows.Sort((a, b) =>
 		{
 			var c = plan.Phases.IndexOf(a.Phase).CompareTo(plan.Phases.IndexOf(b.Phase));
@@ -277,7 +277,8 @@ internal sealed class FightPlan
 		}
 	}
 
-	private void ReadPlan(string path, Func<string, bool> take)
+	// name: what this job calls the action, in a plan made for another.
+	private void ReadPlan(string path, Func<string, bool> take, string? name = null)
 	{
 		if (path.Length == 0 || !File.Exists(path))
 		{
@@ -298,10 +299,11 @@ internal sealed class FightPlan
 
 			var start = PlanFiles.Float(c[1]);
 			var target = c.Length > 4 ? c[4] : string.Empty;
-			var action = ActionLookup.Find(c[3], Job);
-			if (action == null && !Unknown.Contains(c[3]))
+			var called = name ?? c[3];
+			var action = ActionLookup.Find(called, Job);
+			if (action == null && !Unknown.Contains(called))
 			{
-				Unknown.Add(c[3]);
+				Unknown.Add(called);
 			}
 
 			Rows.Add(new PlanRow
@@ -309,7 +311,7 @@ internal sealed class FightPlan
 				Phase = c[0],
 				Start = start,
 				End = MathF.Max(start + 0.5f, PlanFiles.Float(c[2])),
-				Action = action?.Name ?? c[3],
+				Action = action?.Name ?? called,
 				Target = target,
 				Info = action,
 				Effect = action == null ? null : Effects.Of(action.English, Level),

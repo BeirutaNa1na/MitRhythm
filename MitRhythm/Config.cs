@@ -68,6 +68,7 @@ public sealed class LaneLook
 	public bool Count = true;
 	public bool Clock = true;
 	public bool Verdicts = true;
+	public bool Position = true;
 
 	// Music only
 	public float Perspective = 0.6f;

@@ -55,6 +55,11 @@ internal sealed class LaneWindow : Window
 	private bool _vertical;
 	private LaneColors _colors = Theme.LaneNow;
 
+	// The player's position (MT, M1 ...), on the orb or on a button behind the bar; clicked, it changes. Null = none to show.
+	private PartyPosition? _position;
+	private (Vector2 Min, Vector2 Max) _badge;
+	private bool _badgeHovered;
+
 	private static Config C => Plugin.Config;
 
 	private static LaneLook Look => Plugin.Config.Look;
@@ -99,8 +104,10 @@ internal sealed class LaneWindow : Window
 
 	public override void PreDraw()
 	{
+		// Locked, only the position takes the mouse, and not during a pull: the plan doesn't change then.
+		var onBadge = _position != null && !Live && ImGui.IsMouseHoveringRect(_badge.Min, _badge.Max, false);
 		Flags = BaseFlags | (C.LaneLocked
-			? ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoInputs
+			? ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | (onBadge ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoInputs)
 			: ImGuiWindowFlags.None);
 		ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
 		ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 0f);
@@ -127,7 +134,9 @@ internal sealed class LaneWindow : Window
 		var phase = FightClock.Phase ?? plan.Phases[0];
 		var time = FightClock.Phase != null ? FightClock.Time : -FightClock.Countdown;
 		_min.Y += DrawHeader(dl, plan, phase, time);
+		_position = Look.Position ? PartyPositions.Get(plan.Job) : null;
 		SetTrack();
+		TakeClick(plan);
 		if (Look.StageLights)
 		{
 			DrawStageLights(dl);
@@ -163,7 +172,9 @@ internal sealed class LaneWindow : Window
 		var size = _max - _min;
 		var width = _vertical ? size.X : size.Y;
 		var bar = MathF.Max(26f, (21f * Look.IconSize) + 5f) * _scale;
-		var orb = Look.Orb && !_vertical ? OrbRadius(width) * 1.4f : 0f;
+		var button = _position is { } position && !HasOrb ? ButtonSize(position) : Vector2.Zero;
+		var orb = HasOrb ? _vertical ? 0f : OrbRadius(width) * 1.4f
+			: button == Vector2.Zero ? 0f : (_vertical ? button.Y : button.X) + (6f * _scale);
 		_half = width * 0.5f * Math.Clamp(Look.Width, 0.2f, 1f);
 		_length = MathF.Max(20f, (_vertical ? size.Y : size.X) - bar - orb - (6f * _scale));
 		var center = (_min + _max) * 0.5f;
@@ -179,6 +190,64 @@ internal sealed class LaneWindow : Window
 			_side = new Vector2(0f, 1f);
 			_dir = new Vector2(Look.Reversed ? -1f : 1f, 0f);
 			_hit = new Vector2(Look.Reversed ? _max.X - back : _min.X + back, center.Y);
+		}
+
+		if (HasOrb)
+		{
+			var (c, r) = OrbPlace();
+			_badge = (c - new Vector2(r), c + new Vector2(r));
+		}
+		else
+		{
+			var c = _hit - (_dir * (back - ((_vertical ? button.Y : button.X) * 0.5f) - (1f * _scale)));
+			_badge = (c - (button * 0.5f), c + (button * 0.5f));
+		}
+	}
+
+	private static bool HasOrb => !Simple && Look.Orb;
+
+	private (Vector2 Center, float Radius) OrbPlace()
+	{
+		var r = OrbRadius(_half * 2f / Math.Clamp(Look.Width, 0.2f, 1f));
+		return (_vertical ? _hit - (_side * (_half + (r * 0.85f))) + (_dir * ((r * 0.75f) - (18f * _scale))) : _hit - (_dir * ((18f * _scale) + (r * 0.75f))), r);
+	}
+
+	private Vector2 ButtonSize(PartyPosition position)
+	{
+		ImGui.PushFont(UiFonts.Axis(16f));
+		var size = ImGui.CalcTextSize(PartyPositions.Name(position)) + (new Vector2(16f, 8f) * _scale);
+		ImGui.PopFont();
+		return size;
+	}
+
+	// A click on the position goes to the job's other one.
+	private void TakeClick(FightPlan plan)
+	{
+		_badgeHovered = false;
+		if (_position is not { } position || PartyPositions.Next(plan.Job) is not { } next)
+		{
+			return;
+		}
+
+		ImGui.SetCursorScreenPos(_badge.Min);
+		var clicked = ImGui.InvisibleButton("##position", _badge.Max - _badge.Min);
+		if (!ImGui.IsItemHovered())
+		{
+			return;
+		}
+
+		if (Live)
+		{
+			UiTooltip.Show($"{plan.Job} {PartyPositions.Name(position)}. You can change it after the pull.");
+			return;
+		}
+
+		_badgeHovered = true;
+		ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+		UiTooltip.Show($"{plan.Job} {PartyPositions.Name(position)}. Click for {PartyPositions.Name(next)}.");
+		if (clicked)
+		{
+			PartyPositions.Set(plan.Job, next);
 		}
 	}
 
@@ -280,6 +349,7 @@ internal sealed class LaneWindow : Window
 		{
 			var reach = _side * (_half + (4f * _scale));
 			dl.AddLine(_hit - reach, _hit + reach, Col(Ui.Scheme.Primary, 1f), 2.5f * _scale);
+			DrawPosition(dl);
 			return;
 		}
 
@@ -303,6 +373,27 @@ internal sealed class LaneWindow : Window
 		{
 			DrawOrb(dl, flash);
 		}
+		else
+		{
+			DrawPosition(dl);
+		}
+	}
+
+	// The position without an orb: a small button behind the bar.
+	private void DrawPosition(ImDrawListPtr dl)
+	{
+		if (_position is not { } position)
+		{
+			return;
+		}
+
+		var (min, max) = _badge;
+		dl.AddRectFilled(min, max, Col(_badgeHovered ? Ui.Scheme.SurfaceBright : Ui.Scheme.Surface, MathF.Max(0.75f, Look.Opacity)), 5f * _scale);
+		dl.AddRect(min, max, Col(_badgeHovered ? Ui.Scheme.Primary : _colors.Edge, 0.9f), 5f * _scale, ImDrawFlags.None, 1.5f * _scale);
+		ImGui.PushFont(UiFonts.Axis(16f));
+		var text = PartyPositions.Name(position);
+		dl.AddText(((min + max) - ImGui.CalcTextSize(text)) * 0.5f, Col(Ui.Scheme.OnSurface, 1f), text);
+		ImGui.PopFont();
 	}
 
 	// The game's button from a to b, whichever way that goes: its two ends as they are, the middle stretched.
@@ -329,8 +420,8 @@ internal sealed class LaneWindow : Window
 
 	private void DrawOrb(ImDrawListPtr dl, float flash)
 	{
-		var r = OrbRadius(_half * 2f / Math.Clamp(Look.Width, 0.2f, 1f));
-		var c = _vertical ? _hit - (_side * (_half + (r * 0.85f))) + (_dir * ((r * 0.75f) - (18f * _scale))) : _hit - (_dir * ((18f * _scale) + (r * 0.75f)));
+		var (c, r) = OrbPlace();
+		var faint = _position != null ? 0.3f : 1f; // behind the position
 		dl.AddCircleFilled(c, r, Col(_colors.Track, 0.95f), 40);
 		for (var k = 5; k >= 1; k--)
 		{
@@ -344,11 +435,25 @@ internal sealed class LaneWindow : Window
 		{
 			var angle = turn + (i * MathF.PI / 4f);
 			var ray = r * (i % 2 == 0 ? 0.62f : 0.38f) * (1f + (0.45f * flash));
-			dl.AddLine(c, c + (new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * ray), Col(star, 0.8f), 1.6f * _scale);
+			dl.AddLine(c, c + (new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * ray), Col(star, 0.8f * faint), 1.6f * _scale);
 		}
 
-		dl.AddCircleFilled(c, r * (0.13f + (0.12f * flash)), Col(Vector4.Lerp(_colors.Edge, White, 0.8f), 0.95f), 20);
-		dl.AddCircle(c, r, Col(_colors.Edge, 0.95f), 40, 2.5f * _scale);
+		if (_position is { } position)
+		{
+			// As big as fits: "MT" on one line, "Fake melee" on two.
+			var words = PartyPositions.Name(position).Split(' ');
+			var px = r * (words.Length > 1 ? 0.62f : 1.05f);
+			for (var i = 0; i < words.Length; i++)
+			{
+				TextCentered(dl, c + new Vector2(0f, (i - ((words.Length - 1) * 0.5f)) * px * 0.95f), px, White, 1f, words[i]);
+			}
+		}
+		else
+		{
+			dl.AddCircleFilled(c, r * (0.13f + (0.12f * flash)), Col(Vector4.Lerp(_colors.Edge, White, 0.8f), 0.95f), 20);
+		}
+
+		dl.AddCircle(c, r, Col(_badgeHovered ? White : _colors.Edge, 0.95f), 40, (_badgeHovered ? 3.5f : 2.5f) * _scale);
 		dl.AddCircle(c, r * 0.93f, Col(White, 0.35f), 40, 1f * _scale);
 	}
 

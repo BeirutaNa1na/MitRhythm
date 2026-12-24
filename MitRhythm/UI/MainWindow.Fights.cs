@@ -149,8 +149,8 @@ internal sealed partial class MainWindow
 		_search.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(word =>
 			Array.Exists([f.Name, f.Short, f.Category, f.Expansion, f.Folder], t => t.Contains(word, StringComparison.OrdinalIgnoreCase)));
 
-	// An icon in the list of who has a plan: a job, or all of the melee or casters that only have their role's Feints or
-	// Addles (or nothing) there.
+	// An icon in the list of who has a plan: a job, or all of the melee, ranged or casters that only have what their role
+	// shares (or nothing) there.
 	private readonly record struct Planned(Role Role, Job[] Jobs, uint Icon, bool Any, string Tooltip)
 	{
 		// The player's own job, when the icon stands for several.
@@ -176,7 +176,7 @@ internal sealed partial class MainWindow
 			if (rest.Length > 0)
 			{
 				var any = f.Plans.Shared.Contains(role.Key) || Array.Exists(rest, f.Plans.Files.ContainsKey);
-				result.Add(new Planned(role.Key, rest, Icons.OfRole(role.Key), any, any ? $"Only {shared}: {string.Join(", ", rest)}"
+				result.Add(new Planned(role.Key, rest, Icons.OfRole(role.Key), any, any ? $"Only {(role.Key == Role.Ranged ? "party mitigation" : shared)}: {string.Join(", ", rest)}"
 					: $"No plan yet: {string.Join(", ", rest)}"));
 			}
 		}

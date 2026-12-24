@@ -71,6 +71,17 @@ internal static partial class PartyPositions
 		return options.Length == 0 ? null : job is Job.PLD or Job.GNB ? PartyPosition.OT : options[0];
 	}
 
+	public static void Set(Job job, PartyPosition position)
+	{
+		Plugin.Config.Positions[job] = position;
+		Plugin.Config.Save();
+		FightClock.Reload();
+	}
+
+	/// <summary>The other position of a job that has them.</summary>
+	public static PartyPosition? Next(Job job) =>
+		Get(job) is { } now && Options(job) is var options ? options[(Array.IndexOf(options, now) + 1) % options.Length] : null;
+
 	public static string Name(PartyPosition position) => position == PartyPosition.FakeMelee ? "Fake melee" : position.ToString();
 
 	/// <summary>Whether a Move / Potion row's names ("Melee", "SCH" ...) include this job; none = everyone.</summary>

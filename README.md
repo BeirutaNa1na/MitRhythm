@@ -1,10 +1,18 @@
 <p align="center"><img src="MitRhythm/images/icon.png" width="128" alt="MitRhythm icon"></p>
 
-# MitRhythm
+<h1 align="center">MitRhythm</h1>
 
-A Dalamud plugin for FFXIV that shows when to use your mitigation and healing cooldowns in a raid, and which hits each one covers.
+<p align="center">A Dalamud plugin for FFXIV that shows when to use your mitigation and healing cooldowns in a raid, and which hits each one covers.</p>
 
-Your plan's actions come down a lane in time with the fight, and each one reaches the bar when it's time to use it. MitRhythm only shows and checks: it never presses anything for you.
+<p align="center">
+  <img src="docs/images/lane-tank.png" height="420" alt="The lane for an off-tank: Provoke is about to reach the bar, then Intervention on the co-tank, with the Revolting Ruin III tankbuster marked in red">
+  &nbsp;&nbsp;
+  <img src="docs/images/lane-melee.png" height="420" alt="The lane for a melee in M1, in a light theme: Feint, then Mantra">
+</p>
+
+Your plan's actions come down a lane in time with the fight, and each one reaches the bar when it's time to use it. **MitRhythm only shows and checks: it never presses anything for you.**
+
+[Install](#install) · [Using it](#using-it) · [Phase timing](#what-if-we-push-a-phase-early-or-late) · [Plans from logs](#make-a-plan-from-a-log) · [Fights](#built-in-fights) · [Commands](#commands)
 
 ## Install
 
@@ -18,27 +26,39 @@ Your plan's actions come down a lane in time with the fight, and each one reache
 
 It's an early version: most of the newer plans haven't been tried in a real pull yet.
 
-## What it does
+## Using it
 
-- **Fights**: every fight it has a timeline for, and which jobs have a plan there. Jobs that only have Feint or Addle planned share one melee or caster icon. Search the list, filter it by kind, expansion or your job, and sort it. Pick a job to see its plan, or press play to preview it.
-- **Lane**: one track, vertical or horizontal, that follows the fight. It shows your next actions, how long each can wait, and the raidwides, tankbusters, downtime and potion windows around them. You only see it in a duty that has a timeline, or in a preview.
-- **Two styles**: Music game, or Simple, a plain timeline without the effects. Both follow your theme.
-- **Mechanics as words or icons**: show them on the lane as words, icons, both or only a line, in any size. The Lane tab lists what each icon means, and you can leave out the ones you don't need.
-- **Preview timeline**: look through any plan, in any phase, without being in the fight.
-- **What covers what**: the Plan tab shows every hit, when to use each action, and which hits it's for.
-- **Progress bar**: one block for each planned action of the fight. A block fills when you used that action on time and stays empty if you didn't.
-- **Results**: what was too early or too late in each pull, and which hit it missed.
-- **Built-in timelines and plans**, though not for every job in every fight:
-  - **Ultimate**: Dancing Mad, Futures Rewritten, The Omega Protocol, Dragonsong's Reprise, The Epic of Alexander, The Weapon's Refrain and The Unending Coil of Bahamut
-  - **Savage**: AAC Heavyweight M1 (M9S) and the first boss of AAC Heavyweight M4 (M12S P1)
-  - **Extreme**: The Unmaking
-  - **Unreal**: Shinryu's Domain
-- **Plans from logs**: paste an FFLogs link on the FFLogs tab to get a timeline, its hits and plans from that pull. You need your own free FFLogs API client; the tab explains how to make one.
-- **Themes**: the game's own eight UI themes.
+### 1. Pick a fight
 
-## Too early, Excellent, Too late
+<img src="docs/images/fights.png" width="700" alt="The Fights tab: a list of fights, each with the icons of the jobs that have a plan and a play button">
 
-What counts is what an action covers, not how close you were to a moment. An icon glows from the earliest moment that still covers the last hit it's for, and reaches the bar at its time in the plan. Any press that covers all its hits is Excellent.
+The **Fights** tab lists every fight with a timeline, and which jobs have a plan there. Search it, filter it by kind, expansion or your job, or sort it. Click a job to see its plan, or press play to preview it without being in the fight.
+
+Jobs that only have Feint, Addle or the physical ranged party mitigation planned share one icon for their role.
+
+### 2. See what covers what
+
+<img src="docs/images/plan-sheet.png" width="700" alt="The Plan tab: the hits of a phase from top to bottom, with each action's icon at the time to use it and a bar down through the hits it covers">
+
+The **Plan** tab shows each phase from top to bottom: the hits on the left, your actions on the right. An action's icon is at the time to use it, the bar below it is how long it lasts, and the dots are the hits it's for.
+
+### 3. Follow the lane
+
+In a duty that has a timeline, the lane starts by itself on the pull. It shows your next actions, how long each can wait, and the raidwides, tankbusters, downtime and potion windows around them. The blocks at the top are your planned actions for the whole fight: each one fills when you used that action on time.
+
+It can be vertical or horizontal:
+
+<img src="docs/images/lane-horizontal.png" width="600" alt="The horizontal lane for an Astrologian: Neutral Sect, Horoscope and Helios Conjunction, with two Revolting Ruin III tankbusters marked in red">
+
+You can also change:
+
+- **Style**: Music game, or Simple, a plain timeline without the effects.
+- **Mechanics**: words, icons, both or only a line, in any size. The Lane tab lists what each icon means, and you can leave out the ones you don't need.
+- **Theme**: any of the game's own eight UI themes.
+
+### 4. Check your pull
+
+The **Results** tab lists what was too early or too late in each pull, and which hit it missed.
 
 | Result | What it means |
 | --- | --- |
@@ -46,7 +66,60 @@ What counts is what an action covers, not how close you were to a moment. An ico
 | Excellent | It covered every hit it's for |
 | Too late | It wasn't up in time for the first of those hits, or you didn't use it |
 
+What counts is what an action covers, not how close you were to a moment. An icon glows from the earliest moment that still covers the last hit it's for, and any press that covers all its hits is Excellent.
+
 Actions with no hit to cover, such as heals, go by the times in the plan, with 3 seconds of leeway before and after (you can change this).
+
+## What if we push a phase early or late?
+
+The plan stays in time. It isn't one long timer from the pull: **each phase has its own clock**, which starts when the boss really gets there.
+
+- **You push early**: the lane jumps to the next phase as soon as it starts, and drops what was left of the old one.
+- **You push late**: the next phase's actions wait until that phase starts.
+- **Within a phase**: the clock is corrected each time the boss starts a cast the timeline knows, disappears or comes back, so small delays don't add up.
+
+For example, if P2 has an action at 0:20, it reaches the bar 20 seconds into P2, whether P1 took two minutes or two and a half.
+
+What it doesn't do is replan your cooldowns. If a phase was so short that an action isn't back yet, the lane still shows it at its planned time.
+
+## Make a plan from a log
+
+No plan for your job, or your group does it differently? Turn a pull from FFLogs into a plan, without leaving the game:
+
+1. Open the **FFLogs** tab. The first time, add your own free FFLogs API client: the tab has the link and explains what to fill in.
+2. Paste the link of a pull and press **Read log**. Use a kill, as a wipe cuts the timeline short.
+3. Choose the players to make plans for, and give the plan a name such as `Static` if you want to keep the built-in one as the default. Without a name, yours replaces the built-in plan of the same name.
+4. Press **Make timeline and plans**. They're ready to preview on the **Plan** tab.
+
+The plans have the mitigation and party heals each player used in that pull. If the fight already has a timeline, they're fitted to its phases, so a log with faster or slower phases than yours works too. If it doesn't, a new timeline is made from the log, with the boss's casts and hits, so you can add fights that aren't built in.
+
+Treat the result as a draft: look through it, and delete what you don't want.
+
+### Edit a plan by hand
+
+Plans are CSV files that open in any text editor or spreadsheet. On the **Plan** tab:
+
+- **Copy this plan to edit** puts a copy of a built-in plan in your folder, and it's used from then on. Delete it to get the built-in one back.
+- **Open my folder** opens your folder for that duty.
+
+```
+# Default SCH
+Phase,Start,End,Action,Target
+P1,16.7,19.7,Recitation,
+```
+
+Times are seconds from the start of the phase, and actions have their English names. `Start` is when the icon reaches the bar.
+
+## Built-in fights
+
+Not every job has a plan in every fight yet; the Fights tab shows which ones do.
+
+| Kind | Fights |
+| --- | --- |
+| Ultimate | Dancing Mad, Futures Rewritten, The Omega Protocol, Dragonsong's Reprise, The Epic of Alexander, The Weapon's Refrain, The Unending Coil of Bahamut |
+| Savage | AAC Heavyweight M1 (M9S), the first boss of AAC Heavyweight M4 (M12S P1) |
+| Extreme | The Unmaking |
+| Unreal | Shinryu's Domain |
 
 ## Positions
 
@@ -58,7 +131,9 @@ You only pick a position if it changes your plan:
 | Melee | M1, M2 | Which Feints are yours |
 | Caster | R2, Fake melee | Which Addles are yours |
 
-Healers and physical ranged don't have one.
+It's shown on the lane, on the orb or on a small button in Simple. Click it to change it; this works between pulls, even with the lane locked.
+
+Healers and physical ranged don't have one. A physical ranged job without its own plan gets Troubadour, Tactician or Shield Samba at the times of another ranged job's plan.
 
 ## Commands
 
@@ -68,18 +143,6 @@ Healers and physical ranged don't have one.
 | `/mitrhythm lane` | Turns the lane on or off |
 | `/mitrhythm lock` | Locks or unlocks the lane |
 | `/mitrhythm stop` | Ends the preview |
-
-## Your own plans
-
-Plans are CSV files. **Plan > Open my folder** opens the duty's folder. **Copy this plan to edit** puts a copy of a built-in plan there, which is then used instead.
-
-```
-# Default SCH
-Phase,Start,End,Action,Target
-P1,16.7,19.7,Recitation,
-```
-
-Times are seconds from the start of the phase, and actions have their English names. `Start` is when the icon reaches the bar.
 
 ## Building
 

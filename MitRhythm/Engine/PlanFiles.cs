@@ -20,8 +20,8 @@ internal sealed record DutyFolder(string Path, string Folder, string Duty, int H
 }
 
 /// <summary>
-/// The jobs a fight has something planned for. Files: each job's own plan files. OwnPlan: the jobs with more in those than the
-/// Feints or Addles their whole role has. Shared: the roles that have those.
+/// The jobs a fight has something planned for. Files: each job's own plan files. OwnPlan: the jobs with more in those than
+/// what their whole role has (Feint, Addle, the ranged's party mitigation). Shared: the roles that have that.
 /// </summary>
 internal sealed record PlannedJobs(Dictionary<Job, List<string>> Files, HashSet<Job> OwnPlan, HashSet<Role> Shared)
 {
@@ -42,8 +42,9 @@ internal static partial class PlanFiles
 	// Most wanted first.
 	private static readonly string[] Categories = ["Ultimate", "Savage", "Extreme", "Chaotic", "Unreal"];
 
-	// Whether a plan file has more than Feints or Addles, and when it was written: read again only after that changes.
-	private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (long Written, bool More)> MoreThanShared = new();
+	// Whether a plan file has more than what its role shares, how often it has that, and when it was written: read again only
+	// after that changes.
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (long Written, bool More, int Shared)> Contents = new();
 
 	// What players call the Ultimates.
 	private static readonly Dictionary<string, string> ShortNames = new(StringComparer.OrdinalIgnoreCase)
@@ -330,27 +331,31 @@ internal static partial class PlanFiles
 			}
 
 			list.Add(file);
-			_ = !more.Contains(job) && HasMore(file, SharedAction(job)) && more.Add(job);
+			var (hasMore, sharedRows) = Content(file, job);
+			_ = hasMore && more.Add(job);
+			_ = sharedRows > 0 && PartyPositions.RoleOf(job) == Role.Ranged && shared.Add(Role.Ranged);
 		}
 
 		return new PlannedJobs(plans, more, shared);
 	}
 
-	private static bool HasMore(string file, string? shared)
+	private static (bool More, int Shared) Content(string file, Job job)
 	{
-		if (shared == null)
+		if (SharedAction(job) is not { } shared)
 		{
-			return true;
+			return (true, 0);
 		}
 
 		var written = File.GetLastWriteTimeUtc(file).Ticks;
-		if (!MoreThanShared.TryGetValue(file, out var known) || known.Written != written)
+		if (!Contents.TryGetValue(file, out var known) || known.Written != written)
 		{
-			known = (written, ReadCsv(file).Any(c => c.Length > 3 && FightPlan.IsAction(c[3]) && !c[3].Equals(shared, StringComparison.OrdinalIgnoreCase)));
-			MoreThanShared[file] = known;
+			List<string[]> rows = [.. ReadCsv(file).Where(static c => c.Length > 3 && FightPlan.IsAction(c[3]))];
+			var same = rows.Count(c => IsShared(c[3], shared));
+			known = (written, rows.Count > same, same);
+			Contents[file] = known;
 		}
 
-		return known.More;
+		return (known.More, known.Shared);
 	}
 
 	private static string ChoiceKey(string dir, Job job, PartyPosition? position) => $"{Path.GetFileName(dir)}|{job}|{position}";
@@ -385,17 +390,45 @@ internal static partial class PlanFiles
 		Plugin.Config.Save();
 	}
 
-	/// <summary>The action a role splits by position, so that it has a plan for each position: Feint, Addle or none.</summary>
+	// The same action under three names, on the same cooldown: a plan for one is good for the others.
+	private static readonly string[] RangedMitigation = ["Troubadour", "Tactician", "Shield Samba"];
+
+	/// <summary>
+	/// The action a job's whole role has, so that a plan for it can be shared: Feint and Addle (one plan for each position),
+	/// the physical ranged's party mitigation, or none.
+	/// </summary>
 	internal static string? SharedAction(Job job) => PartyPositions.RoleOf(job) switch
 	{
 		Role.Melee => "Feint",
 		Role.Caster => "Addle",
+		Role.Ranged => job switch { Job.BRD => "Troubadour", Job.MCH => "Tactician", _ => "Shield Samba" },
 		_ => null,
 	};
 
-	/// <summary>The shared Feint / Addle plan of the position played ("M1.Feint.plan.csv"), or none.</summary>
+	/// <summary>Whether a plan row is a use of this shared action, by its own name or another ranged job's.</summary>
+	internal static bool IsShared(string name, string shared) => name.Equals(shared, StringComparison.OrdinalIgnoreCase) ||
+		(RangedMitigation.Contains(shared, StringComparer.OrdinalIgnoreCase) && RangedMitigation.Contains(name, StringComparer.OrdinalIgnoreCase));
+
+	/// <summary>
+	/// The plan a job's shared action comes from, or none: the Feints / Addles of the position played ("M1.Feint.plan.csv"),
+	/// or for a physical ranged without a plan, the one of another with the most party mitigation in it.
+	/// </summary>
 	internal static (string Path, string Action)? SharedPlan(string dir, Job job, string planPath)
 	{
+		if (PartyPositions.RoleOf(job) == Role.Ranged)
+		{
+			var (best, most) = (string.Empty, 0);
+			foreach (var other in planPath.Length > 0 ? [] : Array.FindAll(PartyPositions.Jobs, static j => PartyPositions.RoleOf(j) == Role.Ranged))
+			{
+				if (FindPlan(dir, other) is { Length: > 0 } file && Content(file, other).Shared is var count && count > most)
+				{
+					(best, most) = (file, count);
+				}
+			}
+
+			return most > 0 ? (best, SharedAction(job)!) : null;
+		}
+
 		if (SharedAction(job) is not { } action || PartyPositions.Get(job) is not { } slot)
 		{
 			return null;
