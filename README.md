@@ -18,7 +18,9 @@
 
 Your plan's actions move along a lane in time with the fight, and each one reaches the bar when it's time to use it. **MitRhythm only shows and checks: it never presses anything for you.**
 
-[Install](#install) · [Using it](#using-it) · [Phase timing](#what-if-we-push-a-phase-early-or-late) · [Plans from logs](#make-a-plan-from-a-log) · [Fights](#built-in-fights) · [Commands](#commands)
+**It syncs with the boss, so it's not just a timer from the pull.** The lane follows the boss's casts and phase changes, and stays in time even if you push a phase early or late. [How syncing works](#it-syncs-with-the-boss)
+
+[Install](#install) · [Using it](#using-it) · [Syncing](#it-syncs-with-the-boss) · [Plans from logs](#make-a-plan-from-a-log) · [Fights](#built-in-fights) · [Commands](#commands)
 
 ## Install
 
@@ -50,7 +52,7 @@ The **Plan** tab shows each phase from top to bottom: the hits on the left, your
 
 ### 3. Follow the lane
 
-In a duty that has a timeline, the lane starts by itself on the pull. It shows your next actions, how long each can wait, and the raidwides, tankbusters, downtime and potion windows around them.
+In a duty that has a timeline, the lane starts by itself on the pull and [syncs with the boss](#it-syncs-with-the-boss) from there. It shows your next actions, how long each can wait, and the raidwides, tankbusters, downtime and potion windows around them.
 
 There are two styles, and each can be vertical or horizontal:
 
@@ -81,13 +83,13 @@ What counts is what an action covers, not how close you were to a moment. An ico
 
 Actions with no hit to cover, such as heals, go by the times in the plan, with 3 seconds of leeway before and after (you can change this).
 
-## What if we push a phase early or late?
+## It syncs with the boss
 
-The plan stays in time. It isn't one long timer from the pull: **each phase has its own clock**, which starts when the boss really gets there.
+The timeline isn't one long timer from the pull. MitRhythm watches what the boss does and moves the lane to match. **Each phase has its own clock**, which starts when the boss really gets there:
 
 - **You push early**: the lane jumps to the next phase as soon as it starts, and drops what was left of the old one.
 - **You push late**: the next phase's actions wait until that phase starts.
-- **Within a phase**: the clock is corrected each time the boss starts a cast the timeline knows, disappears or comes back, so small delays don't add up.
+- **Within a phase**: the lane syncs again each time the boss starts a cast the timeline knows, disappears or comes back, so small delays don't add up.
 
 For example, if P2 has an action at 0:20, it reaches the bar 20 seconds into P2, whether P1 took two minutes or two and a half.
 
