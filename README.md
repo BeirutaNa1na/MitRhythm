@@ -5,12 +5,18 @@
 <p align="center">A Dalamud plugin for FFXIV that shows when to use your mitigation and healing cooldowns in a raid, and which hits each one covers.</p>
 
 <p align="center">
-  <img src="docs/images/lane-tank.png" height="420" alt="The lane for an off-tank: Provoke is about to reach the bar, then Intervention on the co-tank, with the Revolting Ruin III tankbuster marked in red">
-  &nbsp;&nbsp;
-  <img src="docs/images/lane-melee.png" height="420" alt="The lane for a melee in M1, in a light theme: Feint, then Mantra">
+  <b>Music game style</b><br>
+  <img src="docs/images/lane-tank.png" height="370" alt="Music game style for an off-tank in a dark theme: Provoke is about to reach the bar, then Intervention on the co-tank">
+  <img src="docs/images/lane-caster.png" height="370" alt="Music game style for a caster in R2 in a blue theme: Addle and Swiftcast, then a reminder to move out of melee before Pulse Wave">
+  <img src="docs/images/lane-melee.png" height="370" alt="Music game style for a melee in M1 in a light theme: Feint, then Mantra">
 </p>
 
-Your plan's actions come down a lane in time with the fight, and each one reaches the bar when it's time to use it. **MitRhythm only shows and checks: it never presses anything for you.**
+<p align="center">
+  <b>Simple style</b><br>
+  <img src="docs/images/simple-caster.png" width="600" alt="Simple style for a caster in the Fake melee position in a pink theme: Magick Barrier and Addle, with Light of Judgment and Hyperdrive coming up">
+</p>
+
+Your plan's actions move along a lane in time with the fight, and each one reaches the bar when it's time to use it. **MitRhythm only shows and checks: it never presses anything for you.**
 
 [Install](#install) · [Using it](#using-it) · [Phase timing](#what-if-we-push-a-phase-early-or-late) · [Plans from logs](#make-a-plan-from-a-log) · [Fights](#built-in-fights) · [Commands](#commands)
 
@@ -44,17 +50,22 @@ The **Plan** tab shows each phase from top to bottom: the hits on the left, your
 
 ### 3. Follow the lane
 
-In a duty that has a timeline, the lane starts by itself on the pull. It shows your next actions, how long each can wait, and the raidwides, tankbusters, downtime and potion windows around them. The blocks at the top are your planned actions for the whole fight: each one fills when you used that action on time.
+In a duty that has a timeline, the lane starts by itself on the pull. It shows your next actions, how long each can wait, and the raidwides, tankbusters, downtime and potion windows around them.
 
-It can be vertical or horizontal:
+There are two styles, and each can be vertical or horizontal:
 
-<img src="docs/images/lane-horizontal.png" width="600" alt="The horizontal lane for an Astrologian: Neutral Sect, Horoscope and Helios Conjunction, with two Revolting Ruin III tankbusters marked in red">
+- **Music game**: the lane with the effects, and a bar on top with a block for each planned action of the fight. A block fills when you used that action on time.
+- **Simple**: just the timeline, without the effects and the bar on top.
+
+<p>
+  <img src="docs/images/simple-healer.png" width="600" alt="Simple style for an Astrologian: Neutral Sect, Horoscope and Helios Conjunction, with two Revolting Ruin III tankbusters marked in red"><br>
+  <img src="docs/images/simple-melee.png" width="600" alt="Simple style for a melee in M1: Feint and Tengentsu before Pulse Wave">
+</p>
 
 You can also change:
 
-- **Style**: Music game, or Simple, a plain timeline without the effects.
 - **Mechanics**: words, icons, both or only a line, in any size. The Lane tab lists what each icon means, and you can leave out the ones you don't need.
-- **Theme**: any of the game's own eight UI themes.
+- **Theme**: any of the game's own eight UI themes. The lane follows it in both styles.
 
 ### 4. Check your pull
 
