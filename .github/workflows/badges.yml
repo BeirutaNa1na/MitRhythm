@@ -1,0 +1,60 @@
+# Draws the README's download badges into the badges branch. shields.io can't hide a badge, so
+# below MIN downloads the image is an invisible pixel, and when something fails the last one stays.
+#
+# Separate from release.yml because GitHub can switch off a workflow with a schedule when the
+# repo is quiet for 60 days, and releases have to keep working.
+name: Download badges
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_run: # a new version starts at 0
+    workflows: [Release]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [.github/workflows/badges.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: badges
+
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MIN: 1
+    steps:
+      - shell: bash
+        run: |
+          total=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].assets[].download_count' | awk '{n += $1} END {print n + 0}')
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '[.assets[].download_count] | add // 0')
+          echo "total $total, latest $latest"
+
+          url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          git clone -q --depth 1 --branch badges "$url" badges || git init -q -b badges badges
+          cd badges
+
+          badge() {
+            if [ "$3" -lt "$MIN" ]; then
+              echo '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>' > "$1"
+            else
+              count=$(numfmt --to=si --round=nearest "$3")
+              curl -fsS --retry 3 -o "$1" "https://img.shields.io/badge/$2-$count-blue?style=for-the-badge"
+            fi
+          }
+          badge downloads.svg "Downloads" "$total"
+          badge downloads-latest.svg "Downloads%20(latest)" "$latest"
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Downloads: $total, latest version: $latest"
+          git push -q "$url" badges

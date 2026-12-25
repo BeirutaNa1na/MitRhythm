@@ -5,8 +5,8 @@
 <p align="center">A Dalamud plugin for FFXIV that shows when to use your mitigation and healing cooldowns in a raid, and which hits each one covers.</p>
 
 <p align="center">
-  <a href="https://github.com/BeirutaNa1na/MitRhythm/releases"><img src="https://img.shields.io/github/downloads/BeirutaNa1na/MitRhythm/total?label=Downloads&color=blue&style=for-the-badge" alt="Total downloads"></a>
-  <a href="https://github.com/BeirutaNa1na/MitRhythm/releases/latest"><img src="https://img.shields.io/github/downloads/BeirutaNa1na/MitRhythm/latest/total?label=Downloads%20(latest)&color=blue&style=for-the-badge" alt="Downloads of the latest version"></a>
+  <a href="https://github.com/BeirutaNa1na/MitRhythm/releases" title="Total downloads"><img src="https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/badges/downloads.svg" alt=""></a>
+  <a href="https://github.com/BeirutaNa1na/MitRhythm/releases/latest" title="Downloads of the latest version"><img src="https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/badges/downloads-latest.svg" alt=""></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/BeirutaNa1na/MitRhythm?label=License&style=for-the-badge" alt="License"></a>
 </p>
 
