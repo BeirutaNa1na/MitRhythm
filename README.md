@@ -5,6 +5,12 @@
 <p align="center">A Dalamud plugin for FFXIV that shows when to use your mitigation and healing cooldowns in a raid, and which hits each one covers.</p>
 
 <p align="center">
+  <a href="https://github.com/BeirutaNa1na/MitRhythm/releases"><img src="https://img.shields.io/github/downloads/BeirutaNa1na/MitRhythm/total?label=Downloads&style=for-the-badge" alt="Total downloads"></a>
+  <a href="https://github.com/BeirutaNa1na/MitRhythm/releases/latest"><img src="https://img.shields.io/github/downloads/BeirutaNa1na/MitRhythm/latest/total?label=Downloads%20(latest)&style=for-the-badge" alt="Downloads of the latest version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/BeirutaNa1na/MitRhythm?label=License&style=for-the-badge" alt="License"></a>
+</p>
+
+<p align="center">
   <b>Music game style</b><br>
   <img src="docs/images/lane-tank.png" height="370" alt="Music game style for an off-tank in a dark theme: Provoke is about to reach the bar, then Intervention on the co-tank">
   <img src="docs/images/lane-caster.png" height="370" alt="Music game style for a caster in R2 in a blue theme: Addle and Swiftcast, then a reminder to move out of melee before Pulse Wave">
@@ -161,4 +167,4 @@ Healers and physical ranged don't have one. A physical ranged job without its ow
 
 `dotnet build MitRhythm.sln`, with XIVLauncher and Dalamud installed. Then add `bin/MitRhythm/Debug/MitRhythm.dll` under **Dalamud Settings > Experimental > Dev Plugin Locations**.
 
-`python Tools/publish.py 0.1.1.0` builds a release with that version and updates `repo.json` and `dist/MitRhythm.zip`, which players download once pushed.
+`python Tools/publish.py 0.1.1.0` builds a release with that version and updates `repo.json` and `dist/MitRhythm.zip`. Once pushed, a GitHub Action puts the zip in a release, which players download.

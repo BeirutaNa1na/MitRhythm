@@ -1,0 +1,36 @@
+# Puts dist/MitRhythm.zip in a GitHub release for the version in repo.json, since GitHub only
+# counts downloads of release files. repo.json links to that file, so this has to succeed
+# before players can install a new version.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [repo.json, dist/MitRhythm.zip, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          version=$(jq -r '.[0].AssemblyVersion' repo.json)
+          tag="v$version"
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" dist/MitRhythm.zip --title "MitRhythm $version" --generate-notes
+            exit
+          fi
+          # Uploading a file again sets its count back to 0, so only do it when the file changed.
+          new="sha256:$(sha256sum dist/MitRhythm.zip | cut -d' ' -f1)"
+          old=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[] | select(.name == "MitRhythm.zip") | .digest')
+          if [ "$new" != "$old" ]; then
+            gh release upload "$tag" dist/MitRhythm.zip --clobber
+          fi

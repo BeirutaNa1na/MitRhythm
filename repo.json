@@ -30,8 +30,8 @@
     "IsTestingExclusive": false,
     "LastUpdate": 1798113105,
     "DownloadCount": 0,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/dist/MitRhythm.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/dist/MitRhythm.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/BeirutaNa1na/MitRhythm/main/dist/MitRhythm.zip"
+    "DownloadLinkInstall": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.1.1.0/MitRhythm.zip",
+    "DownloadLinkUpdate": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.1.1.0/MitRhythm.zip",
+    "DownloadLinkTesting": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.1.1.0/MitRhythm.zip"
   }
 ]
