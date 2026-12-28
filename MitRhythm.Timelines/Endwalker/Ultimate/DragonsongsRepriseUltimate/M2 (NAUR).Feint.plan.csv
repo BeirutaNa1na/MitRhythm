@@ -1,0 +1,11 @@
+# M2 (NAUR)
+# NAUR's own sheet. It has nothing for P1, so those rows are the usual ones.
+Phase,Start,End,Action,Target
+P1,41.0,44.0,Feint,
+P2,67.5,70.3,Feint,
+P3,45.5,48.5,Feint,
+P5,29.0,32.0,Feint,
+P6,138.5,141.5,Feint,
+P7,60.5,63.5,Feint,NPC:0x3144
+P8,51.7,53.8,Feint,
+P8,183.2,185.7,Feint,

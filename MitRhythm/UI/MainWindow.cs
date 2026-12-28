@@ -181,7 +181,7 @@ internal sealed partial class MainWindow : Window
 				ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
 			}
 
-			dl.AddText(new Vector2(x + (19f * part), y + ((height - ImGui.GetTextLineHeight()) * 0.5f)),
+			dl.AddText(new Vector2(x + (19f * part), y + (height * GameParts.Tab.Centre) - (ImGui.GetTextLineHeight() * 0.5f)),
 				Ui.U32(GameParts.Ink.OnButton, selected || hovered ? 1f : 0.8f), label);
 			x += w + (2f * Scale);
 		}

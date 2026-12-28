@@ -1,0 +1,13 @@
+# R2 (NAUR)
+# NAUR's own sheet. It has nothing for P1, so those rows are the usual ones.
+Phase,Start,End,Action,Target
+P1,45.5,51.5,Addle,
+P1,138.0,144.0,Addle,
+P2,64.7,70.0,Addle,
+P2,158.0,164.0,Addle,
+P3,75.5,81.0,Addle,
+P5,28.0,34.0,Addle,
+P6,137.5,143.5,Addle,
+P7,58.9,63.9,Addle,NPC:0x3144
+P8,23.0,26.7,Addle,
+P8,130.5,133.8,Addle,

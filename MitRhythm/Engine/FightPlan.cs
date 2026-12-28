@@ -37,6 +37,9 @@ internal sealed class FightPlan
 	/// <summary>Plan rows naming no action of this job, to tell the player about.</summary>
 	public List<string> Unknown { get; } = [];
 
+	// Object id -> name, for plan rows that go on one boss of several ("NPC:0x45A9").
+	private readonly Dictionary<uint, string> _bosses = [];
+
 	// The party "dies" by script: the clock goes on through it.
 	public List<(string Phase, float Start, float End)> FakeDeaths { get; } = [];
 
@@ -185,6 +188,11 @@ internal sealed class FightPlan
 						}
 					}
 
+					if (PlanFiles.UInt(c[4]) is > 0 and var oid)
+					{
+						_ = _bosses.TryAdd(oid, c[3]);
+					}
+
 					Sync.Add(new SyncRow(phase, name, watch, PlanFiles.UInt(c[4]), ids, time));
 					if (watch == "CastStart")
 					{
@@ -322,6 +330,7 @@ internal sealed class FightPlan
 					"TankWithAggro" => "Tank",
 					"LowHP" => "Low HP",
 					"Target" => "Target",
+					_ when target.StartsWith("NPC:", StringComparison.Ordinal) => _bosses.GetValueOrDefault(PlanFiles.UInt(target[4..]), string.Empty),
 					_ => string.Empty,
 				},
 				Optional = target.StartsWith("If", StringComparison.Ordinal),

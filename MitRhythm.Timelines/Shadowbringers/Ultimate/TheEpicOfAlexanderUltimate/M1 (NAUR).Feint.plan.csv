@@ -1,0 +1,9 @@
+# M1 (NAUR)
+# NAUR's own sheet.
+Phase,Start,End,Action,Target
+P1,13.5,16.5,Feint,
+P1,104.5,107.7,Feint,
+P3,100.5,105.5,Feint,
+P5,170.2,172.4,Feint,
+P6,36.5,39.0,Feint,
+P6,243.5,248.5,Feint,

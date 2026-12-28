@@ -21,9 +21,10 @@ internal sealed record DutyFolder(string Path, string Folder, string Duty, int H
 
 /// <summary>
 /// The jobs a fight has something planned for. Files: each job's own plan files. OwnPlan: the jobs with more in those than
-/// what their whole role has (Feint, Addle, the ranged's party mitigation). Shared: the roles that have that.
+/// what their whole role has (Feint, Addle, the ranged's party mitigation). Shared: the roles that have that. Sheets: the
+/// mit sheets there are times from.
 /// </summary>
-internal sealed record PlannedJobs(Dictionary<Job, List<string>> Files, HashSet<Job> OwnPlan, HashSet<Role> Shared)
+internal sealed record PlannedJobs(Dictionary<Job, List<string>> Files, HashSet<Job> OwnPlan, HashSet<Role> Shared, HashSet<MitSheet> Sheets)
 {
 	public bool Any(Job job) => OwnPlan.Contains(job) || Shared.Contains(PartyPositions.RoleOf(job));
 }
@@ -32,6 +33,7 @@ internal sealed record PlannedJobs(Dictionary<Job, List<string>> Files, HashSet<
 // built-in one next to the DLL. A timeline of the player's own replaces the built-in one of the same duty; their plans for
 // a built-in timeline go in the same path under their folder, and win over built-in plans of the same name.
 //   <Expansion>/<Category>/<Duty>/timeline.csv, <name>.<JOB>.plan.csv, <slot>.<Feint|Addle>.plan.csv
+// A mit sheet's versions have its name in brackets (MitSheets), and "R1 (<sheet>).PartyMit.plan.csv" for the ranged.
 internal static partial class PlanFiles
 {
 	private const uint UltimateContentType = 28;
@@ -311,12 +313,18 @@ internal static partial class PlanFiles
 		Dictionary<Job, List<string>> plans = [];
 		HashSet<Job> more = [];
 		HashSet<Role> shared = [];
+		HashSet<string> names = new(StringComparer.OrdinalIgnoreCase);
 		foreach (var file in Files(dir, "*.plan.csv"))
 		{
 			var parts = Path.GetFileName(file).Split('.');
-			if (parts.Length >= 4 && parts[^3] is "Feint" or "Addle")
+			if (parts.Length >= 4 && BracketName(file, parts[^3]) is { } sheet && MitSheets.IsName(sheet))
 			{
-				_ = shared.Add(parts[^3] == "Feint" ? Role.Melee : Role.Caster);
+				_ = names.Add(sheet);
+			}
+
+			if (parts.Length >= 4 && parts[^3] is "Feint" or "Addle" or PartyMit)
+			{
+				_ = shared.Add(parts[^3] switch { "Feint" => Role.Melee, "Addle" => Role.Caster, _ => Role.Ranged });
 				continue;
 			}
 
@@ -336,7 +344,10 @@ internal static partial class PlanFiles
 			_ = sharedRows > 0 && PartyPositions.RoleOf(job) == Role.Ranged && shared.Add(Role.Ranged);
 		}
 
-		return new PlannedJobs(plans, more, shared);
+		// "# Mits: LPDU" in the timeline: the plans without a name follow that sheet.
+		var usual = TimelineHeader(Path.Combine(dir, "timeline.csv"), "Mits");
+		return new PlannedJobs(plans, more, shared, [.. MitSheets.All.Where(s =>
+			usual.Equals(s.ToString(), StringComparison.OrdinalIgnoreCase) || Array.Exists(MitSheets.FileNames(s), names.Contains))]);
 	}
 
 	private static (bool More, int Shared) Content(string file, Job job)
@@ -360,10 +371,55 @@ internal static partial class PlanFiles
 
 	private static string ChoiceKey(string dir, Job job, PartyPosition? position) => $"{Path.GetFileName(dir)}|{job}|{position}";
 
-	/// <summary>The plan used for a job: the player's pick for their position, else the one made for it, else any.</summary>
-	internal static string FindPlan(string dir, Job job)
+	/// <summary>A job's plans to pick from: all but the mit sheet versions of another plan, which the sheet in use picks.</summary>
+	internal static List<string> JobPlans(string dir, Job job)
 	{
 		var files = Files(dir, $"*.{job}.plan.csv");
+		HashSet<string> names = new(files.Select(static f => Path.GetFileName(f)), StringComparer.OrdinalIgnoreCase);
+		_ = files.RemoveAll(f => BracketName(f, job.ToString()) is { } name && MitSheets.IsName(name) &&
+			names.Contains(Path.GetFileName(f).Replace($" ({name}).", ".", StringComparison.OrdinalIgnoreCase)));
+		return files;
+	}
+
+	/// <summary>The plan used for a job: the one picked (FindUsualPlan), or its version for the mit sheet in use.</summary>
+	internal static string FindPlan(string dir, Job job)
+	{
+		var plan = FindUsualPlan(dir, job);
+		return plan.Length == 0 ? plan : SheetVersion(dir, plan, $".{job}.plan.csv") ?? plan;
+	}
+
+	// The mit sheet's version of a plan ("Default (NAUR).WHM.plan.csv" for "Default.WHM.plan.csv"), or null. A file of the
+	// player's own is only replaced by another of theirs.
+	private static string? SheetVersion(string dir, string plan, string suffix)
+	{
+		var name = Path.GetFileName(plan);
+		return name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)
+			? SheetFile(dir, name[..^suffix.Length], suffix, IsOwn(plan))
+			: null;
+	}
+
+	private static string? SheetFile(string dir, string name, string suffix, bool onlyOwn)
+	{
+		foreach (var sheet in MitSheets.FileNames(MitSheets.Current))
+		{
+			if (Files(dir, $"{name} ({sheet}){suffix}") is { Count: > 0 } files && (!onlyOwn || IsOwn(files[0])))
+			{
+				return files[0];
+			}
+		}
+
+		return null;
+	}
+
+	/// <summary>Whether a file is in the player's own folder, not a built-in one.</summary>
+	internal static bool IsOwn(string file) => file.StartsWith(TimelineRoot, StringComparison.OrdinalIgnoreCase);
+
+	/// <summary>
+	/// The plan for a job before the mit sheet: the player's pick for their position, else the one made for it, else any.
+	/// </summary>
+	internal static string FindUsualPlan(string dir, Job job)
+	{
+		var files = JobPlans(dir, job);
 		var position = PartyPositions.Get(job);
 		if (Plugin.Config.PlanChoice.TryGetValue(ChoiceKey(dir, job, position), out var chosen) &&
 			files.Find(f => Path.GetFileName(f).Equals(chosen, StringComparison.OrdinalIgnoreCase)) is { } picked)
@@ -390,8 +446,11 @@ internal static partial class PlanFiles
 		Plugin.Config.Save();
 	}
 
+	// A mit sheet's party mitigation for the physical ranged: "R1 (<sheet>).PartyMit.plan.csv", with rows that say "Party Mit".
+	internal const string PartyMit = "PartyMit";
+
 	// The same action under three names, on the same cooldown: a plan for one is good for the others.
-	private static readonly string[] RangedMitigation = ["Troubadour", "Tactician", "Shield Samba"];
+	private static readonly string[] RangedMitigation = ["Troubadour", "Tactician", "Shield Samba", "Party Mit"];
 
 	/// <summary>
 	/// The action a job's whole role has, so that a plan for it can be shared: Feint and Addle (one plan for each position),
@@ -411,12 +470,19 @@ internal static partial class PlanFiles
 
 	/// <summary>
 	/// The plan a job's shared action comes from, or none: the Feints / Addles of the position played ("M1.Feint.plan.csv"),
-	/// or for a physical ranged without a plan, the one of another with the most party mitigation in it.
+	/// each in the mit sheet's version if there is one. For a physical ranged: the sheet's party mitigation, or without a plan,
+	/// the one of another with the most in it.
 	/// </summary>
 	internal static (string Path, string Action)? SharedPlan(string dir, Job job, string planPath)
 	{
 		if (PartyPositions.RoleOf(job) == Role.Ranged)
 		{
+			// A plan the player made or named keeps its own times.
+			if (!IsOwn(planPath) && Variant(planPath, job) == null && SheetFile(dir, "R1", $".{PartyMit}.plan.csv", false) is { } sheet)
+			{
+				return (sheet, SharedAction(job)!);
+			}
+
 			var (best, most) = (string.Empty, 0);
 			foreach (var other in planPath.Length > 0 ? [] : Array.FindAll(PartyPositions.Jobs, static j => PartyPositions.RoleOf(j) == Role.Ranged))
 			{
@@ -440,13 +506,20 @@ internal static partial class PlanFiles
 			return (named[0], action);
 		}
 
-		return Files(dir, $"{slot}.{action}.plan.csv") is { Count: > 0 } files ? (files[0], action) : null;
+		var usual = Files(dir, $"{slot}.{action}.plan.csv") is { Count: > 0 } files ? files[0] : string.Empty;
+		var used = SheetFile(dir, slot.ToString(), $".{action}.plan.csv", IsOwn(usual)) ?? usual;
+		return used.Length > 0 ? (used, action) : null;
 	}
 
-	private static string? Variant(string planPath, Job job)
+	// The player's name for a job plan ("Static" for "Default (Static).VPR.plan.csv"), or null: a mit sheet's isn't one.
+	private static string? Variant(string planPath, Job job) =>
+		BracketName(planPath, job.ToString()) is { } name && !MitSheets.IsName(name) ? name : null;
+
+	/// <summary>The name in the last brackets of a plan's file name, or null. For: its job, or the action of a shared one.</summary>
+	internal static string? BracketName(string planPath, string of)
 	{
 		var name = Path.GetFileName(planPath);
-		var suffix = $".{job}.plan.csv";
+		var suffix = $".{of}.plan.csv";
 		if (!name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
 		{
 			return null;

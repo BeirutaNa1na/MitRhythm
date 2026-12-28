@@ -1,0 +1,8 @@
+# R2 (NAUR)
+# NAUR's own sheet.
+Phase,Start,End,Action,Target
+P1,82.8,86.0,Addle,NPC:0x2C47
+P3,72.5,77.5,Addle,NPC:0x2C4C
+P5,170.2,172.4,Addle,
+P6,41.4,44.4,Addle,
+P6,243.0,249.0,Addle,

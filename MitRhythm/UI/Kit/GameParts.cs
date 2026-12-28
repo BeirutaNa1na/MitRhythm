@@ -15,28 +15,41 @@ internal static class GameParts
 {
 	/// <summary>A rectangle of a game UI texture, in layout (1x) pixels.</summary>
 	/// <param name="Themed">False for a part that stays the Dark theme's in MitRhythm's light theme too (it reads better).</param>
-	public readonly record struct Part(string Texture, float U, float V, float W, float H, bool Themed = true);
+	/// <param name="Top">Where what's seen of it starts, below its clear margin.</param>
+	/// <param name="Bottom">Where that ends, above its drop shadow; 0 = at the part's own bottom.</param>
+	public readonly record struct Part(string Texture, float U, float V, float W, float H, bool Themed = true, float Top = 0f, float Bottom = 0f)
+	{
+		/// <summary>The middle of what's seen of it, as a share of its height: where a label goes.</summary>
+		public float Centre => (Top + (Bottom > 0f ? Bottom : H)) * 0.5f / H;
+
+		/// <summary>What's seen of it when it's drawn over min..max: without the margin and the shadow.</summary>
+		public (float Top, float Bottom) Face(Vector2 min, Vector2 max)
+		{
+			var scale = (max.Y - min.Y) / H;
+			return (min.Y + (Top * scale), min.Y + ((Bottom > 0f ? Bottom : H) * scale));
+		}
+	}
 
 	public static readonly Part CheckBox = new("CheckBoxA", 0, 0, 16, 16);
 	public static readonly Part CheckBoxCheck = new("CheckBoxA", 16, 0, 16, 16);
 	public static readonly Part Radio = new("RadioButtonA", 0, 0, 16, 16);
 	public static readonly Part RadioDot = new("RadioButtonA", 16, 0, 16, 16);
 
-	public static readonly Part Button = new("ButtonA", 0, 0, 100, 28);
+	public static readonly Part Button = new("ButtonA", 0, 0, 100, 28, Top: 2f, Bottom: 22f);
 
-	public static readonly Part DropDown = new("DropDownA", 0, 0, 44, 23);
+	public static readonly Part DropDown = new("DropDownA", 0, 0, 44, 23, Top: 1f, Bottom: 21f);
 	public static readonly Part DropDownArrow = new("DropDownA", 44, 0, 12, 12);
 
-	public static readonly Part Tab = new("TabButtonA", 0, 0, 88, 26);
-	public static readonly Part TabSelected = new("TabButtonA", 0, 26, 88, 26);
+	public static readonly Part Tab = new("TabButtonA", 0, 0, 88, 26, Top: 2f, Bottom: 22f);
+	public static readonly Part TabSelected = new("TabButtonA", 0, 26, 88, 26, Top: 2f, Bottom: 22f);
 
 	public static readonly Part SliderTrack = new("SliderGaugeHorizontalA", 16, 0, 40, 8);
 	public static readonly Part SliderFill = new("SliderGaugeHorizontalA", 16, 8, 40, 7);
 	public static readonly Part SliderKnob = new("SliderGaugeHorizontalA", 1, 1, 14, 15);
 
 	// The two-piece toggle tile (left half, right half); its middle has the seam between the halves.
-	public static readonly Part Toggle = new("ToggleButton", 0, 0, 50, 32);
-	public static readonly Part ToggleSelected = new("ToggleButton", 0, 32, 50, 32);
+	public static readonly Part Toggle = new("ToggleButton", 0, 0, 50, 32, Top: 2f, Bottom: 28f);
+	public static readonly Part ToggleSelected = new("ToggleButton", 0, 32, 50, 32, Top: 2f, Bottom: 28f);
 
 	public static readonly Part TextField = new("TextInputA", 24, 0, 24, 24);
 	public static readonly Part TextFieldFocus = new("TextInputA", 0, 0, 24, 24);

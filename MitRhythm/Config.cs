@@ -93,6 +93,9 @@ public sealed class Config : IPluginConfiguration
 	public Dictionary<Job, PartyPosition> Positions = [];
 	public HashSet<string> RowsOff = [];
 
+	/// <summary>The mit sheet picked in each server region; missing = the usual one there (MitSheets.ByServer).</summary>
+	public Dictionary<uint, MitSheet> MitSheetPicks = [];
+
 	// Lane: window. It only ever shows in a duty with a timeline and in a preview.
 	public bool LaneOn = true;
 	public bool LaneLocked;

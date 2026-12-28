@@ -26,7 +26,7 @@ Your plan's actions move along a lane in time with the fight, and each one reach
 
 **It syncs with the boss, so it's not just a timer from the pull.** The lane follows the boss's casts and phase changes, and stays in time even if you push a phase early or late. [How syncing works](#it-syncs-with-the-boss)
 
-[Install](#install) · [Using it](#using-it) · [Syncing](#it-syncs-with-the-boss) · [Plans from logs](#make-a-plan-from-a-log) · [Fights](#built-in-fights) · [Commands](#commands)
+[Install](#install) · [Using it](#using-it) · [Syncing](#it-syncs-with-the-boss) · [Plans from logs](#make-a-plan-from-a-log) · [Fights](#built-in-fights) · [Mit sheets](#mit-sheets) · [Commands](#commands)
 
 ## Install
 
@@ -152,7 +152,25 @@ You only pick a position if it changes your plan:
 
 It's shown on the lane, on the orb or on a small button in Simple. Click it to change it; this works between pulls, even with the lane locked.
 
-Healers and physical ranged don't have one. A physical ranged job without its own plan gets Troubadour, Tactician or Shield Samba at the times of another ranged job's plan.
+Healers and physical ranged don't have one. A physical ranged job without its own plan gets Troubadour, Tactician or Shield Samba at the times of the [mit sheet](#mit-sheets), or of another ranged job's plan.
+
+## Mit sheets
+
+Groups in different regions use different mitigation sheets. In the Ultimates, healers and DPS can pick theirs on the **Plan** tab: **LPDU**, **NAUR** or **Ikuya**. Until you pick one, your server decides: NAUR in North America, LPDU everywhere else. Your pick applies to every fight.
+
+| Fight | LPDU | NAUR | Ikuya |
+| --- | --- | --- | --- |
+| Dancing Mad | Yes | Ikuya's sheet, which NAUR links | Yes |
+| Futures Rewritten | Usual times | FMBG (FRU Mit But Good) | Usual times |
+| The Omega Protocol | Usual times | TOP Mitty | Usual times |
+| Dragonsong's Reprise | Usual times | NAUR's own | Usual times |
+| The Epic of Alexander | Usual times | NAUR's own | Usual times |
+| The Weapon's Refrain | Usual times | NAUR's own | Usual times |
+| The Unending Coil of Bahamut | Usual times | UCoB Mitty | Usual times |
+
+"Usual times" means there's no sheet of that name for the fight, so you get the plan MitRhythm has without one.
+
+A sheet sets Feint, Addle, the physical ranged party mitigation, and the healers' mitigation and shields. Tank plans don't follow it, and your own plans are never replaced by a built-in sheet.
 
 ## Commands
 

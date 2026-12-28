@@ -1,0 +1,10 @@
+# FakeMelee (NAUR)
+# NAUR's own sheet. It has nothing for P1, so those rows are the usual ones.
+Phase,Start,End,Action,Target
+P1,38.5,44.5,Addle,
+P3,43.5,49.0,Addle,
+P5,15.5,19.8,Addle,
+P6,55.5,60.9,Addle,
+P7,120.8,126.5,Addle,
+P8,50.5,53.8,Addle,
+P8,182.5,185.7,Addle,

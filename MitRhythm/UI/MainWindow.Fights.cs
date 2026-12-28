@@ -92,13 +92,13 @@ internal sealed partial class MainWindow
 		ImGui.SetCursorScreenPos(new Vector2(start.X, start.Y + UiWidgets.ComboHeight + Ui.Space1));
 
 		// What kind, from when, and in what order.
-		var first = true;
+		var line = new Line();
 		List<string> kinds = [.. all.Select(static f => f.Category).Distinct().OrderBy(PlanFiles.Rank)];
 		_category = kinds.Contains(_category) ? _category : string.Empty;
 		if (kinds.Count > 1)
 		{
 			var segments = kinds.Select(static c => new UiSegment(c)).Prepend(new UiSegment("All")).ToArray();
-			Next(ref first, UiWidgets.SegmentedWidth(segments));
+			line.Next(UiWidgets.SegmentedWidth(segments), UiWidgets.SegmentedHeight, GameParts.Toggle.Centre);
 			var picked = UiWidgets.SegmentedButtons("##category", segments, kinds.IndexOf(_category) + 1);
 			_category = picked > 0 ? kinds[picked - 1] : picked == 0 ? string.Empty : _category;
 		}
@@ -108,26 +108,27 @@ internal sealed partial class MainWindow
 		if (expansions.Count > 1)
 		{
 			List<string> labels = ["All expansions", .. expansions];
-			_ = Pick("##expansion", ref first, labels, expansions.IndexOf(_expansion) + 1, out var picked);
+			_ = Pick("##expansion", line, labels, expansions.IndexOf(_expansion) + 1, out var picked);
 			_expansion = picked > 0 ? expansions[picked - 1] : string.Empty;
 		}
 
-		if (Pick("##sort", ref first, SortNames, (int)C.Sort, out var sort))
+		if (Pick("##sort", line, SortNames, (int)C.Sort, out var sort))
 		{
 			C.Sort = (FightSort)sort;
 			C.Save();
 		}
 
+		line.End();
 		ImGui.Dummy(new Vector2(width, Ui.Space1));
 	}
 
 	private static readonly string[] SortNames = ["Newest first", "Oldest first", "By kind", "By name"];
 
 	// A drop-down on the line of the one before, if it fits there. True when changed.
-	private static bool Pick(string id, ref bool first, IReadOnlyList<string> labels, int current, out int picked)
+	private static bool Pick(string id, Line line, IReadOnlyList<string> labels, int current, out int picked)
 	{
 		var width = MathF.Min(labels.Max(UiWidgets.ComboWidthFor), ImGui.GetContentRegionAvail().X);
-		Next(ref first, width);
+		line.Next(width, UiWidgets.ComboHeight, GameParts.DropDown.Centre);
 		picked = current;
 		return UiWidgets.Combo(id, ref picked, labels, width);
 	}

@@ -17,7 +17,9 @@ internal sealed partial class MainWindow
 			_ = Toggle("Between pulls", ref C.LaneBetweenPulls, "Off: only from the countdown to the end of the pull.");
 			_ = Toggle("Lock", ref C.LaneLocked, "Locked, clicks go through it, except on your position (MT, M1 ...) between pulls. Unlocked, drag it anywhere and pull its corner to resize. Also: /mitrhythm lock");
 			Muted("Start a preview to place it or to see what these settings do.");
-			_ = PreviewButtons(StartPreview);
+			var line = new Line();
+			DrawPreviewButtons(line, StartPreview);
+			line.End();
 		}
 
 		Gap();

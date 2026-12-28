@@ -1,0 +1,14 @@
+# M1 (NAUR)
+# FMBG (FRU Mit But Good, by Fae Nightwolf & Valiaa Masume), the first sheet NAUR links for this fight.
+Phase,Start,End,Action,Target
+P1,10.0,13.0,Feint,
+P1,117.0,120.0,Feint,
+P2,74.0,77.0,Feint,
+P2,177.0,180.0,Feint,
+P3,8.0,11.0,Feint,
+P3,141.7,143.8,Feint,
+P4,66.5,69.5,Feint,NPC:0x45A9
+P4,157.0,161.5,Feint,NPC:0x45A9
+P5,7.0,10.5,Feint,
+P5,109.0,112.0,Feint,
+P5,209.0,212.0,Feint,

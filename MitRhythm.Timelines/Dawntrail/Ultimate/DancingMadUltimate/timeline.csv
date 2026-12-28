@@ -1,4 +1,5 @@
 # Duty: DancingMadUltimate
+# Mits: LPDU
 Phase,Sync,Watch,Caster,OID,ActionIDs,Occurrence,PhaseTime,Targets,Amount,Hits,Type,Assume
 P1,Combat starts,CombatStart,,,,1,0.0
 P1,Revolting Ruin III,CastStart,Kefka P1,0x4C30,50179,1,10.1

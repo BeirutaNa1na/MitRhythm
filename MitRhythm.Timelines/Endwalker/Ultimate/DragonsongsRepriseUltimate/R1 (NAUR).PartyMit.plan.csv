@@ -1,0 +1,16 @@
+# R1 (NAUR)
+# NAUR's own sheet. It has nothing for P1, so those rows are the usual ones.
+# Party Mit = Troubadour, Tactician or Shield Samba.
+Phase,Start,End,Action,Target
+P1,21.5,24.5,Party Mit,
+P1,132.0,135.0,Party Mit,
+P2,56.5,62.0,Party Mit,
+P2,179.5,185.0,Party Mit,
+P4,14.0,16.5,Party Mit,
+P5,21.5,25.0,Party Mit,
+P6,50.0,54.0,Party Mit,
+P6,141.0,144.6,Party Mit,
+P7,60.5,63.5,Party Mit,
+P7,190.0,194.0,Party Mit,
+P8,98.0,101.0,Party Mit,
+P8,188.0,192.0,Party Mit,

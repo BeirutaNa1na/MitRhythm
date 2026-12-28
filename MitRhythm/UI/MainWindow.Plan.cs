@@ -131,15 +131,15 @@ internal sealed partial class MainWindow
 	{
 		DrawJobs(folder);
 		ImGui.Dummy(new Vector2(0f, Ui.Space1));
-		var files = PlanFiles.Files(folder.Path, $"*.{_job}.plan.csv");
+		var files = PlanFiles.JobPlans(folder.Path, _job);
 		var used = PlanFiles.FindPlan(folder.Path, _job);
-		var first = true;
+		var line = new Line();
 		if (files.Count > 1)
 		{
-			var labels = files.ConvertAll(f => $"Plan: {PlanFiles.PlanLabel(f, _job)}{(IsOwn(f) ? " (yours)" : string.Empty)}");
-			var plan = files.IndexOf(used);
+			var labels = files.ConvertAll(f => $"Plan: {PlanFiles.PlanLabel(f, _job)}{(PlanFiles.IsOwn(f) ? " (yours)" : string.Empty)}");
+			var plan = files.IndexOf(PlanFiles.FindUsualPlan(folder.Path, _job));
 			var width = MathF.Min(ImGui.GetContentRegionAvail().X, labels.Max(UiWidgets.ComboWidthFor));
-			first = false;
+			line.Next(width, UiWidgets.ComboHeight, GameParts.DropDown.Centre);
 			if (UiWidgets.Combo("##plan", ref plan, labels, width) && plan >= 0)
 			{
 				PlanFiles.ChoosePlan(folder.Path, _job, files[plan]);
@@ -147,8 +147,15 @@ internal sealed partial class MainWindow
 			}
 		}
 
-		DrawPosition(ref first);
-		DrawFileButtons(folder.Path, used, ref first);
+		DrawPosition(line);
+		DrawSheet(folder, line);
+		DrawFileButtons(folder.Path, used, line);
+		line.End();
+		if (UsesSheet(folder) && SheetText(folder, used) is { Length: > 0 } sheet)
+		{
+			Muted(sheet);
+		}
+
 		if (!folder.Plans.Any(_job) && files.Count == 0)
 		{
 			Muted($"No {_job} plan for this fight yet. Make one from a log on the FFLogs tab.");
@@ -159,27 +166,52 @@ internal sealed partial class MainWindow
 		}
 		else if (PlanFiles.SharedAction(_job) is { } shared && PlanFiles.SharedPlan(folder.Path, _job, used) is var from && (from != null || used.Length > 0) && !folder.Plans.OwnPlan.Contains(_job))
 		{
-			var other = from != null && PartyPositions.RoleOf(_job) == Role.Ranged ? Path.GetFileName(from.Value.Path).Split('.')[^3] : string.Empty;
+			var other = from != null && PartyPositions.RoleOf(_job) == Role.Ranged && Path.GetFileName(from.Value.Path).Split('.')[^3] is var name and not PlanFiles.PartyMit ? name : string.Empty;
 			Muted($"Only {shared} is planned for {_job} here{(other.Length > 0 ? $", at the times of the {other} plan" : string.Empty)}.");
 		}
 
 		ImGui.Dummy(new Vector2(0f, Ui.Space1));
 	}
 
-	// On the line of the one before, if it fits there.
-	private static void Next(ref bool first, float width)
+	// Controls side by side, their faces on one middle line whatever their shadows; a new line when one doesn't fit.
+	private sealed class Line
 	{
-		if (!first && ImGui.GetItemRectMax().X + Ui.Space2 + width <= ImGui.GetWindowPos().X + ImGui.GetWindowContentRegionMax().X)
+		private readonly Vector2 _start = ImGui.GetCursorScreenPos();
+		private readonly float _width = ImGui.GetContentRegionAvail().X;
+		private float _x;
+		private float _y;
+
+		private static float Gap => 16f * Scale;
+
+		private static float Height => MathF.Max(UiWidgets.ButtonHeight, UiWidgets.ComboHeight);
+
+		private static float Middle => MathF.Max(UiWidgets.ButtonHeight * GameParts.Button.Centre, UiWidgets.ComboHeight * GameParts.DropDown.Centre);
+
+		/// <summary>What's left for the next control on this line.</summary>
+		public float Room => _width - _x - (_x > 0f ? Gap : 0f);
+
+		/// <summary>Puts the cursor where the next control goes. Centre: where its middle is, as a share of its height.</summary>
+		public void Next(float width, float height, float centre, bool right = false)
 		{
-			ImGui.SameLine(0f, Ui.Space2);
+			if (_x > 0f && width > Room)
+			{
+				_x = 0f;
+				_y += Height;
+			}
+
+			var x = right ? MathF.Max(0f, _width - width) : _x > 0f ? _x + Gap : 0f;
+			ImGui.SetCursorScreenPos(_start + new Vector2(x, _y + Middle - (height * centre)));
+			_x = x + width;
 		}
 
-		first = false;
+		public void End()
+		{
+			ImGui.SetCursorScreenPos(_start);
+			ImGui.Dummy(new Vector2(_width, _x > 0f ? _y + Height : 0f));
+		}
 	}
 
-	private static bool IsOwn(string file) => file.StartsWith(PlanFiles.TimelineRoot, StringComparison.OrdinalIgnoreCase);
-
-	private void DrawPosition(ref bool first)
+	private void DrawPosition(Line line)
 	{
 		var options = PartyPositions.Options(_job);
 		if (options.Length < 2)
@@ -194,7 +226,7 @@ internal sealed partial class MainWindow
 			PartyPosition.R2 => "The caster's Addles are yours.",
 			_ => "You take a melee's place as a second caster, with that one's Addles.",
 		}));
-		Next(ref first, UiWidgets.SegmentedWidth(segments));
+		line.Next(UiWidgets.SegmentedWidth(segments), UiWidgets.SegmentedHeight, GameParts.Toggle.Centre);
 		var picked = UiWidgets.SegmentedButtons("##position", segments, Array.IndexOf(options, PartyPositions.Get(_job) ?? options[0]));
 		if (picked >= 0)
 		{
@@ -202,26 +234,87 @@ internal sealed partial class MainWindow
 		}
 	}
 
-	private static void DrawFileButtons(string folder, string used, ref bool first)
-	{
-		const string Folder = "Open my folder";
-		const string Copy = "Copy this plan to edit";
-		Next(ref first, UiWidgets.ButtonWidth(FontAwesomeIcon.FolderOpen, Folder));
-		if (UiWidgets.Button("##open_own", Folder, UiButtonStyle.Tonal, FontAwesomeIcon.FolderOpen,
-			tooltip: "Your own timeline and plans for this fight go here."))
-		{
-			OpenFolder(PlanFiles.OwnFolder(folder));
-		}
+	// Tank plans don't follow a sheet.
+	private bool UsesSheet(DutyFolder folder) => folder.Plans.Sheets.Count > 0 && PartyPositions.RoleOf(_job) is not (Role.Tank or Role.None);
 
-		// Built-in files are replaced by updates, so changes go in a copy.
-		if (used.Length == 0 || IsOwn(used))
+	// Whose mit sheet the plan follows, where the fight has one.
+	private void DrawSheet(DutyFolder folder, Line line)
+	{
+		if (!UsesSheet(folder))
 		{
 			return;
 		}
 
-		Next(ref first, UiWidgets.ButtonWidth(FontAwesomeIcon.Copy, Copy));
-		if (UiWidgets.Button("##copy_plan", Copy, UiButtonStyle.Tonal, FontAwesomeIcon.Copy,
-			tooltip: "Puts a copy in your folder, which is used from then on. Edit it in any text editor or spreadsheet; delete it to get the built-in one back."))
+		var segments = Array.ConvertAll(MitSheets.All, static s => new UiSegment(s.ToString(), Tooltip: (s switch
+		{
+			MitSheet.LPDU => "What Party Finder uses in Europe. Only Dancing Mad has it.",
+			MitSheet.NAUR => "The sheet NAUR links for each fight, as Party Finder uses in North America.",
+			_ => "\"ikuyamit\" or \"Ikuya Mitty\" in Party Finder. Only Dancing Mad has it.",
+		}) + (s == MitSheets.ByServer ? " Usual in your region." : string.Empty) + " Applies to every fight."));
+		const string Label = "Mit sheet";
+		var label = ImGui.CalcTextSize(Label).X + Ui.Space2;
+		line.Next(label + UiWidgets.SegmentedWidth(segments), UiWidgets.SegmentedHeight, GameParts.Toggle.Centre);
+		var at = ImGui.GetCursorScreenPos();
+		ImGui.GetWindowDrawList().AddText(at + new Vector2(0f, (UiWidgets.SegmentedHeight * GameParts.Toggle.Centre) - (ImGui.GetTextLineHeight() * 0.5f)),
+			Ui.U32(Ui.Scheme.OnSurfaceVariant), Label);
+		ImGui.SetCursorScreenPos(at + new Vector2(label, 0f));
+		var picked = UiWidgets.SegmentedButtons("##sheet", segments, Array.IndexOf(MitSheets.All, MitSheets.Current));
+		if (picked >= 0 && MitSheets.All[picked] != MitSheets.Current)
+		{
+			MitSheets.Pick(MitSheets.All[picked]);
+		}
+	}
+
+	// Which sheet's times these are, when the button alone doesn't say.
+	private string SheetText(DutyFolder folder, string used)
+	{
+		var sheet = MitSheets.Current;
+		if (!folder.Plans.Sheets.Contains(sheet))
+		{
+			return $"No {sheet} mit sheet for this fight: these are the usual times.";
+		}
+
+		var from = PlanFiles.SharedAction(_job) == null ? null : PlanFiles.SharedPlan(folder.Path, _job, used);
+		var path = from?.Path ?? used;
+		var of = Path.GetFileName(path).Split('.') is { Length: >= 4 } parts ? parts[^3] : string.Empty;
+		if (PlanFiles.BracketName(path, of) is { } name && MitSheets.IsName(name))
+		{
+			return name.Equals(sheet.ToString(), StringComparison.OrdinalIgnoreCase) ? string.Empty : $"{name}'s sheet, which {sheet} links for this fight.";
+		}
+
+		return path.Length == 0 ? string.Empty
+			: PlanFiles.IsOwn(path) ? $"Your own plan is used, not the {sheet} sheet."
+			: sheet == MitSheet.LPDU ? string.Empty // the plans without a name are LPDU's here
+			: PartyPositions.Get(_job) == PartyPosition.FakeMelee ? "That sheet has nothing for a Fake melee: these are the usual times."
+			: $"Not on the {sheet} sheet: these are the usual times.";
+	}
+
+	// At the end of the line: only their icons when the names don't fit.
+	private static void DrawFileButtons(string folder, string used, Line line)
+	{
+		const string Folder = "Open my folder";
+		const string Copy = "Copy this plan to edit";
+		// Built-in files are replaced by updates, so changes go in a copy.
+		var copies = used.Length > 0 && !PlanFiles.IsOwn(used);
+		float Width(string open, string copy) => UiWidgets.ButtonWidth(FontAwesomeIcon.FolderOpen, open)
+			+ (copies ? Ui.Space1 + UiWidgets.ButtonWidth(FontAwesomeIcon.Copy, copy) : 0f);
+		var names = Width(Folder, Copy) <= line.Room;
+		var (openLabel, copyLabel) = names ? (Folder, Copy) : (string.Empty, string.Empty);
+		line.Next(Width(openLabel, copyLabel), UiWidgets.ButtonHeight, GameParts.Button.Centre, right: true);
+		if (UiWidgets.Button("##open_own", openLabel, UiButtonStyle.Tonal, FontAwesomeIcon.FolderOpen,
+			tooltip: (names ? string.Empty : $"{Folder}. ") + "Your own timeline and plans for this fight go here."))
+		{
+			OpenFolder(PlanFiles.OwnFolder(folder));
+		}
+
+		if (!copies)
+		{
+			return;
+		}
+
+		ImGui.SameLine(0f, Ui.Space1);
+		if (UiWidgets.Button("##copy_plan", copyLabel, UiButtonStyle.Tonal, FontAwesomeIcon.Copy,
+			tooltip: (names ? string.Empty : $"{Copy}. ") + "Puts a copy in your folder, which is used from then on. Edit it in any text editor or spreadsheet; delete it to get the built-in one back."))
 		{
 			var own = PlanFiles.OwnFolder(folder);
 			_ = Directory.CreateDirectory(own);
@@ -261,7 +354,7 @@ internal sealed partial class MainWindow
 
 	#region Preview
 
-	// Play, stop, speed and time, and the phases.
+	// Play and stop, the phases, and while previewing the speed and time.
 	private void DrawTransport(FightPlan plan)
 	{
 		// Other picks while it's on: the preview goes on with those.
@@ -271,29 +364,13 @@ internal sealed partial class MainWindow
 			_phase = plan.Phases[0];
 		}
 
-		if (PreviewButtons(() => ShowPreview(plan, _phase, LeadIn, true)))
-		{
-			ImGui.SameLine(0f, Ui.Space2);
-			var speed = UiWidgets.SegmentedButtons("##speed", Array.ConvertAll(Speeds, static v => new UiSegment($"{v}x")), Array.IndexOf(Speeds, FightClock.Speed));
-			FightClock.Speed = speed >= 0 ? Speeds[speed] : FightClock.Speed;
-			ImGui.SameLine(0f, Ui.Space3);
-
-			var clock = PlanSheet.Clock(FightClock.Time);
-			var at = ImGui.GetCursorScreenPos();
-			var room = ImGui.CalcTextSize("-00:00.0").X + Ui.Space2;
-			ImGui.GetWindowDrawList().AddText(at + new Vector2(room - Ui.Space2 - ImGui.CalcTextSize(clock).X, (UiWidgets.ButtonHeight - ImGui.GetTextLineHeight()) * 0.5f), Ui.U32(Ui.Scheme.OnSurface), clock);
-			ImGui.SetCursorScreenPos(at + new Vector2(room, (UiWidgets.ButtonHeight - UiWidgets.ComboHeight) * 0.5f));
-			var time = FightClock.Time;
-			if (UiWidgets.Slider("##time", ref time, LeadIn, plan.PhaseEnd(_phase), string.Empty, MathF.Max(60f * Scale, ImGui.GetContentRegionAvail().X), step: 0.1f))
-			{
-				FightClock.Seek(_phase, time);
-			}
-		}
-
+		var line = new Line();
+		DrawPreviewButtons(line, () => ShowPreview(plan, _phase, LeadIn, true));
 		if (plan.Phases.Count > 1)
 		{
-			ImGui.Dummy(new Vector2(0f, Ui.Space1));
-			var phase = UiWidgets.SegmentedButtons("##phase", plan.Phases.ConvertAll(static p => new UiSegment(p)).ToArray(), plan.Phases.IndexOf(_phase), enabled: !Fighting);
+			var phases = plan.Phases.ConvertAll(static p => new UiSegment(p)).ToArray();
+			line.Next(UiWidgets.SegmentedWidth(phases), UiWidgets.SegmentedHeight, GameParts.Toggle.Centre);
+			var phase = UiWidgets.SegmentedButtons("##phase", phases, plan.Phases.IndexOf(_phase), enabled: !Fighting);
 			if (phase >= 0)
 			{
 				_phase = plan.Phases[phase];
@@ -301,25 +378,57 @@ internal sealed partial class MainWindow
 			}
 		}
 
+		if (FightClock.Preview)
+		{
+			DrawPreviewTime(plan, line);
+		}
+
+		line.End();
 		ImGui.Dummy(new Vector2(0f, Ui.Space1));
 	}
 
-	// Start, or pause and stop. True while there is a preview.
-	private static bool PreviewButtons(Action start)
+	// The speed, the clock, and a slider over what's left of the line.
+	private void DrawPreviewTime(FightPlan plan, Line line)
+	{
+		var speeds = Array.ConvertAll(Speeds, static v => new UiSegment($"{v}x"));
+		line.Next(UiWidgets.SegmentedWidth(speeds), UiWidgets.SegmentedHeight, GameParts.Toggle.Centre);
+		var speed = UiWidgets.SegmentedButtons("##speed", speeds, Array.IndexOf(Speeds, FightClock.Speed));
+		FightClock.Speed = speed >= 0 ? Speeds[speed] : FightClock.Speed;
+
+		var clock = PlanSheet.Clock(FightClock.Time);
+		var room = ImGui.CalcTextSize("-00:00.0").X + Ui.Space2;
+		var least = room + (120f * Scale);
+		line.Next(line.Room >= least ? line.Room : least, UiWidgets.ComboHeight, 0.5f);
+		var at = ImGui.GetCursorScreenPos();
+		var width = ImGui.GetContentRegionAvail().X - room;
+		ImGui.GetWindowDrawList().AddText(at + new Vector2(room - Ui.Space2 - ImGui.CalcTextSize(clock).X, (UiWidgets.ComboHeight - ImGui.GetTextLineHeight()) * 0.5f), Ui.U32(Ui.Scheme.OnSurface), clock);
+		ImGui.SetCursorScreenPos(at + new Vector2(room, 0f));
+		var time = FightClock.Time;
+		if (UiWidgets.Slider("##time", ref time, LeadIn, plan.PhaseEnd(_phase), string.Empty, MathF.Max(60f * Scale, width), step: 0.1f))
+		{
+			FightClock.Seek(_phase, time);
+		}
+	}
+
+	// Start, or pause and stop.
+	private static void DrawPreviewButtons(Line line, Action start)
 	{
 		if (!FightClock.Preview)
 		{
-			if (UiWidgets.Button("##preview", "Preview timeline", UiButtonStyle.Filled, FontAwesomeIcon.Play, enabled: !Fighting,
+			const string Label = "Preview timeline";
+			line.Next(UiWidgets.ButtonWidth(FontAwesomeIcon.Play, Label), UiWidgets.ButtonHeight, GameParts.Button.Centre);
+			if (UiWidgets.Button("##preview", Label, UiButtonStyle.Filled, FontAwesomeIcon.Play, enabled: !Fighting,
 				tooltip: "Shows the lane as it goes in the fight, anywhere. A click on the sheet below shows that moment."))
 			{
 				start();
 			}
 
-			return false;
+			return;
 		}
 
-		if (UiWidgets.Button("##play", FightClock.Playing ? "Pause" : "Play", UiButtonStyle.Filled, FightClock.Playing ? FontAwesomeIcon.Pause : FontAwesomeIcon.Play,
-			MathF.Max(UiWidgets.ButtonWidth(FontAwesomeIcon.Pause, "Pause"), UiWidgets.ButtonWidth(FontAwesomeIcon.Play, "Play"))))
+		var play = MathF.Max(UiWidgets.ButtonWidth(FontAwesomeIcon.Pause, "Pause"), UiWidgets.ButtonWidth(FontAwesomeIcon.Play, "Play"));
+		line.Next(play + Ui.Space1 + UiWidgets.ButtonWidth(FontAwesomeIcon.Stop, "Stop"), UiWidgets.ButtonHeight, GameParts.Button.Centre);
+		if (UiWidgets.Button("##play", FightClock.Playing ? "Pause" : "Play", UiButtonStyle.Filled, FightClock.Playing ? FontAwesomeIcon.Pause : FontAwesomeIcon.Play, play))
 		{
 			FightClock.Playing = !FightClock.Playing;
 		}
@@ -329,8 +438,6 @@ internal sealed partial class MainWindow
 		{
 			FightClock.StopPreview();
 		}
-
-		return FightClock.Preview;
 	}
 
 	private static void ShowPreview(FightPlan plan, string phase, float time, bool play)

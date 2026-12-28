@@ -65,6 +65,7 @@ internal static class UiWidgets
 		var drawList = ImGui.GetWindowDrawList();
 		var rounding = height * 0.5f;
 		var inset = 2f * scale;
+		var midY = (min.Y + max.Y) * 0.5f;
 
 		Vector4 ink;
 		if (style == UiButtonStyle.Text)
@@ -85,6 +86,15 @@ internal static class UiWidgets
 				drawList.AddRect(min, max, Ui.U32(s.OutlineVariant), rounding, ImDrawFlags.None, 1f * scale);
 			}
 
+			// The label and the tints go on the button itself, not on its shadow.
+			var (faceMin, faceMax) = (min + new Vector2(inset), max - new Vector2(inset));
+			if (drawn)
+			{
+				(faceMin.Y, faceMax.Y) = GameParts.Button.Face(min, max);
+				rounding = (faceMax.Y - faceMin.Y) * 0.5f;
+				midY = min.Y + (height * GameParts.Button.Centre);
+			}
+
 			var glow = style switch
 			{
 				UiButtonStyle.Filled => accent ?? new Vector4(1f, 0.76f, 0.29f, 1f),
@@ -93,12 +103,12 @@ internal static class UiWidgets
 			};
 			if (glow is { } g && enabled)
 			{
-				drawList.AddRectFilled(min + new Vector2(inset), max - new Vector2(inset), Ui.U32(g, 0.22f), rounding);
+				drawList.AddRectFilled(faceMin, faceMax, Ui.U32(g, 0.22f), rounding);
 			}
 
 			if (hovered || active)
 			{
-				drawList.AddRectFilled(min + new Vector2(inset), max - new Vector2(inset),
+				drawList.AddRectFilled(faceMin, faceMax,
 					active ? Ui.U32(new Vector4(0f, 0f, 0f, 0.18f)) : Ui.U32(new Vector4(1f, 1f, 1f, 0.1f)), rounding);
 			}
 
@@ -116,7 +126,6 @@ internal static class UiWidgets
 		var content = labelWidth + (iconSize.X > 0f ? iconSize.X + (labelWidth > 0f ? IconGap : 0f) : 0f)
 			+ (textureSize > 0f ? textureSize + IconGap : 0f);
 		var x = min.X + MathF.Max(ButtonPadX * 0.5f, (w - content) * 0.5f);
-		var midY = (min.Y + max.Y) * 0.5f;
 		if (textureSize > 0f)
 		{
 			drawList.AddImageRounded(texture!.Handle, new Vector2(x, midY - (textureSize * 0.5f)), new Vector2(x + textureSize, midY + (textureSize * 0.5f)),
@@ -314,22 +323,26 @@ internal static class UiWidgets
 		// The stretch strip comes from inside the left half, clear of the seam between the halves.
 		var drawn = GameParts.DrawSliced(drawList, part, edges, min, max, scale, GameParts.Fade(enabled ? 1f : 0.55f), new Vector2(8f, 20f));
 		var rounding = 4f * scale;
-		var inset = 2f * scale;
-		if (!drawn)
+		var (faceMin, faceMax) = (min + new Vector2(2f * scale), max - new Vector2(2f * scale));
+		if (drawn)
+		{
+			(faceMin.Y, faceMax.Y) = part.Face(min, max);
+		}
+		else
 		{
 			drawList.AddRectFilled(min, max, Ui.U32(selected ? s.SecondaryContainer : s.SurfaceContainerHighest), rounding);
 		}
 
 		if (selected && accent is { } a)
 		{
-			drawList.AddRectFilled(min + new Vector2(inset), max - new Vector2(inset), Ui.U32(a, 0.62f), rounding);
-			drawList.AddRect(min + new Vector2(inset), max - new Vector2(inset), Ui.U32(Vector4.Lerp(a, Vector4.One, 0.35f), 0.9f), rounding,
+			drawList.AddRectFilled(faceMin, faceMax, Ui.U32(a, 0.62f), rounding);
+			drawList.AddRect(faceMin, faceMax, Ui.U32(Vector4.Lerp(a, Vector4.One, 0.35f), 0.9f), rounding,
 				ImDrawFlags.None, 1f * Ui.Scale);
 		}
 
 		if (hovered || active)
 		{
-			drawList.AddRectFilled(min + new Vector2(inset), max - new Vector2(inset),
+			drawList.AddRectFilled(faceMin, faceMax,
 				active ? Ui.U32(new Vector4(0f, 0f, 0f, 0.18f)) : Ui.U32(new Vector4(1f, 1f, 1f, 0.1f)), rounding);
 		}
 	}
@@ -383,7 +396,7 @@ internal static class UiWidgets
 		ToggleTile(drawList, min, max, selected, accent, hovered, active, enabled);
 
 		var ink = ToggleInk(selected, accent, enabled);
-		var midY = (min.Y + max.Y) * 0.5f;
+		var midY = min.Y + (size.Y * GameParts.Toggle.Centre);
 		var x = min.X + (12f * scale);
 		if (UiDraw.Usable(texture))
 		{
@@ -486,7 +499,7 @@ internal static class UiWidgets
 			var labelWidth = ImGui.CalcTextSize(segment.Label).X;
 			var iconWidth = segment.Icon != FontAwesomeIcon.None ? UiDraw.MeasureIcon(segment.Icon).X + (6f * scale) : 0f;
 			var x = min.X + ((size.X - labelWidth - iconWidth) * 0.5f);
-			var midY = (min.Y + max.Y) * 0.5f;
+			var midY = min.Y + (height * GameParts.Toggle.Centre);
 			if (iconWidth > 0f)
 			{
 				var iconSize = UiDraw.MeasureIcon(segment.Icon);
@@ -674,7 +687,8 @@ internal static class UiWidgets
 
 		// The game's arrow on the left: pointing right while shut, down while open.
 		var arrow = ComboArrowSize;
-		var arrowCenter = new Vector2(min.X + (height * 0.45f) + (arrow * 0.25f), (min.Y + max.Y) * 0.5f);
+		var midY = min.Y + (height * GameParts.DropDown.Centre);
+		var arrowCenter = new Vector2(min.X + (height * 0.45f) + (arrow * 0.25f), midY);
 		if (!GameParts.DrawRotated(drawList, GameParts.DropDownArrow, arrowCenter, new Vector2(arrow * 0.75f), open ? 0f : -MathF.PI * 0.5f,
 			Ui.U32(Vector4.One, enabled ? 1f : 0.5f)))
 		{
@@ -684,7 +698,7 @@ internal static class UiWidgets
 		var label = empty ? emptyText ?? string.Empty : index >= 0 && index < items.Count ? items[index] : string.Empty;
 		var textX = arrowCenter.X + (arrow * 0.5f) + (6f * scale);
 		var shown = UiDraw.Truncate(label, max.X - (12f * scale) - textX);
-		drawList.AddText(new Vector2(textX, ((min.Y + max.Y) * 0.5f) - (ImGui.GetTextLineHeight() * 0.5f)), Ui.U32(ink), shown);
+		drawList.AddText(new Vector2(textX, midY - (ImGui.GetTextLineHeight() * 0.5f)), Ui.U32(ink), shown);
 
 		if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && !open)
 		{

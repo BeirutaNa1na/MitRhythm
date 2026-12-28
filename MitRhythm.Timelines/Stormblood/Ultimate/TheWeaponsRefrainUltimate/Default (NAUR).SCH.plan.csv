@@ -1,0 +1,51 @@
+# Default (NAUR) SCH
+# NAUR's own sheet.
+# Mitigation and shields are the sheet's; other heals are as in the usual plan.
+Phase,Start,End,Action,Target
+P1,20.5,25.0,Adloquium,Self
+P1,22.5,27.5,Deployment Tactics,
+P1,33.9,36.9,Whispering Dawn,
+P1,37.5,42.3,Sacred Soil,
+P1,45.5,52.0,Fey Illumination,
+P1,45.6,48.6,Indomitability,
+P1,69.0,76.0,Succor,
+P1,94.0,99.0,Excogitation,TankWithAggro
+P1,94.9,97.9,Whispering Dawn,
+P1,116.5,123.5,Sacred Soil,
+P2,22.0,27.0,Adloquium,Self
+P2,23.5,30.0,Fey Illumination,
+P2,24.0,30.0,Deployment Tactics,
+P2,28.4,31.4,Whispering Dawn,
+P2,43.5,48.5,Sacred Soil,
+P2,60.0,67.0,Succor,
+P2,94.0,100.0,Sacred Soil,
+P3,40.2,43.2,Whispering Dawn,
+P3,43.5,49.7,Sacred Soil,
+P3,97.0,105.0,Fey Illumination,
+P3,98.5,105.0,Sacred Soil,
+P3,100.1,103.1,Whispering Dawn,
+P3,115.5,123.5,Succor,
+P4,38.0,45.0,Succor,
+P4,71.0,77.0,Adloquium,Self
+P4,73.0,81.0,Deployment Tactics,
+P4,78.0,83.0,Sacred Soil,
+P4,80.8,83.8,Whispering Dawn,
+P5,58.1,61.1,Whispering Dawn,
+P5,74.0,80.0,Fey Illumination,
+P5,76.5,80.4,Sacred Soil,
+P5,85.9,88.9,Indomitability,
+P5,120.5,123.5,Whispering Dawn,
+P5,130.5,138.5,Sacred Soil,
+P5,187.0,192.5,Succor,
+P5,195.0,198.5,Succor,
+P5,202.0,211.5,Fey Illumination,
+P5,211.6,214.6,Whispering Dawn,
+P5,213.5,219.5,Sacred Soil,
+P5,223.5,226.5,Indomitability,
+P5,248.5,254.0,Sacred Soil,
+P5,254.8,261.0,Succor,
+P5,254.8,257.8,Indomitability,
+P5,265.5,274.0,Adloquium,Self
+P5,267.5,281.0,Deployment Tactics,
+P5,288.0,294.0,Sacred Soil,
+P5,292.0,300.0,Succor,

@@ -1,0 +1,9 @@
+# FakeMelee (NAUR)
+# NAUR's own sheet.
+Phase,Start,End,Action,Target
+P1,13.0,17.5,Addle,
+P1,104.0,107.7,Addle,
+P3,99.5,105.5,Addle,NPC:0x2C4C
+P5,211.5,214.8,Addle,NPC:0x2C4C
+P6,47.0,50.6,Addle,
+P6,285.0,290.5,Addle,
