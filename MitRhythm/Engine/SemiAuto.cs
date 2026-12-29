@@ -110,7 +110,18 @@ internal static unsafe class SemiAuto
 				continue;
 			}
 
-			if (Use(manager, row, player))
+			bool used;
+			StackGuard.Sending = true;
+			try
+			{
+				used = Use(manager, row, player);
+			}
+			finally
+			{
+				StackGuard.Sending = false;
+			}
+
+			if (used)
 			{
 				(_sent, _sentAt) = (row, DateTime.Now);
 				return;

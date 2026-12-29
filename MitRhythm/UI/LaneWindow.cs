@@ -66,6 +66,16 @@ internal sealed class LaneWindow : Window
 	private (Vector2 Min, Vector2 Max) _badge;
 	private bool _badgeHovered;
 
+	// The plan in use, on a small button by the orb or next to the other one; clicked between pulls, the next one is used.
+	private const long PicksEvery = 3000;
+	private List<PlanPick> _picks = [];
+	private PlanPick? _pick;
+	private FightPlan? _picksOf;
+	private long _picksAt;
+	private bool _planShown;
+	private (Vector2 Min, Vector2 Max) _planBadge;
+	private bool _planHovered;
+
 	private static Config C => Plugin.Config;
 
 	private static LaneLook Look => Plugin.Config.Look;
@@ -110,8 +120,9 @@ internal sealed class LaneWindow : Window
 
 	public override void PreDraw()
 	{
-		// Locked, only this button takes the mouse. A position not during a pull: the plan doesn't change then.
-		var onBadge = (_auto || (_position != null && !Live)) && ImGui.IsMouseHoveringRect(_badge.Min, _badge.Max, false);
+		// Locked, only these buttons take the mouse. The position and plan not during a pull: they don't change then.
+		var onBadge = ((_auto || (_position != null && !Live)) && ImGui.IsMouseHoveringRect(_badge.Min, _badge.Max, false))
+			|| (_planShown && _picks.Count > 1 && !Live && ImGui.IsMouseHoveringRect(_planBadge.Min, _planBadge.Max, false));
 		Flags = BaseFlags | (C.LaneLocked
 			? ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | (onBadge ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoInputs)
 			: ImGuiWindowFlags.None);
@@ -143,8 +154,10 @@ internal sealed class LaneWindow : Window
 		_position = Look.Position ? PartyPositions.Get(plan.Job) : null;
 		_auto = Look.Position && SemiAuto.Supports(plan.Job);
 		_badgeText = _position is { } position ? PartyPositions.Name(position) : _auto ? C.SemiAuto ? "Auto on" : "Auto off" : null;
+		FindPicks(plan);
 		SetTrack();
 		TakeClick(plan);
+		TakePlanClick(plan);
 		if (Look.StageLights)
 		{
 			DrawStageLights(dl);
@@ -181,8 +194,16 @@ internal sealed class LaneWindow : Window
 		var width = _vertical ? size.X : size.Y;
 		var bar = MathF.Max(26f, (21f * Look.IconSize) + 5f) * _scale;
 		var button = _badgeText is { } text && !HasOrb ? ButtonSize(text) : Vector2.Zero;
-		var orb = HasOrb ? _vertical ? 0f : OrbRadius(width) * 1.4f
-			: button == Vector2.Zero ? 0f : (_vertical ? button.Y : button.X) + (6f * _scale);
+		var planButton = _planShown ? ButtonSize(_pick!.Label, PlanFont) : Vector2.Zero;
+		var gap = 4f * _scale;
+		planButton.X = MathF.Min(planButton.X, MathF.Max(40f * _scale, HasOrb || !_vertical ? 130f * _scale : size.X - button.X - gap));
+
+		// Without an orb the two share the place behind the bar: side by side upright, one over the other lying down.
+		var pair = button != Vector2.Zero && _planShown;
+		var both = _vertical ? new Vector2(button.X + planButton.X + (pair ? gap : 0f), MathF.Max(button.Y, planButton.Y))
+			: new Vector2(MathF.Max(button.X, planButton.X), button.Y + planButton.Y + (pair ? gap : 0f));
+		var orb = HasOrb ? _vertical ? 0f : MathF.Max(OrbRadius(width) * 1.4f, _planShown ? planButton.X + (24f * _scale) - bar : 0f)
+			: both == Vector2.Zero ? 0f : (_vertical ? both.Y : both.X) + (6f * _scale);
 		_half = width * 0.5f * Math.Clamp(Look.Width, 0.2f, 1f);
 		_length = MathF.Max(20f, (_vertical ? size.Y : size.X) - bar - orb - (6f * _scale));
 		var center = (_min + _max) * 0.5f;
@@ -204,11 +225,23 @@ internal sealed class LaneWindow : Window
 		{
 			var (c, r) = OrbPlace();
 			_badge = (c - new Vector2(r), c + new Vector2(r));
+
+			// Upright, on the orb's side toward where actions appear: behind it the window ends. Lying down, under it.
+			var room = _hit.X - _half - _min.X + (14f * _scale);
+			planButton.X = _vertical ? MathF.Min(planButton.X, MathF.Max(40f * _scale, room)) : planButton.X;
+			var off = r + (planButton.Y * 0.5f) + gap;
+			var at = c + (_vertical ? _dir * off : new Vector2(0f, off)) - (planButton * 0.5f);
+			at = Vector2.Clamp(at, _min, Vector2.Max(_min, _max - planButton));
+			_planBadge = (at, at + planButton);
 		}
 		else
 		{
-			var c = _hit - (_dir * (back - ((_vertical ? button.Y : button.X) * 0.5f) - (1f * _scale)));
-			_badge = (c - (button * 0.5f), c + (button * 0.5f));
+			var c = _hit - (_dir * (back - ((_vertical ? both.Y : both.X) * 0.5f) - (1f * _scale)));
+			var start = c - (both * 0.5f);
+			var at = _vertical ? start : start with { X = c.X - (button.X * 0.5f) };
+			_badge = (at, at + button);
+			at = _vertical ? start with { X = start.X + both.X - planButton.X } : new Vector2(c.X - (planButton.X * 0.5f), start.Y + both.Y - planButton.Y);
+			_planBadge = (at, at + planButton);
 		}
 	}
 
@@ -220,9 +253,11 @@ internal sealed class LaneWindow : Window
 		return (_vertical ? _hit - (_side * (_half + (r * 0.85f))) + (_dir * ((r * 0.75f) - (18f * _scale))) : _hit - (_dir * ((18f * _scale) + (r * 0.75f))), r);
 	}
 
-	private static Vector2 ButtonSize(string text)
+	private static float PlanFont => HasOrb ? 14f : 16f;
+
+	private static Vector2 ButtonSize(string text, float font = 16f)
 	{
-		ImGui.PushFont(UiFonts.Axis(16f));
+		ImGui.PushFont(UiFonts.Axis(font));
 		var size = ImGui.CalcTextSize(text) + (new Vector2(16f, 8f) * ImGuiHelpers.GlobalScale);
 		ImGui.PopFont();
 		return size;
@@ -277,6 +312,63 @@ internal sealed class LaneWindow : Window
 		if (clicked)
 		{
 			PartyPositions.Set(plan.Job, next);
+		}
+	}
+
+	// The plans there are to pick from, and which one the lane has. It's looked up in files, so not every frame.
+	private void FindPicks(FightPlan plan)
+	{
+		if (Look.Plan && (_picksOf != plan || (!Live && Environment.TickCount64 - _picksAt >= PicksEvery)))
+		{
+			_picksAt = Environment.TickCount64;
+			try
+			{
+				_picks = PlanPicks.For(plan.Folder, plan.Job);
+
+				// Not there: another was just picked, and is read next.
+				_pick = _picks.Find(p => p.PlanPath == plan.PlanPath && p.SharedPath == plan.SharedPath) ?? (_picksOf == plan ? _pick : null);
+				_picksOf = plan;
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+				// Being written: tried again.
+			}
+		}
+
+		// The only plan there is, and a usual one: nothing to tell.
+		_planShown = Look.Plan && _picksOf == plan && _pick != null && (_picks.Count > 1 || _pick.Label != PlanPicks.Usual);
+	}
+
+	// A click on the plan goes to the next one, between pulls.
+	private void TakePlanClick(FightPlan plan)
+	{
+		_planHovered = false;
+		if (!_planShown || _pick is not { } pick)
+		{
+			return;
+		}
+
+		ImGui.SetCursorScreenPos(_planBadge.Min);
+		var clicked = ImGui.InvisibleButton("##plan", _planBadge.Max - _planBadge.Min);
+		if (!ImGui.IsItemHovered())
+		{
+			return;
+		}
+
+		var about = $"{plan.Job} plan: {pick.Label}.{(pick.Detail.Length > 0 ? $" {pick.Detail}" : string.Empty)}";
+		if (_picks.Count < 2 || Live)
+		{
+			UiTooltip.Show(_picks.Count < 2 ? about : $"{about}\nYou can change it after the pull.");
+			return;
+		}
+
+		var next = _picks[(_picks.IndexOf(pick) + 1) % _picks.Count];
+		_planHovered = true;
+		ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+		UiTooltip.Show($"{about}\nClick for {next.Label}.{(next.Sheet != MitSheets.Current ? " The mit sheet applies to every fight." : string.Empty)}");
+		if (clicked)
+		{
+			PlanPicks.Use(plan.Folder, plan.Job, next);
 		}
 	}
 
@@ -374,6 +466,15 @@ internal sealed class LaneWindow : Window
 	// The theme's button across the track, lit when something is used. Simple: a line.
 	private void DrawBar(ImDrawListPtr dl, float flash)
 	{
+		DrawTrackBar(dl, flash);
+		if (_planShown)
+		{
+			DrawButton(dl, _planBadge, _pick!.Label, PlanFont, _planHovered, 1f);
+		}
+	}
+
+	private void DrawTrackBar(ImDrawListPtr dl, float flash)
+	{
 		if (Simple)
 		{
 			var reach = _side * (_half + (4f * _scale));
@@ -414,16 +515,20 @@ internal sealed class LaneWindow : Window
 	// The position, or semi-auto, without an orb: a small button behind the bar.
 	private void DrawBadge(ImDrawListPtr dl)
 	{
-		if (_badgeText is not { } text)
+		if (_badgeText is { } text)
 		{
-			return;
+			DrawButton(dl, _badge, text, 16f, _badgeHovered, BadgeInk);
 		}
+	}
 
-		var (min, max) = _badge;
-		dl.AddRectFilled(min, max, Col(_badgeHovered ? Ui.Scheme.SurfaceBright : Ui.Scheme.Surface, MathF.Max(0.75f, Look.Opacity)), 5f * _scale);
-		dl.AddRect(min, max, Col(_badgeHovered ? Ui.Scheme.Primary : _colors.Edge, 0.9f), 5f * _scale, ImDrawFlags.None, 1.5f * _scale);
-		ImGui.PushFont(UiFonts.Axis(16f));
-		dl.AddText(((min + max) - ImGui.CalcTextSize(text)) * 0.5f, Col(Ui.Scheme.OnSurface, BadgeInk), text);
+	private void DrawButton(ImDrawListPtr dl, (Vector2 Min, Vector2 Max) at, string text, float font, bool hovered, float ink)
+	{
+		var (min, max) = at;
+		dl.AddRectFilled(min, max, Col(hovered ? Ui.Scheme.SurfaceBright : Ui.Scheme.Surface, MathF.Max(0.75f, Look.Opacity)), 5f * _scale);
+		dl.AddRect(min, max, Col(hovered ? Ui.Scheme.Primary : _colors.Edge, 0.9f), 5f * _scale, ImDrawFlags.None, 1.5f * _scale);
+		ImGui.PushFont(UiFonts.Axis(font));
+		text = UiDraw.Truncate(text, max.X - min.X - (8f * _scale));
+		dl.AddText(((min + max) - ImGui.CalcTextSize(text)) * 0.5f, Col(Ui.Scheme.OnSurface, ink), text);
 		ImGui.PopFont();
 	}
 
@@ -812,6 +917,11 @@ internal sealed class LaneWindow : Window
 	private void DrawLabels(ImDrawListPtr dl)
 	{
 		_placed.Clear();
+		if (_planShown)
+		{
+			_placed.Add(_planBadge);
+		}
+
 		_labels.Sort((a, b) => Vector2.Dot(a.At - _hit, _dir).CompareTo(Vector2.Dot(b.At - _hit, _dir)));
 		foreach (var l in _labels)
 		{

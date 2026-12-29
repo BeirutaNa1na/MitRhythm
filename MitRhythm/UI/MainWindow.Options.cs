@@ -16,7 +16,7 @@ internal sealed partial class MainWindow
 		{
 			_ = Toggle("Show the lane", ref C.LaneOn, "In a duty with a timeline; a preview always shows it. Also: /mitrhythm lane");
 			_ = Toggle("Between pulls", ref C.LaneBetweenPulls, "Off: only from the countdown to the end of the pull.");
-			_ = Toggle("Lock", ref C.LaneLocked, "Locked, clicks go through it, except on your position (MT, M1 ...) between pulls and on a healer's Auto button. Unlocked, drag it anywhere and pull its corner to resize. Also: /mitrhythm lock");
+			_ = Toggle("Lock", ref C.LaneLocked, "Locked, clicks go through it, except on your position (MT, M1 ...) and plan between pulls and on a healer's Auto button. Unlocked, drag it anywhere and pull its corner to resize. Also: /mitrhythm lock");
 			Muted("Start a preview to place it or to see what these settings do.");
 			var line = new Line();
 			DrawPreviewButtons(line, StartPreview);
@@ -106,6 +106,7 @@ internal sealed partial class MainWindow
 			_ = Slider("Background", ref look.Opacity, 0f, 1f, 0.05f, $"{look.Opacity * 100f:0}%", "0% is see-through.");
 			_ = Slider("Background of names", ref look.NameBack, 0f, 1f, 0.05f, $"{look.NameBack * 100f:0}%", "Of mechanics and actions, so they read over anything.");
 			_ = Toggle("Your position, or Auto for healers", ref look.Position, "On the orb, or on a button behind the bar. Click it to change: the position between pulls, Auto at any time.");
+			_ = Toggle("Plan in use", ref look.Plan, "Which plan or mit sheet the lane follows, on a small button next to that, where a fight has more than one for you. Click it between pulls for the next one.");
 			if (C.Style == LaneStyle.Music)
 			{
 				_ = Slider("Perspective", ref look.Perspective, 0f, 1f, 0.05f, $"{look.Perspective * 100f:0}%", "0% is a flat lane.");
@@ -145,6 +146,8 @@ internal sealed partial class MainWindow
 			Gap();
 			_ = Toggle("Use planned abilities for me", ref C.SemiAuto, "Off: MitRhythm only shows the plan and never presses anything.");
 			UiText.Draw(SemiAuto.Status(), wrap: true);
+			_ = Toggle("Keep Aetherflow and Addersgall for the plan", ref C.KeepStacks,
+				"Scholar and Sage, with semi-auto on. A red cross on the hotbar: the plan needs that stack, so the press is skipped. Press twice to use it anyway.");
 		}
 
 		Gap();
@@ -160,7 +163,7 @@ internal sealed partial class MainWindow
 			UiText.Bullet("Your own planned actions, such as Macrocosmos or Adloquium, are highlighted on your hotbar when it's time (Lane tab, Hotbar).");
 			UiText.Bullet("When: from an action's time in the plan, as soon as it fits between two GCDs. It never interrupts a cast.");
 			UiText.Bullet("If there's no room: it waits, and goes late if it still covers a hit. Just before it's too late, it goes even if that delays your next GCD a little.");
-			UiText.Bullet("If you press it first: on time, it counts as done and isn't pressed again. You can always press anything yourself.");
+			UiText.Bullet("If you press it first: on time, it counts as done and isn't pressed again. You can always press anything yourself; a crossed-out action takes two presses.");
 			UiText.Bullet("Single target: a tank action goes on the tank the boss is attacking, or on whoever the plan names.");
 			UiText.Bullet("Ground abilities go where you stand, so stand where the party needs them.");
 			if (_job == Job.SCH)

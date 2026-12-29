@@ -69,6 +69,7 @@ public sealed class LaneLook
 	public bool Clock = true;
 	public bool Verdicts = true;
 	public bool Position = true;
+	public bool Plan = true;
 
 	// Music only
 	public float Perspective = 0.6f;
@@ -140,6 +141,9 @@ public sealed class Config : IPluginConfiguration
 
 	/// <summary>Healers: the plan's abilities are used at their time (SemiAuto). The only setting that makes the plugin use actions.</summary>
 	public bool SemiAuto;
+
+	/// <summary>With semi-auto: Aetherflow and Addersgall the plan needs aren't spent by a single press (StackGuard).</summary>
+	public bool KeepStacks = true;
 
 	/// <summary>The hotbar buttons of planned actions get the game's highlight when it's time to press them (HotbarHighlight).</summary>
 	public bool Highlight = true;

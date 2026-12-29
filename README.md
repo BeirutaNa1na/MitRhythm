@@ -110,6 +110,7 @@ A healer's lane shows **Auto on** or **Auto off**: on the orb, or on a small but
 - **Your own planned actions**, such as Macrocosmos or Adloquium, are highlighted on your hotbar when it's time.
 - **When**: from an action's time in the plan, as soon as it fits between two GCDs. It never interrupts a cast.
 - **If there's no room**: it waits, and goes late if it still covers a hit. Just before it's too late, it goes even if that delays your next GCD a little.
+- **Aetherflow and Addersgall** (Scholar and Sage): when your plan still needs a stack, the actions that would spend it get a red cross on your hotbar, and pressing one does nothing. Press it twice to use it anyway. Planned actions at their time are never crossed out. You can turn this off on the **Semi-auto** tab.
 - **If you press it first**: on time, it counts as done and isn't pressed again.
 - **Tank actions** go on the tank the boss is attacking, or on whoever the plan names.
 - **Ground abilities**, such as Sacred Soil and Earthly Star, go where you stand.
@@ -182,11 +183,13 @@ You only pick a position if it changes your plan:
 
 It's shown on the lane, on the orb or on a small button in Simple. Click it to change it; this works between pulls, even with the lane locked.
 
+If a fight has more than one plan for you, a small button next to it shows which one you're using, such as **NAUR**, **Alt P5**, or **Yours** for your own. Click it between pulls to switch to the next one. If there's only the built-in plan, there's no button.
+
 Healers and physical ranged don't have one. A physical ranged job without its own plan gets Troubadour, Tactician or Shield Samba at the times of the [mit sheet](#mit-sheets), or of another ranged job's plan.
 
 ## Mit sheets
 
-Groups in different regions use different mitigation sheets. In the Ultimates, healers and DPS can pick theirs on the **Plan** tab: **LPDU**, **NAUR** or **Ikuya**. Until you pick one, your server decides: NAUR in North America, LPDU everywhere else. Your pick applies to every fight.
+Groups in different regions use different mitigation sheets. In the Ultimates, healers and DPS can pick theirs on the **Plan** tab, or with the plan button on the lane: **LPDU**, **NAUR** or **Ikuya**. Until you pick one, your server decides: NAUR in North America, LPDU everywhere else. Your pick applies to every fight.
 
 | Fight | LPDU | NAUR | Ikuya |
 | --- | --- | --- | --- |

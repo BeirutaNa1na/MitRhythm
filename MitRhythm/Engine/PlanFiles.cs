@@ -382,25 +382,25 @@ internal static partial class PlanFiles
 	}
 
 	/// <summary>The plan used for a job: the one picked (FindUsualPlan), or its version for the mit sheet in use.</summary>
-	internal static string FindPlan(string dir, Job job)
-	{
-		var plan = FindUsualPlan(dir, job);
-		return plan.Length == 0 ? plan : SheetVersion(dir, plan, $".{job}.plan.csv") ?? plan;
-	}
+	internal static string FindPlan(string dir, Job job) => WithSheet(dir, FindUsualPlan(dir, job), job, MitSheets.Current);
+
+	/// <summary>A plan's version for a mit sheet, or the plan itself where the sheet has none.</summary>
+	internal static string WithSheet(string dir, string plan, Job job, MitSheet sheet) =>
+		plan.Length == 0 ? plan : SheetVersion(dir, plan, $".{job}.plan.csv", sheet) ?? plan;
 
 	// The mit sheet's version of a plan ("Default (NAUR).WHM.plan.csv" for "Default.WHM.plan.csv"), or null. A file of the
 	// player's own is only replaced by another of theirs.
-	private static string? SheetVersion(string dir, string plan, string suffix)
+	private static string? SheetVersion(string dir, string plan, string suffix, MitSheet sheet)
 	{
 		var name = Path.GetFileName(plan);
 		return name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)
-			? SheetFile(dir, name[..^suffix.Length], suffix, IsOwn(plan))
+			? SheetFile(dir, name[..^suffix.Length], suffix, IsOwn(plan), sheet)
 			: null;
 	}
 
-	private static string? SheetFile(string dir, string name, string suffix, bool onlyOwn)
+	private static string? SheetFile(string dir, string name, string suffix, bool onlyOwn, MitSheet of)
 	{
-		foreach (var sheet in MitSheets.FileNames(MitSheets.Current))
+		foreach (var sheet in MitSheets.FileNames(of))
 		{
 			if (Files(dir, $"{name} ({sheet}){suffix}") is { Count: > 0 } files && (!onlyOwn || IsOwn(files[0])))
 			{
@@ -471,14 +471,15 @@ internal static partial class PlanFiles
 	/// <summary>
 	/// The plan a job's shared action comes from, or none: the Feints / Addles of the position played ("M1.Feint.plan.csv"),
 	/// each in the mit sheet's version if there is one. For a physical ranged: the sheet's party mitigation, or without a plan,
-	/// the one of another with the most in it.
+	/// the one of another with the most in it. Of: the mit sheet, or null for the one in use.
 	/// </summary>
-	internal static (string Path, string Action)? SharedPlan(string dir, Job job, string planPath)
+	internal static (string Path, string Action)? SharedPlan(string dir, Job job, string planPath, MitSheet? of = null)
 	{
+		var wanted = of ?? MitSheets.Current;
 		if (PartyPositions.RoleOf(job) == Role.Ranged)
 		{
 			// A plan the player made or named keeps its own times.
-			if (!IsOwn(planPath) && Variant(planPath, job) == null && SheetFile(dir, "R1", $".{PartyMit}.plan.csv", false) is { } sheet)
+			if (!IsOwn(planPath) && Variant(planPath, job) == null && SheetFile(dir, "R1", $".{PartyMit}.plan.csv", false, wanted) is { } sheet)
 			{
 				return (sheet, SharedAction(job)!);
 			}
@@ -486,7 +487,7 @@ internal static partial class PlanFiles
 			var (best, most) = (string.Empty, 0);
 			foreach (var other in planPath.Length > 0 ? [] : Array.FindAll(PartyPositions.Jobs, static j => PartyPositions.RoleOf(j) == Role.Ranged))
 			{
-				if (FindPlan(dir, other) is { Length: > 0 } file && Content(file, other).Shared is var count && count > most)
+				if (WithSheet(dir, FindUsualPlan(dir, other), other, wanted) is { Length: > 0 } file && Content(file, other).Shared is var count && count > most)
 				{
 					(best, most) = (file, count);
 				}
@@ -507,7 +508,7 @@ internal static partial class PlanFiles
 		}
 
 		var usual = Files(dir, $"{slot}.{action}.plan.csv") is { Count: > 0 } files ? files[0] : string.Empty;
-		var used = SheetFile(dir, slot.ToString(), $".{action}.plan.csv", IsOwn(usual)) ?? usual;
+		var used = SheetFile(dir, slot.ToString(), $".{action}.plan.csv", IsOwn(usual), wanted) ?? usual;
 		return used.Length > 0 ? (used, action) : null;
 	}
 

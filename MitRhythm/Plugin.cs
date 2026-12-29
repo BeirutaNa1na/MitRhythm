@@ -43,19 +43,23 @@ public sealed class Plugin : IDalamudPlugin
 		Svc.Commands.AddHandler(ShortCommand, new CommandInfo(OnCommand) { ShowInHelp = false });
 
 		Svc.PluginInterface.UiBuilder.Draw += _windows.Draw;
+		Svc.PluginInterface.UiBuilder.Draw += HotbarCrosses.Draw;
 		Svc.PluginInterface.UiBuilder.OpenConfigUi += OpenMain;
 		Svc.PluginInterface.UiBuilder.OpenMainUi += OpenMain;
 		Svc.Framework.Update += OnUpdate;
 		PressWatcher.Enable();
 		HotbarHighlight.Enable();
+		StackGuard.Enable();
 	}
 
 	public void Dispose()
 	{
+		StackGuard.Disable();
 		HotbarHighlight.Disable();
 		PressWatcher.Disable();
 		Svc.Framework.Update -= OnUpdate;
 		Svc.PluginInterface.UiBuilder.Draw -= _windows.Draw;
+		Svc.PluginInterface.UiBuilder.Draw -= HotbarCrosses.Draw;
 		Svc.PluginInterface.UiBuilder.OpenConfigUi -= OpenMain;
 		Svc.PluginInterface.UiBuilder.OpenMainUi -= OpenMain;
 		_ = Svc.Commands.RemoveHandler(Command);
@@ -79,6 +83,7 @@ public sealed class Plugin : IDalamudPlugin
 			PressCheck.Update();
 			SemiAuto.Update();
 			HotbarHighlight.Update();
+			StackGuard.Update();
 		}
 		catch (Exception ex)
 		{
