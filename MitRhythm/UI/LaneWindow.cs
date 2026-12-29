@@ -9,7 +9,7 @@ namespace MitRhythm.UI;
 /// <summary>
 /// The lane: one track, upright or lying down, in the theme's colours. The plan's actions come toward the bar and reach it
 /// when it's time to use them; the strip behind one is how long it can wait and still cover what it's for. Drawn as a
-/// rhythm game's, or as a plain timeline (Simple). It only shows in a duty with a timeline and in a preview. Display only.
+/// rhythm game's, or as a plain timeline (Simple). It only shows in a duty with a timeline and in a preview.
 /// </summary>
 internal sealed class LaneWindow : Window
 {
@@ -57,6 +57,12 @@ internal sealed class LaneWindow : Window
 
 	// The player's position (MT, M1 ...), on the orb or on a button behind the bar; clicked, it changes. Null = none to show.
 	private PartyPosition? _position;
+
+	// Healers have no position: there it's semi-auto, on or off, and a click changes that, during a pull too.
+	private bool _auto;
+
+	// What stands there. Null = nothing.
+	private string? _badgeText;
 	private (Vector2 Min, Vector2 Max) _badge;
 	private bool _badgeHovered;
 
@@ -104,8 +110,8 @@ internal sealed class LaneWindow : Window
 
 	public override void PreDraw()
 	{
-		// Locked, only the position takes the mouse, and not during a pull: the plan doesn't change then.
-		var onBadge = _position != null && !Live && ImGui.IsMouseHoveringRect(_badge.Min, _badge.Max, false);
+		// Locked, only this button takes the mouse. A position not during a pull: the plan doesn't change then.
+		var onBadge = (_auto || (_position != null && !Live)) && ImGui.IsMouseHoveringRect(_badge.Min, _badge.Max, false);
 		Flags = BaseFlags | (C.LaneLocked
 			? ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | (onBadge ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoInputs)
 			: ImGuiWindowFlags.None);
@@ -135,6 +141,8 @@ internal sealed class LaneWindow : Window
 		var time = FightClock.Phase != null ? FightClock.Time : -FightClock.Countdown;
 		_min.Y += DrawHeader(dl, plan, phase, time);
 		_position = Look.Position ? PartyPositions.Get(plan.Job) : null;
+		_auto = Look.Position && SemiAuto.Supports(plan.Job);
+		_badgeText = _position is { } position ? PartyPositions.Name(position) : _auto ? C.SemiAuto ? "Auto on" : "Auto off" : null;
 		SetTrack();
 		TakeClick(plan);
 		if (Look.StageLights)
@@ -172,7 +180,7 @@ internal sealed class LaneWindow : Window
 		var size = _max - _min;
 		var width = _vertical ? size.X : size.Y;
 		var bar = MathF.Max(26f, (21f * Look.IconSize) + 5f) * _scale;
-		var button = _position is { } position && !HasOrb ? ButtonSize(position) : Vector2.Zero;
+		var button = _badgeText is { } text && !HasOrb ? ButtonSize(text) : Vector2.Zero;
 		var orb = HasOrb ? _vertical ? 0f : OrbRadius(width) * 1.4f
 			: button == Vector2.Zero ? 0f : (_vertical ? button.Y : button.X) + (6f * _scale);
 		_half = width * 0.5f * Math.Clamp(Look.Width, 0.2f, 1f);
@@ -212,18 +220,39 @@ internal sealed class LaneWindow : Window
 		return (_vertical ? _hit - (_side * (_half + (r * 0.85f))) + (_dir * ((r * 0.75f) - (18f * _scale))) : _hit - (_dir * ((18f * _scale) + (r * 0.75f))), r);
 	}
 
-	private Vector2 ButtonSize(PartyPosition position)
+	private static Vector2 ButtonSize(string text)
 	{
 		ImGui.PushFont(UiFonts.Axis(16f));
-		var size = ImGui.CalcTextSize(PartyPositions.Name(position)) + (new Vector2(16f, 8f) * _scale);
+		var size = ImGui.CalcTextSize(text) + (new Vector2(16f, 8f) * ImGuiHelpers.GlobalScale);
 		ImGui.PopFont();
 		return size;
 	}
 
-	// A click on the position goes to the job's other one.
+	// A click on the position goes to the job's other one, and on semi-auto turns it on or off.
 	private void TakeClick(FightPlan plan)
 	{
 		_badgeHovered = false;
+		if (_auto)
+		{
+			ImGui.SetCursorScreenPos(_badge.Min);
+			var pressed = ImGui.InvisibleButton("##auto", _badge.Max - _badge.Min);
+			if (ImGui.IsItemHovered())
+			{
+				_badgeHovered = true;
+				ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+				UiTooltip.Show(C.SemiAuto ? "Semi-auto is on: planned abilities are pressed for you. Click to turn it off."
+					: "Semi-auto is off: you press everything. Click to have planned abilities pressed for you.");
+			}
+
+			if (pressed)
+			{
+				C.SemiAuto = !C.SemiAuto;
+				C.Save();
+			}
+
+			return;
+		}
+
 		if (_position is not { } position || PartyPositions.Next(plan.Job) is not { } next)
 		{
 			return;
@@ -349,7 +378,7 @@ internal sealed class LaneWindow : Window
 		{
 			var reach = _side * (_half + (4f * _scale));
 			dl.AddLine(_hit - reach, _hit + reach, Col(Ui.Scheme.Primary, 1f), 2.5f * _scale);
-			DrawPosition(dl);
+			DrawBadge(dl);
 			return;
 		}
 
@@ -375,14 +404,17 @@ internal sealed class LaneWindow : Window
 		}
 		else
 		{
-			DrawPosition(dl);
+			DrawBadge(dl);
 		}
 	}
 
-	// The position without an orb: a small button behind the bar.
-	private void DrawPosition(ImDrawListPtr dl)
+	// Off is dimmed.
+	private float BadgeInk => _auto && !C.SemiAuto ? 0.55f : 1f;
+
+	// The position, or semi-auto, without an orb: a small button behind the bar.
+	private void DrawBadge(ImDrawListPtr dl)
 	{
-		if (_position is not { } position)
+		if (_badgeText is not { } text)
 		{
 			return;
 		}
@@ -391,8 +423,7 @@ internal sealed class LaneWindow : Window
 		dl.AddRectFilled(min, max, Col(_badgeHovered ? Ui.Scheme.SurfaceBright : Ui.Scheme.Surface, MathF.Max(0.75f, Look.Opacity)), 5f * _scale);
 		dl.AddRect(min, max, Col(_badgeHovered ? Ui.Scheme.Primary : _colors.Edge, 0.9f), 5f * _scale, ImDrawFlags.None, 1.5f * _scale);
 		ImGui.PushFont(UiFonts.Axis(16f));
-		var text = PartyPositions.Name(position);
-		dl.AddText(((min + max) - ImGui.CalcTextSize(text)) * 0.5f, Col(Ui.Scheme.OnSurface, 1f), text);
+		dl.AddText(((min + max) - ImGui.CalcTextSize(text)) * 0.5f, Col(Ui.Scheme.OnSurface, BadgeInk), text);
 		ImGui.PopFont();
 	}
 
@@ -421,7 +452,7 @@ internal sealed class LaneWindow : Window
 	private void DrawOrb(ImDrawListPtr dl, float flash)
 	{
 		var (c, r) = OrbPlace();
-		var faint = _position != null ? 0.3f : 1f; // behind the position
+		var faint = _badgeText != null ? 0.3f : 1f; // behind the words
 		dl.AddCircleFilled(c, r, Col(_colors.Track, 0.95f), 40);
 		for (var k = 5; k >= 1; k--)
 		{
@@ -438,14 +469,14 @@ internal sealed class LaneWindow : Window
 			dl.AddLine(c, c + (new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * ray), Col(star, 0.8f * faint), 1.6f * _scale);
 		}
 
-		if (_position is { } position)
+		if (_badgeText is { } text)
 		{
-			// As big as fits: "MT" on one line, "Fake melee" on two.
-			var words = PartyPositions.Name(position).Split(' ');
+			// As big as fits: "MT" on one line, "Fake melee" and "Auto off" on two.
+			var words = text.Split(' ');
 			var px = r * (words.Length > 1 ? 0.62f : 1.05f);
 			for (var i = 0; i < words.Length; i++)
 			{
-				TextCentered(dl, c + new Vector2(0f, (i - ((words.Length - 1) * 0.5f)) * px * 0.95f), px, White, 1f, words[i]);
+				TextCentered(dl, c + new Vector2(0f, (i - ((words.Length - 1) * 0.5f)) * px * 0.95f), px, White, BadgeInk, words[i]);
 			}
 		}
 		else

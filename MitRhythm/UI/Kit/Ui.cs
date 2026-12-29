@@ -101,6 +101,9 @@ internal static class Ui
 	/// <summary>Titles of cards and empty states: AXIS, a step up.</summary>
 	public static ImFontPtr TitleMedium => UiFonts.Axis(16f * TextScale);
 
+	/// <summary>Headings of page sections: AXIS, larger than the text under them.</summary>
+	public static ImFontPtr SectionHeading => UiFonts.Axis(19f * TextScale);
+
 	/// <summary>Headings: TrumpGothic, the game's window-title font.</summary>
 	public static ImFontPtr Heading => UiFonts.Trump(21f * TextScale);
 

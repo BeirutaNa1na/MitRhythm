@@ -1075,7 +1075,7 @@ internal static class UiWidgets
 		var max = ImGui.GetItemRectMax();
 		var drawList = ImGui.GetWindowDrawList();
 		var y = min.Y + (10f * scale);
-		drawList.AddText(new Vector2(min.X, y), Ui.U32(accent ?? s.Primary, 0.95f), upper);
+		drawList.AddText(new Vector2(min.X, y), Ui.U32(accent ?? s.OnSurface, 0.95f), upper);
 		var ruleX = min.X + size.X + (10f * scale);
 		var ruleY = y + (size.Y * 0.5f);
 		if (ruleLength is { } length)

@@ -47,10 +47,12 @@ public sealed class Plugin : IDalamudPlugin
 		Svc.PluginInterface.UiBuilder.OpenMainUi += OpenMain;
 		Svc.Framework.Update += OnUpdate;
 		PressWatcher.Enable();
+		HotbarHighlight.Enable();
 	}
 
 	public void Dispose()
 	{
+		HotbarHighlight.Disable();
 		PressWatcher.Disable();
 		Svc.Framework.Update -= OnUpdate;
 		Svc.PluginInterface.UiBuilder.Draw -= _windows.Draw;
@@ -75,6 +77,8 @@ public sealed class Plugin : IDalamudPlugin
 			PressWatcher.Update();
 			FightClock.Update();
 			PressCheck.Update();
+			SemiAuto.Update();
+			HotbarHighlight.Update();
 		}
 		catch (Exception ex)
 		{

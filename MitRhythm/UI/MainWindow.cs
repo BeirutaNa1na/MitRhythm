@@ -13,6 +13,7 @@ internal sealed partial class MainWindow : Window
 		Fights,
 		Plan,
 		Lane,
+		SemiAuto,
 		Timing,
 		FFLogs,
 		Results,
@@ -94,6 +95,9 @@ internal sealed partial class MainWindow : Window
 			case Tab.Lane:
 				DrawLane();
 				break;
+			case Tab.SemiAuto:
+				DrawSemiAuto();
+				break;
 			case Tab.Timing:
 				DrawTiming();
 				break;
@@ -150,7 +154,7 @@ internal sealed partial class MainWindow : Window
 		var y = start.Y + row + Ui.Space1;
 		foreach (var tab in Tabs)
 		{
-			var label = tab.ToString();
+			var label = tab == Tab.SemiAuto ? "Semi-auto" : tab.ToString();
 			var w = ImGui.CalcTextSize(label).X + (32f * part);
 			if (x > start.X && x + w > start.X + width)
 			{

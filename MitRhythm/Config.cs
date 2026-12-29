@@ -138,6 +138,12 @@ public sealed class Config : IPluginConfiguration
 	/// <summary>How far outside the plan's own times an action with no hit to cover can be used.</summary>
 	public float Leeway = 3f;
 
+	/// <summary>Healers: the plan's abilities are used at their time (SemiAuto). The only setting that makes the plugin use actions.</summary>
+	public bool SemiAuto;
+
+	/// <summary>The hotbar buttons of planned actions get the game's highlight when it's time to press them (HotbarHighlight).</summary>
+	public bool Highlight = true;
+
 	// Sounds: 1-16 as <se.1> to <se.16>, 0 = none
 	public int UseSound;
 	public int MissedSound;

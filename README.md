@@ -22,7 +22,7 @@
   <img src="docs/images/simple-caster.png" width="600" alt="Simple style for a caster in the Fake melee position in a pink theme: Magick Barrier and Addle, with Light of Judgment and Hyperdrive coming up">
 </p>
 
-Your plan's actions move along a lane in time with the fight, and each one reaches the bar when it's time to use it. **MitRhythm only shows and checks: it never presses anything for you.**
+Your plan's actions move along a lane in time with the fight, and each one reaches the bar when it's time to use it. **MitRhythm only shows and checks. It never presses anything for you, unless you're a healer and turn on [semi-auto](#semi-auto-for-healers).**
 
 **It syncs with the boss, so it's not just a timer from the pull.** The lane follows the boss's casts and phase changes, and stays in time even if you push a phase early or late. [How syncing works](#it-syncs-with-the-boss)
 
@@ -70,6 +70,10 @@ There are two styles, and each can be vertical or horizontal:
   <img src="docs/images/simple-melee.png" width="600" alt="Simple style for a melee in M1: Feint and Tengentsu before Pulse Wave">
 </p>
 
+**Your hotbar shows it too**: when it's time for a planned action, its button gets the same highlight the game uses for the next step of a combo. It goes away once you've used it, or when it's too late. With [semi-auto](#semi-auto-for-healers) on, only the ones you press yourself are highlighted. You can turn this off on the Lane tab.
+
+<img src="docs/images/hotbar.png" width="277" alt="A healer's cross hotbar: one planned spell has the game's moving yellow frame around it, so it's the one to press now">
+
 You can also change:
 
 - **Mechanics**: words, icons, both or only a line, in any size. The Lane tab lists what each icon means, and you can leave out the ones you don't need.
@@ -88,6 +92,32 @@ The **Results** tab lists what was too early or too late in each pull, and which
 What counts is what an action covers, not how close you were to a moment. An icon glows from the earliest moment that still covers the last hit it's for, and any press that covers all its hits is Excellent.
 
 Actions with no hit to cover, such as heals, go by the times in the plan, with 3 seconds of leeway before and after (you can change this).
+
+## Semi-auto for healers
+
+You press your GCDs, and MitRhythm presses your plan's abilities (oGCDs) at their time. It's off by default: turn on **Use planned abilities for me** on the **Semi-auto** tab, or click **Auto off** on the lane.
+
+**It follows the plan and nothing else.** It doesn't look at anyone's HP, so when a pull goes wrong, healing is up to you.
+
+| MitRhythm presses | You press |
+| --- | --- |
+| Planned mitigation and shields, such as Sacred Soil, Kerachole, Temperance or Neutral Sect | Every GCD |
+| Planned healing cooldowns, such as Earthly Star, Liturgy of the Bell or Consolation | AoE heals you time by need: Whispering Dawn, Fey Blessing, Indomitability, Celestial Opposition, Lady of Crowns, Microcosmos, Physis II, Ixochole, Pepsis |
+| Planned abilities that set up a GCD, such as Recitation or Zoe | Swiftcast, Emergency Tactics, and anything that isn't in the plan |
+
+A healer's lane shows **Auto on** or **Auto off**: on the orb, or on a small button behind the bar in Simple. Click it to switch, even during a pull or with the lane locked. The **Semi-auto** tab lists who presses what with icons for the plan you're looking at, and says whether it's running.
+
+- **Your own planned actions**, such as Macrocosmos or Adloquium, are highlighted on your hotbar when it's time.
+- **When**: from an action's time in the plan, as soon as it fits between two GCDs. It never interrupts a cast.
+- **If there's no room**: it waits, and goes late if it still covers a hit. Just before it's too late, it goes even if that delays your next GCD a little.
+- **If you press it first**: on time, it counts as done and isn't pressed again.
+- **Tank actions** go on the tank the boss is attacking, or on whoever the plan names.
+- **Ground abilities**, such as Sacred Soil and Earthly Star, go where you stand.
+- **Deployment Tactics** waits for your Adloquium to land, then spreads that shield.
+- **To keep an action for yourself**, click it on the **Plan** tab. That also takes it off the lane.
+- Don't use it together with another plugin that presses your abilities.
+
+It hasn't been tried in a real pull yet, so try it somewhere safe first.
 
 ## It syncs with the boss
 

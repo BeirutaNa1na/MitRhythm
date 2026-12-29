@@ -68,6 +68,7 @@ internal static class PressWatcher
 				}
 
 				_last = (id, now);
+				SemiAuto.OnUsed(id, set.Target?.GameObjectId ?? 0);
 				var fromCast = id == _castId && (now - _castStart).TotalSeconds < _castTotal + CastEffectLate;
 				PressCheck.Used(id, fromCast ? _castStart : now, now, Recast(id));
 			}

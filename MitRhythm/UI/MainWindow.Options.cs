@@ -1,8 +1,9 @@
+using ECommons.ExcelServices;
 using MitRhythm.Engine;
 
 namespace MitRhythm.UI;
 
-// The Lane, Timing, Results and Theme tabs.
+// The Lane, Semi-auto, Timing, Results and Theme tabs.
 internal sealed partial class MainWindow
 {
 	private int _result;
@@ -15,7 +16,7 @@ internal sealed partial class MainWindow
 		{
 			_ = Toggle("Show the lane", ref C.LaneOn, "In a duty with a timeline; a preview always shows it. Also: /mitrhythm lane");
 			_ = Toggle("Between pulls", ref C.LaneBetweenPulls, "Off: only from the countdown to the end of the pull.");
-			_ = Toggle("Lock", ref C.LaneLocked, "Locked, clicks go through it, except on your position (MT, M1 ...) between pulls. Unlocked, drag it anywhere and pull its corner to resize. Also: /mitrhythm lock");
+			_ = Toggle("Lock", ref C.LaneLocked, "Locked, clicks go through it, except on your position (MT, M1 ...) between pulls and on a healer's Auto button. Unlocked, drag it anywhere and pull its corner to resize. Also: /mitrhythm lock");
 			Muted("Start a preview to place it or to see what these settings do.");
 			var line = new Line();
 			DrawPreviewButtons(line, StartPreview);
@@ -92,13 +93,19 @@ internal sealed partial class MainWindow
 		}
 
 		Gap();
+		using (UiSection.Begin("lane_hotbar", "Hotbar"))
+		{
+			_ = Toggle("Highlight what to press", ref C.Highlight, "The game's combo highlight, on the buttons of planned actions when it's their time. With semi-auto on, only on the ones you press.");
+		}
+
+		Gap();
 		using (UiSection.Begin("lane_look", "Track"))
 		{
 			_ = Slider("Look ahead", ref look.LookAhead, 3f, 30f, 0.5f, $"{look.LookAhead:0.0}s", "How early an action appears.");
 			_ = Slider("Track width", ref look.Width, 0.2f, 1f, 0.05f, $"{look.Width * 100f:0}%", "Of the window; the rest is room for names.");
 			_ = Slider("Background", ref look.Opacity, 0f, 1f, 0.05f, $"{look.Opacity * 100f:0}%", "0% is see-through.");
 			_ = Slider("Background of names", ref look.NameBack, 0f, 1f, 0.05f, $"{look.NameBack * 100f:0}%", "Of mechanics and actions, so they read over anything.");
-			_ = Toggle("Your position", ref look.Position, "MT or OT, M1 or M2, R2 or Fake melee: on the orb, or on a button behind the bar. Click it to change, not during a pull.");
+			_ = Toggle("Your position, or Auto for healers", ref look.Position, "On the orb, or on a button behind the bar. Click it to change: the position between pulls, Auto at any time.");
 			if (C.Style == LaneStyle.Music)
 			{
 				_ = Slider("Perspective", ref look.Perspective, 0f, 1f, 0.05f, $"{look.Perspective * 100f:0}%", "0% is a flat lane.");
@@ -126,6 +133,95 @@ internal sealed partial class MainWindow
 			Color("Spells and weaponskills", ref C.SpellColor, Theme.Lane.Spell);
 			Color("For someone else", ref C.OtherColor, Theme.Lane.Other);
 			Color("Edges", ref C.EdgeColor, Theme.Lane.Edge);
+		}
+	}
+
+	private void DrawSemiAuto()
+	{
+		using (UiSection.Begin("semi_auto", "Semi-auto for healers"))
+		{
+			Muted("MitRhythm can press your plan's abilities (oGCDs) for you while you press your GCDs. It only follows the plan: it doesn't look at " +
+				"anyone's HP, so when the pull goes wrong, healing is up to you.");
+			Gap();
+			_ = Toggle("Use planned abilities for me", ref C.SemiAuto, "Off: MitRhythm only shows the plan and never presses anything.");
+			UiText.Draw(SemiAuto.Status(), wrap: true);
+		}
+
+		Gap();
+		using (UiSection.Begin("semi_who", "Who presses what"))
+		{
+			DrawSemiAutoOwners();
+		}
+
+		Gap();
+		using (UiSection.Begin("semi_how", "How it works"))
+		{
+			UiText.Bullet("The lane shows Auto on or Auto off: on the orb, or on a small button behind the bar in Simple. Click it to switch, during a pull too.");
+			UiText.Bullet("Your own planned actions, such as Macrocosmos or Adloquium, are highlighted on your hotbar when it's time (Lane tab, Hotbar).");
+			UiText.Bullet("When: from an action's time in the plan, as soon as it fits between two GCDs. It never interrupts a cast.");
+			UiText.Bullet("If there's no room: it waits, and goes late if it still covers a hit. Just before it's too late, it goes even if that delays your next GCD a little.");
+			UiText.Bullet("If you press it first: on time, it counts as done and isn't pressed again. You can always press anything yourself.");
+			UiText.Bullet("Single target: a tank action goes on the tank the boss is attacking, or on whoever the plan names.");
+			UiText.Bullet("Ground abilities go where you stand, so stand where the party needs them.");
+			if (_job == Job.SCH)
+			{
+				UiText.Bullet("Deployment Tactics waits for your Adloquium to land, then spreads that shield. Without the Adloquium, it isn't used.");
+			}
+
+			if (_job == Job.AST)
+			{
+				UiText.Bullet("Horoscope: only the first press. The heal afterwards is yours.");
+			}
+
+			UiText.Bullet("It stops when you die, when the fight ends and during a preview. It doesn't press anything before the pull.");
+			UiText.Bullet("To keep an action for yourself, click it on the Plan tab. That also takes it off the lane.");
+			UiText.Bullet("Don't use it together with another plugin that presses your abilities.");
+		}
+	}
+
+	// The actions of the plan in use, or of the one picked on the Plan tab, by who presses them.
+	private void DrawSemiAutoOwners()
+	{
+		var plan = FightClock.Plan is { } live && !FightClock.Preview && SemiAuto.Supports(live.Job) ? live
+			: SemiAuto.Supports(_job) && Picked() != null ? Shown() : null;
+		if (plan == null || !plan.Rows.Exists(static r => r.Info != null))
+		{
+			Muted("Pick a fight and a healer on the Fights tab to see it for that plan.");
+			return;
+		}
+
+		Muted($"{plan.Job} in {PlanFiles.Folders().Find(f => f.Path == plan.Folder)?.Name ?? "this fight"}. Point at an icon for its name.");
+		Strip("MitRhythm presses", static r => PressCheck.Active(r) && SemiAuto.WhyYours(r) == null);
+		Strip("You press", static r => PressCheck.Active(r) && SemiAuto.WhyYours(r) != null);
+		Strip("Left out, so not pressed", static r => !PressCheck.Active(r));
+		Muted("Anything that isn't in the plan is yours too.");
+
+		// Once per action, wrapping.
+		void Strip(string title, Predicate<PlanRow> which)
+		{
+			var rows = plan.Rows.FindAll(r => r.Info != null && which(r));
+			if (rows.Count == 0)
+			{
+				return;
+			}
+
+			Gap();
+			UiWidgets.SectionLabel(title);
+			var size = 40f * Scale;
+			var right = ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X;
+			var first = true;
+			foreach (var group in rows.GroupBy(static r => r.Info!.Id))
+			{
+				if (!first && ImGui.GetItemRectMax().X + Ui.Space1 + size <= right)
+				{
+					ImGui.SameLine(0f, Ui.Space1);
+				}
+
+				first = false;
+				var row = group.First();
+				var why = SemiAuto.WhyYours(row) is { } reason ? $"\n{reason}" : string.Empty;
+				_ = UiActionIcon.Draw($"##{title}{group.Key}", Icons.Get(row.Icon), size, tooltip: $"{row.Action}, {group.Count()}x in this plan{why}");
+			}
 		}
 	}
 

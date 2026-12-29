@@ -1,7 +1,7 @@
 ﻿namespace MitRhythm.UI;
 
 /// <summary>
-/// MitRhythm's page section: no box, a heading in the game's title font with a rule
+/// MitRhythm's page section: no box, a heading in the game's text font with a rule
 /// running to the right edge, and the content indented beside a thin accent rail.
 /// </summary>
 internal readonly struct UiSection : IDisposable
@@ -28,11 +28,11 @@ internal readonly struct UiSection : IDisposable
 
 		ImGui.PushID(id);
 
-		// The heading in TrumpGothic, the game's window-title font.
-		var font = Ui.Heading;
+		// In the text font and colour: the thin title font in the accent colour was hard to read.
+		var font = Ui.SectionHeading;
 		ImGui.PushFont(font);
 		var headSize = ImGui.CalcTextSize(title);
-		dl.AddText(new Vector2(x, start.Y), Ui.U32(s.Primary), title);
+		dl.AddText(new Vector2(x, start.Y), Ui.U32(s.OnSurface), title);
 		ImGui.PopFont();
 		var ruleY = start.Y + (headSize.Y * 0.5f);
 		var ruleStart = x + headSize.X + Ui.Space2;
