@@ -180,12 +180,13 @@ You only pick a position if it changes your plan:
 | Tank | MT, OT | The whole plan |
 | Melee | M1, M2 | Which Feints are yours |
 | Caster | R2, Fake melee | Which Addles are yours |
+| Physical ranged | R1, Fake melee | When your party mitigation goes out (Dancing Mad only) |
 
 It's shown on the lane, on the orb or on a small button in Simple. Click it to change it; this works between pulls, even with the lane locked.
 
 If a fight has more than one plan for you, a small button next to it shows which one you're using, such as **NAUR**, **Alt P5**, or **Yours** for your own. Click it between pulls to switch to the next one. If there's only the built-in plan, there's no button.
 
-Healers and physical ranged don't have one. A physical ranged job without its own plan gets Troubadour, Tactician or Shield Samba at the times of the [mit sheet](#mit-sheets), or of another ranged job's plan.
+Healers don't have one. A physical ranged job without its own plan gets Troubadour, Tactician or Shield Samba at the times of the [mit sheet](#mit-sheets), or of another ranged job's plan.
 
 ## Mit sheets
 

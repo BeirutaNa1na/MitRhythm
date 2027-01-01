@@ -151,7 +151,7 @@ internal sealed class LaneWindow : Window
 		var phase = FightClock.Phase ?? plan.Phases[0];
 		var time = FightClock.Phase != null ? FightClock.Time : -FightClock.Countdown;
 		_min.Y += DrawHeader(dl, plan, phase, time);
-		_position = Look.Position ? PartyPositions.Get(plan.Job) : null;
+		_position = Look.Position ? PartyPositions.Get(plan.Job, plan.Folder) : null;
 		_auto = Look.Position && SemiAuto.Supports(plan.Job);
 		_badgeText = _position is { } position ? PartyPositions.Name(position) : _auto ? C.SemiAuto ? "Auto on" : "Auto off" : null;
 		FindPicks(plan);

@@ -22,15 +22,18 @@ public enum PartyPosition : byte
 	M2,
 	R2,
 	FakeMelee,
+	R1, // last: saved settings have these as numbers
 }
 
 // The position played on each job, for the roles where it picks another plan: tanks have one each for MT and OT, and the
-// Feints and Addles are split between the melees (M1, M2) and the casters (R2, and the one in a melee's place). Healers and
-// physical ranged have no position: their plan is the same wherever they stand.
+// Feints and Addles are split between the melees (M1, M2) and the casters (R2, and the one in a melee's place). A
+// second physical ranged in a melee's place has party mitigation times of its own, in the fights with a plan for it. Healers
+// have no position: their plan is the same wherever they stand.
 internal static partial class PartyPositions
 {
 	private static readonly PartyPosition[] Tank = [PartyPosition.MT, PartyPosition.OT];
 	private static readonly PartyPosition[] Melee = [PartyPosition.M1, PartyPosition.M2];
+	private static readonly PartyPosition[] Ranged = [PartyPosition.R1, PartyPosition.FakeMelee];
 	private static readonly PartyPosition[] Caster = [PartyPosition.R2, PartyPosition.FakeMelee];
 
 	/// <summary>Every job with plans, in the game's role order.</summary>
@@ -56,6 +59,7 @@ internal static partial class PartyPositions
 	{
 		Role.Tank => Tank,
 		Role.Melee => Melee,
+		Role.Ranged => Ranged,
 		Role.Caster => Caster,
 		_ => [],
 	};
@@ -70,6 +74,9 @@ internal static partial class PartyPositions
 
 		return options.Length == 0 ? null : job is Job.PLD or Job.GNB ? PartyPosition.OT : options[0];
 	}
+
+	/// <summary>The position a job plays, or null where it makes no difference in this fight.</summary>
+	public static PartyPosition? Get(Job job, string dir) => RoleOf(job) == Role.Ranged && !PlanFiles.HasRangedPositions(dir) ? null : Get(job);
 
 	public static void Set(Job job, PartyPosition position)
 	{

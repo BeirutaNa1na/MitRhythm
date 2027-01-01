@@ -1,0 +1,11 @@
+# Fake Melee
+Phase,Start,End,Action,Target
+P1,56.0,60.0,Party Mit,
+P1,160.5,165.5,Party Mit,
+P2,65.5,71.0,Party Mit,
+P2,167.5,170.5,Party Mit,
+P3,64.0,82.0,Party Mit,
+P3,217.0,222.0,Party Mit,
+P4,30.5,33.3,Party Mit,
+P5,65.0,68.0,Party Mit,
+P5,186.5,189.5,Party Mit,

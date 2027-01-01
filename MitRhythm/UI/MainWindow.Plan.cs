@@ -47,7 +47,7 @@ internal sealed partial class MainWindow
 				UiSeverity.Warning, FontAwesomeIcon.ExclamationTriangle);
 		}
 
-		if (PlanFiles.SharedAction(_job) is { } shared && PartyPositions.Get(_job) is { } position && !plan.Rows.Exists(r => r.Info?.English == shared))
+		if (PlanFiles.SharedAction(_job) is { } shared && PartyPositions.Get(_job, plan.Folder) is { } position && !plan.Rows.Exists(r => r.Info?.English == shared))
 		{
 			Muted($"No {shared}s planned for the {PartyPositions.Name(position)} in this fight yet.");
 		}
@@ -214,16 +214,19 @@ internal sealed partial class MainWindow
 	private void DrawPosition(Line line)
 	{
 		var options = PartyPositions.Options(_job);
-		if (options.Length < 2)
+		if (options.Length < 2 || PartyPositions.Get(_job, _dutyPath) == null)
 		{
 			return;
 		}
 
-		var segments = Array.ConvertAll(options, static o => new UiSegment(PartyPositions.Name(o), Tooltip: o switch
+		var ranged = PartyPositions.RoleOf(_job) == Role.Ranged;
+		var segments = Array.ConvertAll(options, o => new UiSegment(PartyPositions.Name(o), Tooltip: o switch
 		{
 			PartyPosition.MT or PartyPosition.OT => "Picks the tank plan.",
 			PartyPosition.M1 or PartyPosition.M2 => "Picks which Feints are yours.",
 			PartyPosition.R2 => "The caster's Addles are yours.",
+			PartyPosition.R1 => "The ranged's party mitigation times are yours.",
+			_ when ranged => "You take a melee's place as a second ranged, with party mitigation at other times than the first.",
 			_ => "You take a melee's place as a second caster, with that one's Addles.",
 		}));
 		line.Next(UiWidgets.SegmentedWidth(segments), UiWidgets.SegmentedHeight, GameParts.Toggle.Centre);

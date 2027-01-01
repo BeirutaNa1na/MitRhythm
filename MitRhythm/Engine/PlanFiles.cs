@@ -22,9 +22,9 @@ internal sealed record DutyFolder(string Path, string Folder, string Duty, int H
 /// <summary>
 /// The jobs a fight has something planned for. Files: each job's own plan files. OwnPlan: the jobs with more in those than
 /// what their whole role has (Feint, Addle, the ranged's party mitigation). Shared: the roles that have that. Sheets: the
-/// mit sheets there are times from.
+/// mit sheets there are times from. RangedPositions: a second physical ranged has other times than the first.
 /// </summary>
-internal sealed record PlannedJobs(Dictionary<Job, List<string>> Files, HashSet<Job> OwnPlan, HashSet<Role> Shared, HashSet<MitSheet> Sheets)
+internal sealed record PlannedJobs(Dictionary<Job, List<string>> Files, HashSet<Job> OwnPlan, HashSet<Role> Shared, HashSet<MitSheet> Sheets, bool RangedPositions)
 {
 	public bool Any(Job job) => OwnPlan.Contains(job) || Shared.Contains(PartyPositions.RoleOf(job));
 }
@@ -34,6 +34,7 @@ internal sealed record PlannedJobs(Dictionary<Job, List<string>> Files, HashSet<
 // a built-in timeline go in the same path under their folder, and win over built-in plans of the same name.
 //   <Expansion>/<Category>/<Duty>/timeline.csv, <name>.<JOB>.plan.csv, <slot>.<Feint|Addle>.plan.csv
 // A mit sheet's versions have its name in brackets (MitSheets), and "R1 (<sheet>).PartyMit.plan.csv" for the ranged.
+// "FakeMelee.PartyMit.plan.csv" is a second ranged's, in a melee's place.
 internal static partial class PlanFiles
 {
 	private const uint UltimateContentType = 28;
@@ -314,9 +315,11 @@ internal static partial class PlanFiles
 		HashSet<Job> more = [];
 		HashSet<Role> shared = [];
 		HashSet<string> names = new(StringComparer.OrdinalIgnoreCase);
+		var rangedPositions = false;
 		foreach (var file in Files(dir, "*.plan.csv"))
 		{
 			var parts = Path.GetFileName(file).Split('.');
+			rangedPositions |= parts.Length >= 4 && parts[^3] == PartyMit && parts[0].StartsWith(nameof(PartyPosition.FakeMelee), StringComparison.OrdinalIgnoreCase);
 			if (parts.Length >= 4 && BracketName(file, parts[^3]) is { } sheet && MitSheets.IsName(sheet))
 			{
 				_ = names.Add(sheet);
@@ -347,7 +350,7 @@ internal static partial class PlanFiles
 		// "# Mits: LPDU" in the timeline: the plans without a name follow that sheet.
 		var usual = TimelineHeader(Path.Combine(dir, "timeline.csv"), "Mits");
 		return new PlannedJobs(plans, more, shared, [.. MitSheets.All.Where(s =>
-			usual.Equals(s.ToString(), StringComparison.OrdinalIgnoreCase) || Array.Exists(MitSheets.FileNames(s), names.Contains))]);
+			usual.Equals(s.ToString(), StringComparison.OrdinalIgnoreCase) || Array.Exists(MitSheets.FileNames(s), names.Contains))], rangedPositions);
 	}
 
 	private static (bool More, int Shared) Content(string file, Job job)
@@ -369,7 +372,12 @@ internal static partial class PlanFiles
 		return (known.More, known.Shared);
 	}
 
-	private static string ChoiceKey(string dir, Job job, PartyPosition? position) => $"{Path.GetFileName(dir)}|{job}|{position}";
+	// Without the position for physical ranged: it only changes their party mitigation, not the plan.
+	private static string ChoiceKey(string dir, Job job, PartyPosition? position) =>
+		$"{Path.GetFileName(dir)}|{job}|{(PartyPositions.RoleOf(job) == Role.Ranged ? null : position)}";
+
+	/// <summary>Whether a second physical ranged has times of its own in this fight.</summary>
+	internal static bool HasRangedPositions(string dir) => Folders().Find(f => f.Path == dir)?.Plans.RangedPositions ?? false;
 
 	/// <summary>A job's plans to pick from: all but the mit sheet versions of another plan, which the sheet in use picks.</summary>
 	internal static List<string> JobPlans(string dir, Job job)
@@ -470,7 +478,7 @@ internal static partial class PlanFiles
 
 	/// <summary>
 	/// The plan a job's shared action comes from, or none: the Feints / Addles of the position played ("M1.Feint.plan.csv"),
-	/// each in the mit sheet's version if there is one. For a physical ranged: the sheet's party mitigation, or without a plan,
+	/// each in the mit sheet's version if there is one. For a physical ranged: the sheet's party mitigation (a second one's is "FakeMelee.PartyMit.plan.csv"), or without a plan,
 	/// the one of another with the most in it. Of: the mit sheet, or null for the one in use.
 	/// </summary>
 	internal static (string Path, string Action)? SharedPlan(string dir, Job job, string planPath, MitSheet? of = null)
@@ -479,9 +487,16 @@ internal static partial class PlanFiles
 		if (PartyPositions.RoleOf(job) == Role.Ranged)
 		{
 			// A plan the player made or named keeps its own times.
-			if (!IsOwn(planPath) && Variant(planPath, job) == null && SheetFile(dir, "R1", $".{PartyMit}.plan.csv", false, wanted) is { } sheet)
+			if (!IsOwn(planPath) && Variant(planPath, job) == null)
 			{
-				return (sheet, SharedAction(job)!);
+				const string Suffix = $".{PartyMit}.plan.csv";
+				const string Second = nameof(PartyPosition.FakeMelee);
+				var second = PartyPositions.Get(job) != PartyPosition.FakeMelee ? null
+					: SheetFile(dir, Second, Suffix, false, wanted) ?? (Files(dir, $"{Second}{Suffix}") is { Count: > 0 } own ? own[0] : null);
+				if ((second ?? SheetFile(dir, "R1", Suffix, false, wanted)) is { } sheet)
+				{
+					return (sheet, SharedAction(job)!);
+				}
 			}
 
 			var (best, most) = (string.Empty, 0);
