@@ -3,7 +3,7 @@
     "Author": "Beiruta",
     "Name": "MitRhythm",
     "InternalName": "MitRhythm",
-    "AssemblyVersion": "0.2.0.0",
+    "AssemblyVersion": "0.2.1.0",
     "Description": "Shows your raid plan as a lane that follows the fight: each action reaches the bar when it's time to use it, and is checked against the hits it has to cover (too early, excellent or too late). Lists every fight it has plans for, each with a preview and a sheet of what covers what. Shows mechanics as words or icons, has a simple style without effects, and makes timelines and plans from FFLogs links. It never presses anything for you, unless you're a healer and turn on semi-auto, which uses the planned abilities (not GCDs) at their time.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/BeirutaNa1na/MitRhythm",
@@ -28,10 +28,10 @@
     "AcceptsFeedback": true,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "LastUpdate": 1798532576,
-    "DownloadCount": 4,
-    "DownloadLinkInstall": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.2.0.0/MitRhythm.zip",
-    "DownloadLinkUpdate": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.2.0.0/MitRhythm.zip",
-    "DownloadLinkTesting": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.2.0.0/MitRhythm.zip"
+    "LastUpdate": 1798808074,
+    "DownloadCount": 7,
+    "DownloadLinkInstall": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.2.1.0/MitRhythm.zip",
+    "DownloadLinkUpdate": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.2.1.0/MitRhythm.zip",
+    "DownloadLinkTesting": "https://github.com/BeirutaNa1na/MitRhythm/releases/download/v0.2.1.0/MitRhythm.zip"
   }
 ]
